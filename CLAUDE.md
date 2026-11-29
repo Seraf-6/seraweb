@@ -71,6 +71,9 @@ cursillo/clases/fracciones.html            unidad 5 de Aritmética y Álgebra, l
 cursillo/clases/fracciones-ejercicios.html  clase de ejercicios, unidad 5 de Aritmética y Álgebra ← escrita a mano
 cursillo/clases/fracciones-ejercicios.js    sus ejercicios por categoría (los lee también la lámina)
 cursillo/clases/fracciones-lamina.html      la lámina para imprimir y repartir
+cursillo/clases/divisibilidad-ejercicios.html  clase de ejercicios, unidad 4 de Aritmética y Álgebra ← escrita a mano
+cursillo/clases/divisibilidad-ejercicios.js    sus ejercicios por categoría (los lee también la lámina)
+cursillo/clases/divisibilidad-lamina.html      la lámina para imprimir y repartir
 cursillo/materiales…/        el material del Poli (zip): FUENTE, no se publica (.gitignore)
 cursillo/Presentaciones…/    presentaciones y ejercitarios del cursillo: FUENTE, no se publica (.gitignore)
 omapa/index.html            módulo de olimpiada          ← lo genera build.py
@@ -843,6 +846,16 @@ grande del tema. Lo pidió Juan (22/11/2026): en el cursillo, a diferencia de
 Matemática, los ejemplos siguen los del material. Los números se cambian igual:
 el material no se publica tal cual pero si se puede subir partes si Juan lo pide.
 
+**Los ejercicios salen siempre de las dos fuentes** (regla de Juan, 29/11/2026): el
+material del Poli (ejercitarios y cuestionario de la unidad) y el libro del cursillo,
+*Matemáticas esenciales* (Cursillo Principia; sus ejercitarios están en
+`cursillo/Presentaciones…/` como `Ejercitario_Principia_<tema>.pdf`, o Juan pasa las
+páginas del capítulo). Se superponen: cada ejercicio va una sola vez, con todas sus
+fuentes en `fte()`, como en la clase de ejercicios de divisibilidad. Si del tema no hay
+capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar la clase.
+Hoy lo cumplen operaciones y divisibilidad; sistema métrico (el ejercitario está en la
+carpeta), vectores y fracciones usan solo el material del Poli.
+
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
 23/11/2026, después de probar el formato de niveles). El recorrido: un
 **diagnóstico** de opción múltiple (8 ítems) que hacen todos para entrar en
@@ -1070,6 +1083,26 @@ enunciado tal cual, las opciones, la letra), el reparto (30, 40, 60, 15, 70 y
 25 minutos) y que la lámina no muestre nada de la clave. Lo raro del material
 (el 4.1-1 pide los libros que vende, el 0,0033 sin período del 4.1-10, la
 redacción del Cu-9) está en las Notas de la unidad.
+
+**La clase de ejercicios de divisibilidad** (`divisibilidad-ejercicios.html`, pedida
+por Juan el 29/11/2026) tiene el mismo formato. Junta dos fuentes que se superponen:
+el material del Poli (3.1, 3.2 y el Cuestionario, que trae su clave resaltada) y el
+ejercitario de 39 del cursillo; cada ejercicio va **una sola vez, con todas sus
+fuentes** en un rótulo («Ejercitario 3.1, ejercicio 9 · Ejercitario del cursillo,
+ejercicios 26 y 35»), con el código del Poli si está ahí (`E31-9`) y si no `EC-n`.
+Son 54. **La clase es para un grupo que no hizo las dos de teoría** (lo aclaró Juan):
+se proyectan todos, también los 27 que se usaron en ellas, sin ninguna marca de «visto»,
+cada uno con sus tres pistas; los conceptuales, sin clave en pantalla y con su respuesta
+en las Notas de su categoría. Las claves dudosas llevan
+`dudoso:'…'` y su aviso en las Notas de la unidad (3.2-4, Cu-10, EC-18, que se proyectan
+para discutir; EC-15 y EC-12, con `soloLamina:true`). Nueve categorías (cada una dice en
+su chip si sale de la idea A o de la B del refuerzo) y los conceptuales; diagnóstico de 9
+ítems, uno por categoría, y final de 6 con su par. En los enunciados, el punto de miles
+y la redacción del Poli, tal cual. Verificador:
+`verificacion/cursillo_divisibilidad_ejercicios.py` (cada ejercicio por fuerza bruta y por
+la tabla de exponentes, las cinco opciones, la letra del solucionario o de la primera
+clase; que no quede ninguna marca de «visto»; cada error con una cuenta,
+recalculado; cada ítem del diagnóstico por la idea y por fuerza bruta).
 
 El formato por niveles (diagnóstico que ubica, mapa de rutas, franjas A, B y C
 con los ejercicios del libro, puertas de 5 ítems) sigue en el motor (`rutas()`,
@@ -1378,7 +1411,7 @@ sus herramientas y su verificador, esperando la lista de alumnos; y el Cursillo,
 con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico y
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
-ejercicios, con su lámina.
+ejercicios, con su lámina; y la clase de ejercicios de divisibilidad, con la suya.
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

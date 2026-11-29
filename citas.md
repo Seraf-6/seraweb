@@ -73,6 +73,7 @@ mujeres y gente de otras épocas.
 | «Un gran descubrimiento resuelve un gran problema, pero en la solución de todo problema hay un grano de descubrimiento.» | George Pólya, *How to Solve It*, 1945: la primera frase del prefacio |
 | «Tenemos que saber. Sabremos.» | David Hilbert, Königsberg, 1930 |
 | «Dios hizo los números enteros; todo lo demás es obra del hombre.» | Leopold Kronecker, en una conferencia de 1886; la cuenta Heinrich Weber en su necrológica de 1893 |
+| «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» | Carl Friedrich Gauss, según Wolfgang Sartorius von Waltershausen, *Gauss zum Gedächtniss*, 1856 |
 | «La belleza de la matemática solo se le muestra a quien la sigue con paciencia.» | Maryam Mirzakhani, entrevista de 2014 |
 | «No se puede ser matemático sin ser, además, poeta del alma.» | Sofia Kovalévskaya, en sus memorias |
 | «Lo que sabemos es una gota; lo que ignoramos, un océano.» | Atribuida a Isaac Newton |
@@ -107,4 +108,5 @@ explicarlo.
 | Cursillo | Vectores | «No se puede ser matemático sin ser, además, poeta del alma.» — **en uso** |
 | Cursillo | Fraccionarios y decimales: ejercicios | «Un gran descubrimiento resuelve un gran problema, pero en la solución de todo problema hay un grano de descubrimiento.» (**en uso**) |
 | Cursillo | Números fraccionarios y decimales | «Dios hizo los números enteros; todo lo demás es obra del hombre.» (**en uso**) |
+| Cursillo | Divisibilidad: ejercicios | «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» (**en uso**) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |

@@ -57,10 +57,11 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 4',
         'clases': [('Teoría', 'cursillo/clases/divisibilidad.html'),
-                   ('Ejercicios', None),
+                   ('Ejercicios', 'cursillo/clases/divisibilidad-ejercicios.html'),
                    ('Refuerzo', 'cursillo/clases/divisibilidad-refuerzo.html')],
         'teoria': [],
-        'ejercicios': [('Ejercitario', '3.1 y 3.2', None),
+        'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/divisibilidad-lamina.html'),
+                       ('Ejercitario', '3.1 y 3.2', None),
                        ('Cuestionario', 'Unidad 4', None)],
     },
     'fracciones': {
