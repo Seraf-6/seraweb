@@ -42,6 +42,18 @@ DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab']
 #  'ejercicios': [('Material', 'dónde', None), …] los que los alumnos ya tienen
 # ══════════════════════════════════════════════════════════════════
 TEMAS = {
+    'numeracion': {
+        'titulo': 'Sistema de numeración decimal y números reales',
+        'materia': 'Matemática 1', 'bloque': 'Aritmética',
+        # en el material son una sola carpeta, «Unidad 1 y 2»
+        'fuente': 'Aritmética y Álgebra · Unidad 1 y 2',
+        'clases': [('Teoría', None),
+                   ('Ejercicios', None),
+                   ('Lámina', None)],
+        'teoria': [],
+        'ejercicios': [('Ejercitario', '1.1, 1.2, 2.1 y 2.2', None),
+                       ('Cuestionario', 'Unidades I y II', None)],
+    },
     'operaciones': {
         'titulo': 'Operaciones fundamentales',
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
@@ -150,7 +162,7 @@ SEMANAS = [
          'temas': ['fracciones']},
         {'dia': 'vie', 'turno': 'TM', 'grupo': 'POLI INT 9', 'materia': 'Matemática 1',
          'consigna': 'Terminar los ejercicios pendientes del libro Matemáticas esenciales.',
-         'temas': []},
+         'temas': ['numeracion']},
         {'dia': 'vie', 'turno': 'TT', 'grupo': 'POLI INT 4', 'materia': 'Matemática 1',
          'consigna': 'Ejercitario de Ecuaciones.',
          'temas': ['ecuaciones']},

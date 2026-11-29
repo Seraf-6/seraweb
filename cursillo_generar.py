@@ -70,9 +70,10 @@ def material_tema(tid, sube):
 
 
 def nombre_tema(tid):
-    """El nombre del tema con su unidad adelante: «U5 · Números fraccionarios y decimales»."""
+    """El nombre del tema con su unidad adelante: «U5 · Números fraccionarios y decimales».
+    La unidad 1 y 2 del material es una sola: «U1 y 2 · …»."""
     t = TEMAS[tid]
-    m = re.search(r'Unidad (\d+)', t.get('fuente') or '')
+    m = re.search(r'Unidad (\d+(?: y \d+)?)', t.get('fuente') or '')
     return f'U{m.group(1)} · {t["titulo"]}' if m else t['titulo']
 
 
