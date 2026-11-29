@@ -11,6 +11,7 @@ las siguientes.
 """
 import datetime as dt
 import html
+import re
 
 from cursillo_datos import INSTITUCIONES, MODALIDADES, TURNOS, DIAS, TEMAS, SEMANAS
 
@@ -68,10 +69,17 @@ def material_tema(tid, sube):
     return ''.join(out)
 
 
+def nombre_tema(tid):
+    """El nombre del tema con su unidad adelante: «U5 · Números fraccionarios y decimales»."""
+    t = TEMAS[tid]
+    m = re.search(r'Unidad (\d+)', t.get('fuente') or '')
+    return f'U{m.group(1)} · {t["titulo"]}' if m else t['titulo']
+
+
 def tarjeta_clase(c, sube):
     inst = institucion(c['grupo']).lower()
     temas = ''.join(
-        f'<div class="cur-tema"><a class="cur-tema-nom" href="#tema-{tid}">{e(TEMAS[tid]["titulo"])}</a>'
+        f'<div class="cur-tema"><a class="cur-tema-nom" href="#tema-{tid}">{e(nombre_tema(tid))}</a>'
         f'<div class="cur-mats">{material_tema(tid, sube)}</div></div>'
         for tid in c.get('temas', []))
     return f"""<article class="cur-clase">
@@ -145,7 +153,7 @@ def banco(sube):
                 if t.get('fuente'):
                     dado_html = f'<p class="cur-dado">Sale de: {e(t["fuente"])}</p>' + dado_html
                 out.append(f"""<div class="tarjeta cur-tarjeta{'' if hay else ' sin-clase'}" id="tema-{tid}">
-      {et}<h3>{e(t['titulo'])}</h3>
+      {et}<h3>{e(nombre_tema(tid))}</h3>
       <div class="cur-mats">{material_tema(tid, sube)}</div>{dado_html}
     </div>""")
             out.append('</div>')
