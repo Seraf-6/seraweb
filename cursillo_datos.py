@@ -32,7 +32,10 @@ DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab']
 
 # ══════════════════════════════════════════════════════════════════
 #  El banco de temas
-#  'clase':      'cursillo/clases/<id>.html' cuando exista, si no None
+#  'clases':     cada unidad tiene dos clases, la de teoría y la de ejercicios:
+#                [('Teoría', 'cursillo/clases/<id>.html' o None), ('Ejercicios', …)]
+#                None es una clase que todavía no está: sale punteada, sin enlace.
+#                Puede haber una más (el refuerzo de divisibilidad).
 #  'fuente':     de qué unidad del material del Poli sale (la carpeta y la
 #                unidad): es la fuente para armar la clase propia, no se publica
 #  'teoria':     [('Título', 'cursillo/<archivo>'), …] material propio, si hay
@@ -43,7 +46,9 @@ TEMAS = {
         'titulo': 'Operaciones fundamentales',
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 3',
-        'clase': 'cursillo/clases/operaciones.html', 'teoria': [],
+        'clases': [('Teoría', 'cursillo/clases/operaciones.html'),
+                   ('Ejercicios', None)],
+        'teoria': [],
         'ejercicios': [('Ejercitario', '2.1 y 2.2', None),
                        ('Matemáticas esenciales', 'Capítulo 1', None)],
     },
@@ -51,23 +56,31 @@ TEMAS = {
         'titulo': 'Divisibilidad',
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 4',
-        'clase': 'cursillo/clases/divisibilidad.html', 'teoria': [],
+        'clases': [('Teoría', 'cursillo/clases/divisibilidad.html'),
+                   ('Ejercicios', None),
+                   ('Refuerzo', 'cursillo/clases/divisibilidad-refuerzo.html')],
+        'teoria': [],
         'ejercicios': [('Ejercitario', '3.1 y 3.2', None),
                        ('Cuestionario', 'Unidad 4', None)],
     },
-    'divisibilidad-refuerzo': {
-        'titulo': 'Divisibilidad: refuerzo y profundización',
+    'fracciones': {
+        'titulo': 'Números fraccionarios y decimales',
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
-        'fuente': 'Aritmética y Álgebra · Unidad 4',
-        'clase': 'cursillo/clases/divisibilidad-refuerzo.html', 'teoria': [],
-        'ejercicios': [('Ejercitario', '3.1 y 3.2', None),
-                       ('Cuestionario', 'Unidad 4', None)],
+        'fuente': 'Aritmética y Álgebra · Unidad 5',
+        'clases': [('Teoría', 'cursillo/clases/fracciones.html'),
+                   ('Ejercicios', 'cursillo/clases/fracciones-ejercicios.html')],
+        'teoria': [],
+        'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/fracciones-lamina.html'),
+                       ('Ejercitario', '4.1 y 4.2', None),
+                       ('Cuestionario', 'Unidad 5', None)],
     },
     'sistema-metrico': {
         'titulo': 'Sistema métrico decimal',
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 6',
-        'clase': 'cursillo/clases/sistema-metrico.html', 'teoria': [],
+        'clases': [('Teoría', 'cursillo/clases/sistema-metrico.html'),
+                   ('Ejercicios', None)],
+        'teoria': [],
         'ejercicios': [('Ejercitario', '5.1 y 5.2', None),
                        ('Cuestionario', 'Unidad 6', None)],
     },
@@ -75,7 +88,9 @@ TEMAS = {
         'titulo': 'Vectores',
         'materia': 'Analítica', 'bloque': 'Geometría analítica',
         'fuente': 'Geometría Analítica y Cálculo · Unidad 2',
-        'clase': 'cursillo/clases/vectores.html', 'teoria': [],
+        'clases': [('Teoría', 'cursillo/clases/vectores.html'),
+                   ('Ejercicios', None)],
+        'teoria': [],
         'ejercicios': [('Ejercitario', '2.1 y 2.2 de fijación', None),
                        ('Ejercitario Principia', 'Capítulo 2', None)],
     },

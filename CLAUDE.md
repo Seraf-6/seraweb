@@ -67,6 +67,10 @@ cursillo/clases/operaciones.html      unidad 3 de Aritmética y Álgebra ← esc
 cursillo/clases/divisibilidad.html    unidad 4 de Aritmética y Álgebra ← escrita a mano
 cursillo/clases/divisibilidad-refuerzo.html  unidad 4, segunda clase ← escrita a mano
 cursillo/clases/vectores.html         unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
+cursillo/clases/fracciones.html            unidad 5 de Aritmética y Álgebra, la clase de teoría ← escrita a mano
+cursillo/clases/fracciones-ejercicios.html  clase de ejercicios, unidad 5 de Aritmética y Álgebra ← escrita a mano
+cursillo/clases/fracciones-ejercicios.js    sus ejercicios por categoría (los lee también la lámina)
+cursillo/clases/fracciones-lamina.html      la lámina para imprimir y repartir
 cursillo/materiales…/        el material del Poli (zip): FUENTE, no se publica (.gitignore)
 cursillo/Presentaciones…/    presentaciones y ejercitarios del cursillo: FUENTE, no se publica (.gitignore)
 omapa/index.html            módulo de olimpiada          ← lo genera build.py
@@ -786,8 +790,10 @@ arman **según lo que toque**: si mañana se da divisibilidad, se hace esa.
 
 **La fuente es `cursillo_datos.py`**, no `contenido.py`:
 
-- `TEMAS`, el banco: cada tema con su materia y bloque, su clase para proyectar
-  (`cursillo/clases/<id>.html`, o None mientras no exista), la unidad del
+- `TEMAS`, el banco: cada tema (una unidad) con su materia y bloque, **sus dos
+  clases** (`clases:[('Teoría', url), ('Ejercicios', url)]`, lo pidió Juan el
+  28/11/2026; una que todavía no existe va con None y sale punteada, «por
+  hacer»; divisibilidad suma una tercera, el Refuerzo), la unidad del
   material del Poli de donde sale (`fuente`) y los ejercitarios que los alumnos
   ya tienen (solo la referencia: «Ejercitario 5.1 y 5.2»).
 - `SEMANAS`, el horario: una entrada por semana, identificada por su lunes, con
@@ -970,6 +976,46 @@ las cuatro horas: Juan prefirió eso a sacar ejercicios. Verificador:
 al azar; las figuras, con coordenadas al azar; dónde va cada ejercicio y su
 resolución en las Notas de su tema; la notación y las condiciones).
 
+**Números fraccionarios y decimales** (`fracciones.html`, pedida por Juan el
+28/11/2026, con divisibilidad como modelo) es la clase de teoría de la unidad 5;
+la de ejercicios es `fracciones-ejercicios.html`. **No tiene diapositiva de
+introducción** (Juan la sacó: no va dirigida a los alumnos); la página deja
+solo un `#recorrido` vacío y oculto, que el motor necesita, y arranca con el
+diagnóstico. Los temas son los del material de lectura (fracciones y su
+clasificación, equivalentes e irreducibles, decimales, conversión, generatriz)
+y un **puente** que no está en el material (`puente:true`, `id:'6'`): la
+fracción de lo que queda y el trabajo hacia atrás, que es lo que piden casi
+todos los problemas. Cinco **ideas madre**, cada una en el chip de su teoría:
+A, una fracción es una división; B, la generatriz es una ecuación (correr la
+coma y restar borra la cola); C, el denominador irreducible dice qué decimal da
+(la tabla de exponentes de la unidad 4: solo 2 y 5, exacto; ni 2 ni 5, puro;
+las dos, mixto, con tantas cifras no periódicas como el mayor exponente); D, los
+restos son menores que el divisor (por eso una fracción da exacto o
+periódico); E, «de» multiplica y lo que queda es 1 − f. **Se demuestra** lo que
+el material da sin demostrar, en ejemplos paso a paso donde cada paso dice su
+ley: el número mixto desde la división entera, los productos cruzados, que
+dividir por el MCD deja una irreducible (por el absurdo), 7 entre 13 con los
+restos, por qué solo 2 y 5 da exacto, y la generatriz del puro y del mixto con
+la ecuación. **El período va con la raya arriba** (`per('0,41', '6')`, que el
+verificador lee con su valor exacto); los enunciados del ejercitario, con «…».
+Juan eligió proyectar **solo los de nivel A y algunos B** (8: 4.2-7, Cu-1,
+4.2-4, 4.2-9, Cu-4, 4.2-8, 4.1-7 y 4.2-2), tal cual y con el mismo texto fuente
+que en `fracciones-ejercicios.js`; los C quedan enteros para la clase de
+ejercicios. De tarea, resueltos en las Notas de su tema: Cu-2, 4.1-9, 4.2-5 y
+Cu-6, y el desafío (propio: generatriz, lo que queda y el denominador). Las
+Notas precisan lo que el material dice mal, sin decir que está mal (253/99 da
+2,555…; la «parte periódica» del mixto es la no periódica; «dos casos» de
+generatriz son tres; 0,0692692… es 692/9990; 7/13 sin su raya; las claves de
+sus ejemplos 2 y 4 son la C; su ejemplo 1 es dudoso y no se proyecta).
+Verificador: `verificacion/cursillo_fracciones.py`. Cada renglón con números se
+calcula con fracciones exactas; cada renglón con letras se prueba con valores
+que cumplen la hipótesis de su demostración (40 al azar, o la x que sale de
+rehacer la historia del problema por fuerza bruta, nunca de la ecuación); cada
+ejercicio, el proyectado y el de tarea, se resuelve por fuerza bruta o por las
+generatrices sacadas del decimal, y su resolución tiene que estar en las Notas
+de su tema con la letra; el diagnóstico de la página es el del verificador; el
+reparto suma 240 minutos con su pausa.
+
 **Toda clase del cursillo abre y cierra con un diagnóstico de cinco ítems**
 (lo pidió Juan el 25/11/2026, para tener una prueba de antes y después): cinco
 al empezar (I1 a I5) y cinco al terminar, después del desafío (F1 a F5), de
@@ -983,8 +1029,47 @@ su clave y la tabla de pares en las Notas). Con `porHoja:5` los cinco van en
 una sola diapositiva, apretados como una puerta; las opciones tienen que ser
 cortas («se divide por 2», no «queda dividido por 2»). La página agrega
 `.diagnostico-diapo` a `data-diapos`. El verificador de la clase resuelve
-cada ítem y rehace cada opción desde su error. Lo tienen operaciones y
-divisibilidad; sistema métrico tiene el de 8 ítems de antes, sin final.
+cada ítem y rehace cada opción desde su error. Lo tienen operaciones,
+divisibilidad y fracciones; sistema métrico tiene el de 8 ítems de antes, sin final.
+
+**La clase de ejercicios** (pedida por Juan el 27/11/2026, como piloto con la
+unidad 5, `fracciones-ejercicios.html`): cada unidad va a tener dos clases, la de
+teoría y una de ejercicios, en la que durante cuatro horas cada alumno trabaja a
+su ritmo. El recorrido: un diagnóstico inicial de 8 a 10 ítems; la corrección,
+una diapositiva de teoría por ítem («I3: ¿a qué ejercicio se parece?», con el
+ítem a la vista; al avanzar, su categoría y sus ejercicios; la resolución la
+hace Juan en el pizarrón); el mapa; un tema por categoría; los conceptuales; y
+un diagnóstico final de 5 o 6 ítems. El manejo de la sala lo improvisa Juan: no
+se planifica. **La categoría es la idea que resuelve el ejercicio, no el tema
+del enunciado**, con los nombres de Juan («De lo que queda: 1 − fracción»,
+«Imaginar el problema resuelto», «Castellano en Matemática»…). Cada categoría
+abre con una sola teoría (su idea, con pregunta, regla a la derecha y
+`revela`) y sigue con sus ejercicios **de A a C** (A base, una idea; B tipo
+examen; C desafío, junta ideas o tiene trampa), uno por diapositiva, tal cual
+y con sus opciones; el título lleva la dificultad. **Todos** los ejercicios de
+la unidad van (el 4.1, el 4.2 y el Cuestionario), menos los conceptuales
+(verdadero o falso sobre una definición), que van en su propio tema al final,
+**sin clave** (`sinClave:true`): se resuelven en clase. Las Notas de cada tema
+traen, por ejercicio, **tres pistas escalonadas** (la idea; cómo plantearlo; el
+paso donde se traban), la letra y la resolución corta. El mapa es una teoría
+con una tabla de reglas: la categoría a la izquierda y, a la derecha, su idea,
+sus ejercicios de A a C y el ítem que la mide; no usa el formato por niveles.
+Los ítems del final dicen su par (`par:'I4'`): no van en el orden del inicial.
+**Los ejercicios viven en un archivo de datos** (`fracciones-ejercicios.js`,
+después de `pizarra.js`) que leen dos páginas: la clase y **la lámina**
+(`fracciones-lamina.html`), que los imprime agrupados por categoría, con su
+código y su dificultad y sin la clave, en A4 a dos columnas (Juan la eligió como
+página aparte). Las INICIO de esta clase llevan su propia cinta (`td.cinta`).
+Las letras de los solucionarios solo se comparan en el verificador
+(`verificacion/cursillo_fracciones_ejercicios.py`): ahí cada ejercicio se
+resuelve por dos caminos (fracciones exactas; fuerza bruta o decimales de 60
+cifras), se prueban las cinco opciones, se compara con el solucionario, y se
+controlan las categorías, las pistas, los dos diagnósticos (cada opción desde su
+error, y los pares con los mismos errores), la página contra los datos (el
+enunciado tal cual, las opciones, la letra), el reparto (30, 40, 60, 15, 70 y
+25 minutos) y que la lámina no muestre nada de la clave. Lo raro del material
+(el 4.1-1 pide los libros que vende, el 0,0033 sin período del 4.1-10, la
+redacción del Cu-9) está en las Notas de la unidad.
 
 El formato por niveles (diagnóstico que ubica, mapa de rutas, franjas A, B y C
 con los ejercicios del libro, puertas de 5 ítems) sigue en el motor (`rutas()`,
@@ -1291,7 +1376,9 @@ progreso; y en OMAPA, las siete clases del cuadernillo de herramientas y las
 fichas de alumno de OMAPA y Kanguro; y el módulo del Open House 2026, con
 sus herramientas y su verificador, esperando la lista de alumnos; y el Cursillo,
 con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico y
-de operaciones fundamentales y de divisibilidad, y un tema sin clase todavía (vectores).
+de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
+unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
+ejercicios, con su lámina.
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

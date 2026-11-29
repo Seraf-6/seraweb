@@ -83,14 +83,17 @@ for tid, t in D.TEMAS.items():
     for k in ('titulo', 'materia', 'bloque'):
         if not t.get(k):
             error(f'tema {tid}: falta {k}')
-    archivos = ([t['clase']] if t.get('clase') else []) + \
+    if not isinstance(t.get('clases'), list) or [r for r, _ in t['clases'][:2]] != ['Teoría', 'Ejercicios']:
+        error(f'tema {tid}: «clases» tiene que empezar con la de Teoría y la de Ejercicios')
+    archivos = [u for _, u in t.get('clases', []) if u] + \
                [u for _, u in t.get('teoria', [])] + \
                [u for _, _, u in t.get('ejercicios', []) if u]
     for a in archivos:
         if not (RAIZ / a).is_file():
             error(f'tema {tid}: no existe {a}')
-    if not t.get('clase'):
-        pendientes.append(f'tema {tid}: sin clase para proyectar')
+    for rotulo, u in t.get('clases', []):
+        if not u:
+            pendientes.append(f'tema {tid}: falta la clase de {rotulo.lower()}')
 
 # ── nada de claves ──
 for p in (RAIZ / 'cursillo').rglob('*'):

@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Números fraccionarios y decimales · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: números fraccionarios y decimales. Fracciones y su clasificación, equivalentes e irreducibles, decimales, conversión y generatriz, con sus demostraciones, y la fracción de lo que queda.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* de qué ejercicio del material sale cada uno */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+/* las afirmaciones I), II)… de un ejercicio, una por renglón */
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm span{display:block}
+/* una fórmula sola, grande */
+.forma-grande{margin:.1em 0 .5em; font-size:2em; text-align:center}
+/* el período: la raya arriba de las cifras que se repiten */
+.sobre{position:relative; display:inline-block}
+.sobre::before{content:""; position:absolute; left:.05em; right:0; top:.18em; border-top:.06em solid currentColor}
+/* las reglas: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.1em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:middle;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:middle}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+.reglas tr.regla-ojo th{color:var(--dest)}
+.reglas small{font-size:.75em; color:var(--lapiz)}
+.reglas tr[data-desde]:not(.fig-ve) :is(th,td), .reglas tr[data-desde]:not(.fig-ve) + tr :is(th,td){border-top-color:transparent}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas, .tortas, .barra){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)} }
+.teoria-figura .reglas{font-size:1.05em; margin-top:.2em}
+/* una expresión larga de un enunciado, sola en su renglón */
+.expr{display:block; margin:.3em 0; text-align:center; line-height:1.2}
+@media (max-width:700px){ .expr{overflow-x:auto; overflow-y:hidden; padding:.2em 0} }
+/* la barra de lo que queda */
+.barra{margin:0 0 .4em}
+.barra svg{display:block; max-width:100%; height:auto}
+.barra rect{stroke:var(--tinta); stroke-width:1.5}
+.barra rect.vacio{fill:var(--papel)}
+.barra rect.v1{fill:var(--acento-suave)}
+.barra rect.v2{fill:var(--dest-suave)}
+.barra rect.q{fill:var(--papel-2); stroke-width:3}
+.barra text{font-family:var(--sans); font-size:15px; fill:var(--tinta); text-anchor:middle}
+/* las tortas del número mixto */
+.tortas{margin:0}
+.tortas svg{display:block; max-width:100%; height:auto}
+.tortas path{stroke:var(--tinta); stroke-width:1.5; fill:var(--papel)}
+.tortas path.lleno{fill:var(--acento-suave)}
+.tortas path.lleno.sobra{fill:var(--dest-suave)}
+.tortas figcaption{font-family:var(--sans); font-size:.8em; color:var(--lapiz); margin-top:.3em}
+/* las opciones cortas (números, fracciones), en fila */
+:is(#mc-I1,#mc-I2,#mc-I4,#mc-I5,#mc-F1,#mc-F2,#mc-F4,#mc-F5) .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:2em}
+:is(#mc-I3,#mc-F3) .mc-ops{grid-template-columns:minmax(0,1fr); row-gap:.1em}
+/* la fórmula del número mixto, a la derecha, entre las tortas y las reglas */
+.forma-mixto{font-size:1.45em; margin:.3em 0 .2em; text-align:left}
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa :is(.reglas, .tortas)){max-width:none}
+body[data-solo="1"] .teoria-diapo:has(.reglas, .tortas, .barra) .teoria-enun{font-size:1.2em}
+body[data-solo="1"] .teoria-figura .reglas{font-size:1.15em}
+body[data-solo="1"] .teoria-figura .reglas :is(th,td){padding-block:.18em}
+body[data-solo="1"] .forma-grande{font-size:1.7em; margin:0 0 .3em}
+body[data-solo="1"] .teoria-diapo .teoria-tit{font-size:1.85em; margin-bottom:8px}
+body[data-solo="1"] .teoria-diapo .teoria-enun{margin-bottom:10px}
+@media (max-width:700px){
+  .teoria-cuerpo.con-figura:has(.reglas, .tortas, .barra){grid-template-columns:minmax(0,1fr)}
+  .teoria-figura:has(.reglas){overflow-x:auto}
+  .reglas, body[data-solo="1"] .teoria-figura .reglas{font-size:.95em}
+  .reglas th{display:block; padding:.45em 0 0}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  :is(#mc-I1,#mc-I2,#mc-I4,#mc-I5,#mc-F1,#mc-F2,#mc-F4,#mc-F5) .mc-ops{grid-template-columns:repeat(2,max-content)}
+  .forma-mixto{font-size:1.2em}
+  .forma-grande{font-size:1.5em}
+}
+</style>
+</head>
+<body data-diapos=".diagnostico-diapo, .teoria-diapo, .ejemplo-diapo, .problema-diapo, .desafio">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Números fraccionarios y decimales</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Números fraccionarios y decimales</h1>
+    <p class="bajada">«Dios hizo los números enteros; todo lo demás es obra del hombre.»<span class="firma">Leopold Kronecker, según Heinrich Weber, 1893</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidad 5</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a un tema">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <div id="diagnostico-lugar"></div>
+
+  <!-- sin introducción (Juan, 28/11): el motor solo necesita el lugar del recorrido -->
+  <div id="recorrido" hidden></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Sigue la unidad 5 (Números fraccionarios y
+    decimales) del programa de Aritmética y Álgebra. Los ejercicios que se proyectan son los del
+    ejercitario y el cuestionario del cursillo, transcriptos con sus opciones y su número; la
+    teoría, las demostraciones y los ejemplos son propios. Cada respuesta y cada opción de esta
+    página están verificadas en <span class="ec">verificacion/cursillo_fracciones.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas (a, b, c, d, x…): MCD, MCM y las
+   palabras quedan derechas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+/* de qué ejercicio del material sale */
+const fte = s => `<span class="fuente">${s}</span>`;
+/* el período, con la raya arriba: per('0,', '3') es 0,3 con la raya sobre el 3 */
+const per = (antes, p) => `${antes}<span class="sobre">${p}</span>`;
+/* un número mixto: mx(5, 3, 4) es 5 enteros y 3/4 */
+const mx = (e, n, d) => `${e}&#8239;${Q(String(n), String(d))}`;
+/* las afirmaciones I), II)… de un ejercicio */
+const E42 = n => fte(`Ejercitario 4.2, ejercicio ${n}`);
+const CU = n => fte(`Cuestionario, tema ${n}`);
+/* una expresión larga, sola en su renglón */
+const expr = s => `<span class="expr">${s}</span>`;
+const E41 = n => fte(`Ejercitario 4.1, ejercicio ${n}`);
+const af = (...xs) => `<span class="afirm">${xs.map(x => `<span>${x}</span>`).join('')}</span>`;
+/* las reglas: [nombre, lo que dice, el paso con que llega, clase] */
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a, desde, cls]) =>
+  `<tr${desde ? ` data-desde="${desde}"` : ''}${cls ? ` class="${cls}"` : ''}><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+/* n/d de torta: tortas partidas en d porciones, con n pintadas. Las porciones
+   de la última torta, que no llega a estar entera, van en otro color. */
+const tortas = (n, d, pie, desde) => {
+  const R = 34, paso = 2 * R + 14, k = Math.ceil(n / d), enteras = Math.floor(n / d);
+  const pt = (cx, a) => `${(cx + R * Math.cos(a)).toFixed(1)} ${(R + 4 + R * Math.sin(a)).toFixed(1)}`;
+  let s = '';
+  for (let i = 0; i < k; i++) {
+    const cx = R + 4 + i * paso;
+    for (let j = 0; j < d; j++) {
+      const a0 = -Math.PI / 2 + 2 * Math.PI * j / d, a1 = a0 + 2 * Math.PI / d;
+      const cls = i * d + j < n ? (i < enteras ? 'lleno' : 'lleno sobra') : '';
+      s += `<path class="${cls}" d="M${cx} ${R + 4} L${pt(cx, a0)} A${R} ${R} 0 0 1 ${pt(cx, a1)} Z"/>`;
+    }
+  }
+  const W = k * paso;
+  return `<figure class="tortas"${desde ? ` data-desde="${desde}"` : ''}><svg viewBox="0 0 ${W} ${2 * R + 8}" width="${W}" role="img"
+    aria-label="${n} porciones de tortas partidas en ${d}">${s}</svg><figcaption>${pie}</figcaption></figure>`;
+};
+
+/* La barra de la fracción de lo que queda: el total partido en 10. Con el
+   paso 1 se pintan los 2/5 vendidos; con el 2, la mitad de lo que quedaba; con
+   el 3, se marca lo que queda, 3/10 del total. */
+const barra = () => {
+  const u = 44, h = 44, x0 = 4, y0 = 22;
+  const parte = (desde, cls, i0, n, rot) => `<g data-desde="${desde}">${
+    Array.from({ length:n }, (_, k) => `<rect class="${cls}" x="${x0 + (i0 + k) * u}" y="${y0}" width="${u}" height="${h}"/>`).join('')}
+    <text x="${x0 + (i0 + n / 2) * u}" y="${y0 + h + 22}">${rot}</text></g>`;
+  return `<figure class="barra"><svg viewBox="0 0 ${10 * u + 8} ${y0 + h + 32}" width="${10 * u + 8}" role="img"
+    aria-label="Una barra partida en 10: se venden 4 décimos, después 3, y quedan 3">
+    <text x="${x0 + 5 * u}" y="14">el total</text>
+    ${Array.from({ length:10 }, (_, k) => `<rect class="vacio" x="${x0 + k * u}" y="${y0}" width="${u}" height="${h}"/>`).join('')}
+    ${parte(1, 'v1', 0, 4, 'vende 2/5')}${parte(2, 'v2', 4, 3, 'la mitad del resto')}${parte(3, 'q', 7, 3, 'queda 3/10')}
+  </svg></figure>`;
+};
+
+
+const TEMAS = [
+{
+  n:1, corto:'Fracciones', titulo:'Las fracciones y su clasificación', pag:'fracciones y su clasificación',
+  teoria:[
+    { id:'fraccion', cajon:'definicion', chip:'Idea A · Definición', titulo:'Fracción',
+      pregunta:`Se reparten 3 tortas entre 4 personas, en partes iguales. ¿Cuánto le toca a cada una?`,
+      enun:`Una <b>fracción</b> es el cociente de dos enteros: el numerador es el dividendo y el denominador, el divisor.`,
+      figura:`<p class="forma-grande">${M(`${Q('a', 'b')} = a : b`)}</p>` + reglas(['El numerador', `${M('a')}: cuántas partes se toman`, 1],
+                  ['El denominador', `${M('b')}: en cuántas partes iguales se partió la unidad`, 1],
+                  ['Cuidado', `${M('b ≠ 0')}: no se divide por 0`, 2, 'regla-ojo']),
+      revela:{ txt:`${M(`3 : 4 = ${Q('3', '4')}`)} de torta. Es lo mismo tomar 3 partes de una torta partida en 4 que repartir 3 tortas entre 4.` },
+      mas:[`Dos lecturas del mismo número: «tres de cuatro partes» y «tres dividido cuatro». Es la idea A.`] },
+    { id:'por-denominador', cajon:'definicion', chip:'Definición', titulo:'Decimal o común',
+      pregunta:`¿${M(Q('7', '35'))} es una fracción decimal?`,
+      enun:`Se mira el <b>denominador</b>: si es una potencia de 10 (10, 100, 1.000…), la fracción es <b>decimal</b>; si no, es <b>común</b>.`,
+      figura:reglas(['Decimal', `${M(Q('1', '10'))}, ${M(Q('74', '100'))}, ${M(Q('165', '1.000'))}`, 1],
+                  ['Común', `${M(Q('3', '4'))}, ${M(Q('7', '35'))}, ${M(Q('11', '2'))}`, 1],
+                  ['Cuidado', `se mira cómo está escrita: ${M(`${Q('11', '2')} = ${Q('55', '10')}`)}`, 3, 'regla-ojo']),
+      revela:{ txt:`Así escrita, no: 35 no es potencia de 10. Pero ${M(`${Q('7', '35')} = ${Q('1', '5')} = ${Q('2', '10')}`)}, y escrita así, sí.` },
+      mas:[`Cuáles se pueden escribir con una potencia de 10 abajo lo dice el denominador, cuando la fracción ya no se puede simplificar: es el tema 3.`] },
+    { id:'por-terminos', cajon:'definicion', chip:'Definición', titulo:'Propia, impropia, igual a la unidad',
+      pregunta:`¿${M(Q('5', '3'))} es más o menos que un entero?`,
+      enun:`Se comparan los dos términos, en valor absoluto: dicen si la fracción es menos, igual o más que un entero.`,
+      figura:reglas(['Propia', `${M('|a| < |b|')}: menos que 1, como ${M(Q('3', '7'))}`, 1],
+                  ['Igual a la unidad', `${M('a = b')}: vale 1, como ${M(Q('5', '5'))}`, 1],
+                  ['Impropia', `${M('|a| > |b|')}: más que 1, como ${M(Q('11', '7'))}`, 1]),
+      revela:{ txt:`Más: ${M(Q('5', '3'))} son 5 tercios, y con 3 tercios ya se completa un entero. Es impropia.` },
+      mas:[`Con signo se mira el valor absoluto: ${M(`−${Q('3', '4')}`)} es propia, porque 3 es menor que 4.`] },
+    { id:'mixto', cajon:'definicion', chip:'Idea A · Definición', titulo:'El número mixto',
+      pregunta:`¿Cuántas tortas enteras hay en ${M(Q('23', '4'))} de torta? ¿Cuánto sobra?`,
+      verFigura:true,
+      enun:`Una impropia se escribe como <b>número mixto</b>: la parte entera y una fracción propia. Sale de la <b>división entera</b> de la unidad 3.`,
+      figura:tortas(23, 4, `${M(Q('23', '4'))}: cada torta, partida en 4`) +
+        `<p class="forma-grande forma-mixto" data-desde="1">${M('D = d · c + r')}  ⇒  ${M(`${Q('D', 'd')} = c`)}&#8239;${M(Q('r', 'd'))}</p>` +
+        reglas(['De ida', `${M('23 = 4 · 5 + 3')}, así que ${M(`${Q('23', '4')} = ${mx(5, 3, 4)}`)}`, 2],
+               ['De vuelta', `${M(`${mx(5, 3, 4)} = ${Q('5 · 4 + 3', '4')} = ${Q('23', '4')}`)}`, 3],
+               ['Cuidado', `${M(mx(5, 3, 4))} es ${M(`5 + ${Q('3', '4')}`)}, no ${M(`5 · ${Q('3', '4')}`)}`, 3, 'regla-ojo']),
+      revela:{ txt:`5 tortas enteras y sobran 3 porciones de 4: ${M(mx(5, 3, 4))}, que se lee «5 enteros y 3 cuartos».` },
+      mas:['Para hacer cuentas, el número mixto se vuelve a pasar a fracción.'] },
+    { id:'por-denominadores', cajon:'definicion', chip:'Definición', titulo:'Homogéneas y heterogéneas',
+      pregunta:`¿Qué suma es más fácil: ${M(`${Q('3', '4')} + ${Q('1', '4')}`)} o ${M(`${Q('1', '3')} + ${Q('3', '4')}`)}?`,
+      enun:`Se comparan los <b>denominadores</b> de varias fracciones.`,
+      figura:reglas(['Homogéneas', `el mismo denominador: ${M(Q('3', '4'))}, ${M(Q('17', '4'))}, ${M(Q('11', '4'))}`, 1],
+                  ['Heterogéneas', `denominadores distintos: ${M(Q('1', '3'))}, ${M(Q('3', '4'))}, ${M(Q('7', '11'))}`, 1],
+                  ['Para sumar', `las homogéneas, sumando los numeradores; las heterogéneas, primero se hacen homogéneas con el MCM de los denominadores`, 3]),
+      revela:{ txt:`La primera: son homogéneas, y ${M(`${Q('3', '4')} + ${Q('1', '4')} = ${Q('4', '4')} = 1`)}. En la segunda hay que llevar los dos a doceavos.` },
+      mas:[`El MCM de la unidad 4: ${M(`${Q('1', '3')} + ${Q('3', '4')} = ${Q('4', '12')} + ${Q('9', '12')} = ${Q('13', '12')}`)}.`] },
+  ],
+  ejemplos:[
+    { tras:'mixto', titulo:'¿Por qué la división entera da el número mixto?', prosa:true, fija:1,
+      enun:`Escribir ${M(Q('38', '7'))} como número mixto, y probar que vale lo mismo.`,
+      pasos:[
+        `Lo que se busca: la parte entera y la fracción propia de ${M(Q('38', '7'))}, y que cada paso sea una ley.`,
+        P('La división entera de 38 entre 7: el múltiplo de 7 de abajo es 35.', '38 = 7 · 5 + 3'),
+        P('Divido los dos miembros entre 7.', `${Q('38', '7')} = ${Q(`${N('7 · 5 + 3')}`, '7')}`),
+        P('Reparto el denominador: (a + b) : c = a : c + b : c, la distributiva de la división.', ` = ${Q('7 · 5', '7')} + ${Q('3', '7')}`),
+        P('Simplifico: 7 · 5 entre 7 es 5.', ` = 5 + ${Q('3', '7')}`),
+      ],
+      final:`${M(mx(5, 3, 7))}: el cociente es la parte entera y el resto, el numerador`,
+      control:`De vuelta, la parte entera por el denominador, más el numerador:${A(`${Q('5 · 7 + 3', '7')} = ${Q('38', '7')} ✓`)}` },
+    { tras:'mixto', titulo:'De número mixto a fracción', prosa:true, fija:1,
+      enun:`Escribir ${M(mx(4, 2, 9))} como fracción.`,
+      pasos:[
+        `Lo que se busca: una sola fracción que valga ${M(mx(4, 2, 9))}.`,
+        P('Un número mixto es una suma.', `${mx(4, 2, 9)} = 4 + ${Q('2', '9')}`),
+        P(`Escribo el 4 con denominador 9: ${M('4 = 36 : 9')}.`, ` = ${N(Q('36', '9'))} + ${Q('2', '9')}`),
+        P('Son homogéneas: sumo los numeradores.', ` = ${Q('38', '9')}`),
+      ],
+      final:M(Q('38', '9')),
+      control:`De ida, con la división entera de 38 entre 9:${A('38 = 9 · 4 + 2')}cociente 4 y resto 2 ✓` },
+  ],
+  problemas:[],
+  preguntas:[
+    { p:'¿Por qué el denominador no puede ser 0?',
+      r:'Porque 3/0 sería 3 : 0, y no hay ningún número que multiplicado por 0 dé 3.' },
+    { p:'¿6/2 es una fracción? Vale 3.',
+      r:'Sí: es un entero escrito como fracción. Pasa siempre que el numerador es múltiplo del denominador.' },
+    { p:'¿7/35 es común y 2/10 es decimal, si valen lo mismo?',
+      r:'Sí: esa clasificación mira cómo está escrita, no cuánto vale. Es como 0,5 y 0,50: el mismo número escrito de dos maneras.' },
+    { p:'En 5 3/4, ¿el 5 multiplica al 3/4?',
+      r:'No: entre la parte entera y la fracción no hay ningún signo, y se suman. 5 3/4 es 5 + 3/4. Por eso, para hacer cuentas, conviene pasarlo a fracción: 23/4.' },
+    { p:'¿El resto de la división entera puede ser más grande que el divisor?',
+      r:'No: si sobraran 4 cuartos o más, alcanzaría para una torta entera más. Por eso la fracción del número mixto siempre es propia.' },
+    { p:'¿Y la fracción igual a la unidad, es propia o impropia?',
+      r:'Para el material es una clase aparte: ni propia ni impropia. Hay libros que la cuentan entre las impropias.' },
+  ],
+  notas:`<p><b>Ritmo.</b> Es vocabulario: un cuarto de hora. Las cinco palabras se usan en los
+      enunciados del examen («fracción propia», «fracción mixta», «común»), y por eso cada una tiene
+      su diapositiva, con una pregunta antes.</p>
+    <p><b>La idea A</b>, que se va a repetir en toda la clase: una fracción es una división. Las
+      dos lecturas de 3/4 («tres de cuatro partes» y «tres dividido cuatro») dicen lo mismo, y la
+      pregunta de las tortas lo muestra: repartir 3 tortas entre 4 da 3/4 a cada uno. Es la idea
+      que hace andar el número mixto (la división entera) y, después, el decimal (la división
+      hasta el final) y la generatriz (deshacerla).</p>
+    <p><b>Lo que hay que precisar del material de lectura</b>, sin hacer de eso un tema:</p>
+    <ul>
+      <li>Una fracción es el cociente de dos enteros <b>con el denominador distinto de 0</b>. Está
+        en la diapositiva, en la fila «Cuidado».</li>
+      <li>«Decimal» y «común» dependen de cómo está escrita la fracción, no del número: 7/35 es
+        común y vale 2/10. Cuáles se pueden escribir como decimales lo dice el tema 3.</li>
+      <li>En el material, «igual a la unidad» es una tercera clase, al lado de propia e impropia.
+        Así lo toma el examen.</li>
+    </ul>
+    <p><b>El número mixto</b> sale de la división entera de la unidad 3: el cociente es la parte
+      entera; el resto, el numerador; el divisor, el denominador. Los dos ejemplos lo hacen de ida
+      y de vuelta, con la ley de cada paso: la distributiva de la división es la que reparte el
+      denominador. Lo que más traba: leer 5 3/4 como 5 · 3/4. Conviene decirlo en voz alta: «cinco
+      <b>y</b> tres cuartos».</p>
+    <p>El ítem 1 del diagnóstico mide esto. Quien eligió 6 1/4 dividió por exceso (el cociente de
+      más y su resto r′, de la unidad 3); quien eligió 3 5/4, intercambió cociente y resto, y le
+      quedó una fracción impropia en el mixto, que es la señal de que algo salió mal.</p>
+    <p>Homogéneas y heterogéneas son la puerta de la suma: con el MCM de la unidad 4. El material
+      de lectura no enseña las operaciones con fracciones, pero todos los ejercicios las usan.</p>`
+},
+{
+  n:2, corto:'Equivalentes', titulo:'Equivalentes e irreducibles', pag:'fracciones equivalentes e irreducibles',
+  teoria:[
+    { id:'equivalentes', cajon:'definicion', chip:'Definición', titulo:'Fracciones equivalentes',
+      pregunta:`¿${M(Q('2', '3'))} y ${M(Q('10', '15'))} son el mismo número?`,
+      enun:`Son <b>equivalentes</b> cuando representan la misma cantidad. Se consiguen multiplicando o dividiendo <b>los dos términos</b> por el mismo número.`,
+      figura:reglas(['Amplificar', `${M(`${Q('2', '3')} = ${Q('2 · 5', '3 · 5')}`)} ${M(`= ${Q('10', '15')}`)}`, 1],
+                  ['Simplificar', `${M(`${Q('12', '30')} = ${Q('12 : 6', '30 : 6')}`)} ${M(`= ${Q('2', '5')}`)}`, 1],
+                  ['Cuidado', `sumar lo mismo arriba y abajo no sirve: ${M(`${Q('2 + 1', '3 + 1')} = ${Q('3', '4')}`)}, y ${M(`${Q('3', '4')} ≠ ${Q('2', '3')}`)}`, 3, 'regla-ojo']),
+      revela:{ txt:`Sí: ${M(Q('10', '15'))} es ${M(Q('2', '3'))} con los dos términos multiplicados por 5.` },
+      mas:[`Multiplicar arriba y abajo por 5 es multiplicar por ${M(`${Q('5', '5')} = 1`)}: el número no cambia.`] },
+    { id:'cruzados', cajon:'teorema', chip:'Teorema', titulo:'Los productos cruzados',
+      pregunta:`¿${M(Q('14', '21'))} y ${M(Q('6', '9'))} son equivalentes? ¿Se puede saber sin simplificar?`,
+      enun:`Dos fracciones son equivalentes exactamente cuando sus <b>productos cruzados</b> son iguales.`,
+      figura:`<p class="forma-grande">${M(`${Q('a', 'b')} = ${Q('c', 'd')}`)}  ⇔  ${M('a · d = b · c')}</p>` +
+        reglas(['Con números', `${M(`${Q('14', '21')} = ${Q('6', '9')}`)} porque ${M('14 · 9 = 126')} y ${M('21 · 6 = 126')}`, 2],
+               ['Para comparar', `con los denominadores positivos, ${M(`${Q('a', 'b')} < ${Q('c', 'd')}`)} cuando ${M('a · d < b · c')}`, 3]),
+      revela:{ txt:`Sí: ${M('14 · 9 = 126')} y ${M('21 · 6 = 126')}. Los dos productos son iguales.` },
+      mas:['De dónde sale, en el ejemplo que sigue.'] },
+    { id:'irreducible', cajon:'definicion', chip:'Definición', titulo:'Irreducible',
+      pregunta:`¿Se puede simplificar ${M(Q('5', '7'))}? ¿Y ${M(Q('27', '4'))}?`,
+      enun:`Una fracción es <b>irreducible</b> cuando sus términos son <b>primos entre sí</b>: su MCD es 1. Para llegar de una vez, se dividen los dos términos por su <b>MCD</b>.`,
+      figura:reglas(['Irreducibles', `${M(Q('3', '5'))}, ${M(Q('7', '11'))}, ${M(Q('27', '4'))}: el MCD de los términos es 1`, 1],
+                  ['De una vez', 'se dividen los dos términos por el MCD', 1],
+                  ['De a poco', 'se divide por divisores comunes, hasta que no quede ninguno: se llega a la misma', 1],
+                  ['Cuidado', `${M(Q('27', '4'))} es irreducible aunque 27 no sea primo: lo que importa es que no tengan divisores comunes`, 3, 'regla-ojo']),
+      revela:{ txt:`No, ninguna de las dos: 5 y 7 no tienen divisores comunes, y 27 y 4 tampoco. Las dos son irreducibles.` },
+      mas:['Que dividir por el MCD deja una irreducible no es casualidad: se prueba en el último ejemplo.'] },
+  ],
+  ejemplos:[
+    { tras:'cruzados', titulo:'¿Por qué los productos cruzados son iguales?', prosa:true, fija:1,
+      enun:`Probar que si ${M(`${Q('a', 'b')} = ${Q('c', 'd')}`)}, entonces ${M('a · d = b · c')}.`,
+      pasos:[
+        `Lo que se sabe: las dos fracciones son iguales, y ${M('b')} y ${M('d')} no son 0. Lo que se busca: una igualdad sin denominadores.`,
+        P('Parto de lo que se sabe.', `${Q('a', 'b')} = ${Q('c', 'd')}`),
+        P('Multiplico los dos miembros por b · d.', `${Q('a', 'b')} ${N('· b · d')} = ${Q('c', 'd')} ${N('· b · d')}`),
+        P('Simplifico: b con b en el primer miembro, y d con d en el segundo.', 'a · d = c · b'),
+        P('Conmutativa del producto: c · b es b · c.', 'a · d = b · c'),
+      ],
+      final:`${M('a · d = b · c')}: los productos cruzados son iguales`,
+      control:`Con ${M(`${Q('14', '21')} = ${Q('6', '9')}`)}:${A('14 · 9 = 126', '21 · 6 = 126')}los dos dan 126 ✓` },
+    { tras:'irreducible', titulo:'Simplificar de una vez', prosa:true, fija:1,
+      enun:`Escribir ${M(Q('120', '168'))} como fracción irreducible.`,
+      pasos:[
+        `Lo que se busca: el MCD de 120 y 168, para dividir por él una sola vez.`,
+        P('Descompongo en factores primos, como en la unidad 4.', '120 = 2^3 · 3 · 5', '168 = 2^3 · 3 · 7'),
+        P('El MCD: los factores comunes, con el menor exponente.', 'MCD(120, 168) = 2^3 · 3', ' = 24'),
+        P('Divido los dos términos por 24.', `${Q('120', '168')} = ${Q(`120 ${N(': 24')}`, `168 ${N(': 24')}`)}`, ` = ${Q('5', '7')}`),
+      ],
+      final:M(Q('5', '7')),
+      control:`Los productos cruzados:${A('120 · 7 = 840', '168 · 5 = 840')}y 5 y 7 no tienen divisores comunes ✓` },
+    { tras:'irreducible', titulo:'¿Por qué dividir por el MCD deja una irreducible?', prosa:true, fija:1,
+      enun:`Probar que si ${M('g = MCD(a, b)')}, ${M('a = g · p')} y ${M('b = g · q')}, entonces ${M(Q('p', 'q'))} es irreducible.`,
+      pasos:[
+        `Lo que se busca: que ${M('p')} y ${M('q')} no tengan ningún divisor común mayor que 1. Se supone que sí tienen uno, ${M('k')}, y se ve qué pasa.`,
+        P('Si k divide a p y a q, escribo p = k · p′ y q = k · q′.', 'p = k · p′', 'q = k · q′'),
+        P('Reemplazo p y q en a y en b.', `a = g · ${N('k · p′')}`, `b = g · ${N('k · q′')}`),
+        `Entonces ${M('g · k')} divide a ${M('a')} y a ${M('b')}: es un divisor común, y como ${M('k > 1')}, es mayor que ${M('g')}.`,
+        `Eso no puede ser: ${M('g')} es el <b>mayor</b> divisor común. Así que ese ${M('k')} no existe.`,
+      ],
+      final:`${M(Q('p', 'q'))} es irreducible: ${M('p')} y ${M('q')} son primos entre sí`,
+      control:`Con ${M(Q('120', '168'))}, ${M('g = 24')}:${A('120 = 24 · 5', '168 = 24 · 7')}y 5 y 7 son primos entre sí ✓` },
+  ],
+  problemas:[
+    { cod:'E42-7', tras:'irreducible', titulo:'Dividir por el MCD', largo:true,
+      enun:`Al dividir el numerador y el denominador de una fracción por el mayor común divisor de ambos la fracción que resulta es:${E42(7)}`,
+      opciones:[
+        { t:'igual a la unidad', error:'creyó que se divide cada término por sí mismo' },
+        { t:'una fracción igual a la primitiva', ok:true },
+        { t:'un quebrado impropio' },
+        { t:'una fracción propia', error:'creyó que simplificar achica la fracción' },
+        { t:'una fracción mixta' } ] },
+  ],
+  preguntas:[
+    { p:'¿Por qué no se puede sumar el mismo número arriba y abajo?',
+      r:'Porque cambia el número: (2 + 1)/(3 + 1) da 3/4, y 3/4 no es 2/3. Multiplicar arriba y abajo por 5 es multiplicar por 5/5, que es 1; sumar no es nada parecido.' },
+    { p:'¿Los productos cruzados sirven también para ver cuál es más grande?',
+      r:'Sí, con los denominadores positivos: 2/3 < 3/4 porque 2 · 4 = 8 es menor que 3 · 3 = 9.' },
+    { p:'Si simplifico de a poco, ¿llego a la misma fracción que con el MCD?',
+      r:'Sí: la irreducible es una sola. Con el MCD se llega en un solo paso; de a poco, en varios, y hay que fijarse de no dejar ningún divisor común.' },
+    { p:'¿27/4 es irreducible, si 27 no es primo?',
+      r:'Sí: no hace falta que cada término sea primo. Hace falta que no tengan divisores comunes, que sean primos entre sí.' },
+    { p:'En la demostración del MCD, ¿por qué se supone lo contrario?',
+      r:'Porque es más fácil ver que algo no puede pasar: si p y q tuvieran un divisor común, el MCD de a y b sería más grande. Como el MCD es el mayor, ese divisor no existe.' },
+    { p:'En el 7, ¿por qué no es «una fracción propia»?',
+      r:'Porque simplificar no cambia el valor: 9/6 simplificada da 3/2, que sigue siendo impropia.' },
+  ],
+  notas:`<p><b>Ritmo.</b> Unos 20 minutos: tres teorías, tres ejemplos cortos y un ejercicio.</p>
+    <p><b>Equivalentes.</b> La idea que tiene que quedar: multiplicar o dividir los dos términos por
+      el mismo número es multiplicar por 1. La fila «Cuidado» es el error de los que suman lo mismo
+      arriba y abajo: conviene preguntarlo antes de mostrarla.</p>
+    <p><b>Los productos cruzados</b> se demuestran en la pizarra, con la ley de cada paso: se
+      multiplica por b · d para sacar los denominadores. La vuelta (si a · d = b · c, las
+      fracciones son iguales) es el mismo camino al revés: se dividen los dos miembros por b · d.
+      El material de lectura lo dice en una línea, sin demostrar.</p>
+    <p><b>Irreducible.</b> El material la define con «primos entre sí», que es la unidad 4: el MCD
+      es 1. El ejemplo de 120/168 usa la descomposición en factores primos y el MCD de la
+      unidad 4. La última demostración es por el absurdo, la primera de la clase: si no alcanza
+      el tiempo, se cuenta en voz alta y se pasa al ejercicio.</p>
+    <p>El ítem 2 del diagnóstico mide esto. El que eligió 42/63 o 4/6 dividió por un divisor común
+      que no es el MCD y se quedó a mitad de camino; el que eligió 42/84 restó en vez de dividir.</p>
+    <p><b>Ejercicio 7 del 4.2.</b> La regla: dividir los dos términos por el mismo número da una
+      fracción equivalente, y si ese número es el MCD, además es irreducible. Así que la que
+      resulta vale lo mismo que la primitiva: <b>la B</b>. La A es el que divide cada término por
+      sí mismo. La C, la D y la E dependen de la fracción: simplificar no cambia el valor, así que
+      9/6 da 3/2 (impropia) y 2/4 da 1/2 (propia). El que eligió la D cree que simplificar achica.
+      «Igual a la primitiva» quiere decir equivalente: de valor igual, no escrita igual.</p>`
+},
+{
+  n:3, corto:'Decimales', titulo:'Los números decimales y su clasificación', pag:'números decimales y su clasificación',
+  teoria:[
+    { id:'decimal', cajon:'definicion', chip:'Idea A · Definición', titulo:'Número decimal',
+      pregunta:`¿Cuánto es ${M('3 : 8')}? ¿Y ${M('1 : 3')}?`,
+      enun:`Si se hace la división de la fracción hasta el final, con coma, sale su <b>número decimal</b>: la parte entera, la coma y la parte decimal.`,
+      figura:reglas(['Las partes', `en 456,347: la parte entera es 456 y la parte decimal, 347`, 1],
+                  ['Termina', `${M(`${Q('3', '8')} = 0,375`)}: la división llega a resto 0`, 1],
+                  ['No termina', `${M(`${Q('1', '3')} = 0,333…`)}: el resto vuelve a ser 1 una y otra vez`, 2]),
+      revela:{ txt:`${M('3 : 8 = 0,375')}, y la división termina. ${M('1 : 3 = 0,333…')}, y no termina nunca: siempre sobra 1.` },
+      mas:['La fracción y el decimal son dos maneras de escribir el mismo número: es la idea A otra vez.'] },
+    { id:'periodo', cajon:'lenguaje', chip:'Lenguaje', titulo:'El período, con su raya',
+      pregunta:`En ${M(`${Q('22', '7')} = 3,142857142857…`)}, ¿qué cifras se repiten?`,
+      enun:`Las cifras que se repiten forman el <b>período</b>. Se escriben una sola vez, con una <b>raya arriba</b>.`,
+      figura:reglas(['Una cifra', `${M(`0,333… = ${per('0,', '3')}`)}, y ${M(`${Q('1', '3')} = ${per('0,', '3')}`)}`, 1],
+                  ['Dos cifras', `${M(`2,5353… = ${per('2,', '53')}`)}, y ${M(`${Q('251', '99')} = ${per('2,', '53')}`)}`, 1],
+                  ['Seis cifras', `${M(`${Q('22', '7')} = ${per('3,', '142857')}`)}`, 2],
+                  ['Cuidado', `la raya va solo sobre lo que se repite: ${M(`0,8333… = ${per('0,8', '3')}`)}`, 3, 'regla-ojo']),
+      revela:{ txt:'Se repiten las seis: 142857, una y otra vez.' },
+      mas:['Los puntos suspensivos no dicen qué se repite: 0,1212… podría seguir 0,121233…. La raya no deja dudas. En los enunciados del examen van los puntos.'] },
+    { id:'clases-decimales', cajon:'definicion', chip:'Definición', titulo:'Exactos, periódicos y no periódicos',
+      pregunta:`${M('√2 = 1,41421356…')}: ¿es periódico?`,
+      enun:`Según cómo termina la parte decimal, hay tres clases, y los periódicos son de dos tipos.`,
+      figura:reglas(['Exacto', `termina: ${M(`${Q('3', '4')} = 0,75`)}`, 1],
+                  ['Periódico puro', `el período empieza justo después de la coma: ${M(`${Q('4', '11')} = ${per('0,', '36')}`)}`, 1],
+                  ['Periódico mixto', `antes del período hay cifras que no se repiten, la <b>parte no periódica</b>: ${M(`${Q('7', '18')} = ${per('0,3', '8')}`)}`, 1],
+                  ['No periódico', `infinitas cifras, sin período: ${M('π')}, ${M('√2')}. No vienen de ninguna fracción`, 2]),
+      revela:{ txt:`No: sus cifras siguen sin repetirse nunca. ${M('√2')} no es una fracción: es un número <b>irracional</b>.` },
+      mas:[`En ${per('0,3', '8')}, el 3 es la parte no periódica y el 8, el período.`] },
+  ],
+  ejemplos:[],
+  problemas:[],
+  preguntas:[
+    { p:'¿0,999… es periódico? ¿Cuánto vale?',
+      r:'Es periódico puro, de período 9. Y vale exactamente 1: se ve con la generatriz, en el tema 5.' },
+    { p:'¿Por qué la raya y no los puntos suspensivos?',
+      r:'Porque los puntos no dicen qué se repite. 0,1212… podría ser 0,12 con el 12 repitiéndose o cualquier otra cosa. Con la raya no hay dudas.' },
+    { p:'¿π no es 22/7?',
+      r:'No: 22/7 da 3,142857142857…, que es periódico. π da 3,14159265…, y no se repite nunca. 22/7 es una aproximación de π que se usa para hacer cuentas.' },
+    { p:'¿Hay decimales que no terminan y no se repiten?',
+      r:'Sí, los no periódicos, como π y √2. No vienen de ninguna fracción: por eso se llaman irracionales.' },
+  ],
+  notas:`<p><b>Ritmo.</b> Los temas 3 y 4 van juntos, unos 35 minutos: este es vocabulario, el 4 tiene
+      las dos demostraciones.</p>
+    <p><b>La idea A</b> otra vez: el decimal es la división hecha hasta el final. La pregunta de 3 : 8
+      y 1 : 3 se hace en el pizarrón, con la división a mano: en la segunda se ve el resto 1 que
+      vuelve. Eso prepara la demostración del tema 4.</p>
+    <p><b>La notación.</b> Desde acá el período va con la raya arriba. Los enunciados del examen
+      usan los puntos suspensivos: conviene escribir las dos cosas las primeras veces.</p>
+    <p><b>Lo que hay que precisar del material de lectura</b>, sin decir que está mal:</p>
+    <ul>
+      <li>Define el número decimal como «la expresión lineal de una fracción», y después pone
+        π y √2 entre los decimales. Lo correcto: los exactos y los periódicos vienen de una fracción;
+        los no periódicos, no (son irracionales).</li>
+      <li>«Un número decimal representa una partición de la unidad en 10, 100, 1000 partes»: eso
+        vale para los exactos.</li>
+      <li>Dice que los decimales «pueden ser exactos o periódicos» y después agrega una tercera clase,
+        los no periódicos. Son tres.</li>
+      <li>En la tabla de los periódicos puros, 253/99 da 2,555…, no 2,5353…: el 2,5353… es 251/99.
+        Por eso en la diapositiva va 251/99.</li>
+      <li>En el periódico mixto, al grupo de cifras que no se repite lo llama «parte periódica»: es la
+        <b>parte no periódica</b> (en otros libros, el anteperíodo).</li>
+      <li>Llama «fracción decimal periódica» a los números periódicos. Pero en su punto 2.1, fracción
+        decimal es la que tiene una potencia de 10 abajo. Lo que es periódico es el número decimal.</li>
+    </ul>
+    <p>El ítem 3 del diagnóstico mide este tema y el 4: el que eligió «no periódico» cree que lo que
+      no termina no tiene período.</p>`
+},
+{
+  n:4, corto:'Conversión', titulo:'De fracción a decimal', pag:'conversión de fracciones a decimales',
+  teoria:[
+    { id:'restos', cajon:'teorema', chip:'Idea D · Teorema', titulo:'Los restos se acaban',
+      pregunta:'Al dividir 7 entre 13, ¿cuántos restos distintos puede haber?',
+      enun:`En la división, cada resto es <b>menor que el divisor</b>. Con 13, los restos posibles son 1, 2, …, 12: si nunca sale 0, alguno se repite, y desde ahí se repite todo.`,
+      figura:reglas(['Si sale el resto 0', 'la división termina: decimal exacto', 1],
+                  ['Si no sale', 'antes de 13 pasos vuelve un resto: decimal periódico', 1],
+                  ['El período', `tiene como mucho ${M('d − 1')} cifras, con ${M('d')} el divisor`, 2],
+                  ['Por eso', `una fracción nunca da ${M('π')}: da exacto o periódico`, 3]),
+      revela:{ txt:'Como mucho 12, del 1 al 12: el 0 no cuenta, porque con él la división termina.' },
+      mas:['En el ejemplo, la división de 7 entre 13 con los restos a la vista.'] },
+    { id:'denominador', cajon:'teorema', chip:'Idea C · Teorema', titulo:'El denominador lo dice',
+      pregunta:`Sin dividir: ¿qué decimal da ${M(Q('7', '40'))}? ¿Y ${M(Q('5', '12'))}?`,
+      enun:`Con la fracción <b>irreducible</b>, se descompone el denominador en factores primos (unidad 4) y se miran el 2 y el 5.`,
+      figura:reglas(['Solo 2 y 5', `exacto, con tantas cifras como el mayor exponente: ${M(`${Q('7', '40')} = 0,175`)}, porque ${M('40 = 2^3 · 5')}`, 1],
+                  ['Ni 2 ni 5', `periódico puro: ${M(`${Q('4', '11')} = ${per('0,', '36')}`)}`, 1],
+                  ['Las dos clases', `periódico mixto, con tantas cifras no periódicas como el mayor exponente del 2 o del 5: ${M(`${Q('5', '12')} = ${per('0,41', '6')}`)}, porque ${M('12 = 2^2 · 3')}`, 1],
+                  ['Cuidado', `primero se simplifica: ${M(`${Q('3', '12')} = ${Q('1', '4')}`)} ${M('= 0,25')} es exacto, aunque 12 tenga un 3`, 3, 'regla-ojo']),
+      revela:{ txt:`${M('40 = 2^3 · 5')}: exacto, 3 cifras. ${M('12 = 2^2 · 3')}: mixto, 2 cifras no periódicas.` },
+      mas:['Es la tabla de exponentes de la unidad 4: el 2 y el 5 son los primos del 10.'] },
+  ],
+  ejemplos:[
+    { tras:'restos', titulo:'7 entre 13, hasta que vuelve un resto', prosa:true, fija:1,
+      enun:`Escribir ${M(Q('7', '13'))} como decimal, mirando los restos.`,
+      pasos:[
+        'Lo que se busca: las cifras de 7 : 13. Como 7 es menor que 13, la parte entera es 0, y se sigue con los décimos: cada resto, por 10.',
+        P('70 décimos entre 13: primera cifra, 5.', '70 = 13 · 5 + 5'),
+        P('El resto 5, por 10: segunda cifra, 3.', '50 = 13 · 3 + 11'),
+        P('Tercera cifra, 8.', '110 = 13 · 8 + 6'),
+        P('Cuarta cifra, 4.', '60 = 13 · 4 + 8'),
+        P('Quinta cifra, 6.', '80 = 13 · 6 + 2'),
+        P(`Sexta cifra, 1. Y el resto es ${N('7')}, el del principio: de acá en adelante se repite todo.`, `20 = 13 · 1 + ${N('7')}`),
+        P('Las cifras, en orden: 5, 3, 8, 4, 6, 1. Y vuelven a empezar.', `${Q('7', '13')} = ${per('0,', '538461')}`),
+      ],
+      final:`${M(per('0,', '538461'))}: periódico puro, con un período de 6 cifras`,
+      control:`El período por 13 tiene que volver a dar 7:${A(`13 · ${per('0,', '538461')} = 7`)}y 6 cifras es menos que 12, el máximo ✓` },
+    { tras:'denominador', titulo:'¿Por qué solo 2 y 5 da exacto?', prosa:true, fija:1,
+      enun:`Escribir ${M(Q('7', '40'))} con una potencia de 10 abajo, sin dividir.`,
+      pasos:[
+        'Lo que se busca: amplificar hasta que abajo quede 10, 100 o 1.000. Cada 10 es un 2 por un 5.',
+        P('Descompongo el denominador.', '40 = 2^3 · 5'),
+        P('Para 10^3 hacen falta tres 2 y tres 5: faltan dos 5. Amplifico por 5^2.', `${Q('7', '40')} = ${Q(`7 · ${N('5^2')}`, `2^3 · 5 · ${N('5^2')}`)}`),
+        P('Arriba, 7 · 25. Abajo, 2^3 · 5^3, que es 10^3.', ` = ${Q('175', '1.000')}`),
+        P('175 milésimas.', ' = 0,175'),
+      ],
+      final:`${M('0,175')}: exacto, con 3 cifras, el mayor exponente`,
+      control:`Al revés:${A('0,175 · 40 = 7')}✓` },
+  ],
+  problemas:[
+    { cod:'Cu-1', tras:'denominador', titulo:'¿Qué decimal da?', largo:true,
+      enun:`Al calcular el resultado de la expresión ${expr(`${Q(`1 + (${Q(1, 3)} + ${Q(1, 5)})<sup>−1</sup>`, `2 − ${Q(30, 4)}`)} ÷ ${Q(23, 4)}`)}, se obtiene:${CU(1)}`,
+      opciones:[
+        { t:'un decimal periódico puro', ok:true },
+        { t:'un decimal periódico mixto', error:'se olvidó de dividir por 23/4: −23/44 tiene un 2 en el denominador' },
+        { t:'una fracción decimal' },
+        { t:'un número entero' },
+        { t:'un número irracional', error:'creyó que un decimal que no termina es irracional' } ] },
+  ],
+  preguntas:[
+    { p:'¿Siempre tiene que volver el primer resto?',
+      r:'No siempre el primero, pero alguno vuelve. Si vuelve el primero, el período empieza justo después de la coma (puro); si vuelve otro, antes quedan cifras que no se repiten (mixto).' },
+    { p:'¿Un período puede ser muy largo?',
+      r:'Sí, hasta una cifra menos que el divisor: 1/7 tiene 6 cifras de período, y 1/17 tiene 16.' },
+    { p:'¿Por qué hay que simplificar antes de mirar el denominador?',
+      r:'Porque 3/12 tiene un 3 abajo y sin embargo es 1/4 = 0,25, exacto. El 3 se iba con el de arriba.' },
+    { p:'Con 40 = 2³ · 5, ¿por qué 3 cifras y no 1?',
+      r:'Porque para llegar a una potencia de 10 hay que completar hasta 2³ · 5³ = 1.000: manda el mayor exponente.' },
+    { p:'¿Y por qué con un 3 abajo nunca es exacto?',
+      r:'Porque ninguna potencia de 10 es múltiplo de 3: 10, 100, 1.000 solo tienen 2 y 5. No hay forma de amplificar hasta una.' },
+    { p:'En el Cu-1, ¿el signo menos cambia el tipo de decimal?',
+      r:'No: −1/11 = −0,0909…, periódico puro igual que 1/11. El signo va adelante y no toca las cifras.' },
+  ],
+  notas:`<p><b>Los restos</b> (idea D) responden lo que el material no explica: por qué una fracción da
+      exacto o periódico, y nunca un decimal como π. La división de 7 entre 13 se hace en la pizarra
+      con los restos a la vista; conviene que la hagan ellos en el cuaderno a la par. El material
+      escribe 7/13 = 0,538461 sin marcar el período: es periódico puro, con la raya sobre 538461.</p>
+    <p><b>El denominador</b> (idea C) es la tabla de exponentes de la unidad 4. La demostración del
+      caso exacto se hace con 7/40: con solo 2 y 5 siempre se puede amplificar hasta una potencia de
+      10, y el mayor exponente dice cuántas cifras. Al revés, si hay otro primo (3, 7, 11…) no se
+      puede, porque ninguna potencia de 10 es múltiplo de él: nunca es exacto. Que «ni 2 ni 5» dé
+      puro y «las dos clases» dé mixto se ve en el tema 5: la generatriz de un puro tiene abajo solo
+      nueves (sin 2 ni 5), y la de un mixto, nueves seguidos de ceros.</p>
+    <p>Con la regla, el ítem 3 del diagnóstico: 60 = 2² · 3 · 5, mayor exponente 2, mixto con 2 cifras
+      no periódicas. El que eligió 1 cifra usó el menor exponente.</p>
+    <p><b>Cuestionario, tema 1.</b> La regla: se calcula, se simplifica y se mira el denominador. Arriba,
+      (1/3 + 1/5)⁻¹ = (8/15)⁻¹ = 15/8, y 1 + 15/8 = 23/8. Abajo, 2 − 30/4 = 2 − 15/2 = −11/2. El
+      cociente: 23/8 ÷ (−11/2) = −23/44, y entre 23/4: −23/44 · 4/23 = −1/11. Denominador 11, ni 2
+      ni 5: periódico puro, −0,0909…: <b>la A</b>. El que se olvidó de dividir por 23/4 se quedó con
+      −23/44, que tiene 44 = 2² · 11 y daría mixto: la B. No es una fracción decimal ni un entero, y
+      tampoco irracional: es una fracción (la E es el que cree que lo que no termina es irracional).</p>`
+},
+{
+  n:5, corto:'Generatriz', titulo:'La fracción generatriz', pag:'la fracción generatriz',
+  teoria:[
+    { id:'generatriz', cajon:'definicion', chip:'Idea A · Definición', titulo:'La generatriz',
+      pregunta:`¿Qué fracción da ${M('0,8')}? ¿Y ${M('0,777…')}?`,
+      enun:`La <b>generatriz</b> de un decimal es la fracción que, al dividirla, da ese decimal. Buscarla es <b>deshacer la división</b>.`,
+      figura:reglas(['Exacto', `${M(`0,8 = ${Q('8', '10')}`)} ${M(`= ${Q('4', '5')}`)}`, 1],
+                  ['Periódico puro', `${M(per('0,', '7'))}: ¿sobre qué potencia de 10?`, 1],
+                  ['Periódico mixto', `${M(per('0,3', '8'))}: tampoco`, 1],
+                  ['Son tres casos', 'exacto, periódico puro y periódico mixto, con una sola idea detrás', 3]),
+      revela:{ txt:`${M(`0,8 = ${Q('8', '10')}`)} ${M(`= ${Q('4', '5')}`)}. Para ${M('0,777…')} ninguna potencia de 10 alcanza: las cifras no terminan. Hace falta otra idea.` },
+      mas:['Esa idea es una ecuación, y sirve para los tres casos.'] },
+    { id:'gen-exacto', cajon:'estrategia', chip:'Estrategia', titulo:'Exacto: la coma corrida',
+      pregunta:`¿Cuántas centésimas son ${M('4,24')}?`,
+      enun:`Se escribe el número <b>sin la coma</b>, sobre un 1 seguido de <b>tantos ceros como cifras decimales</b> tenga. Después se simplifica.`,
+      figura:reglas(['Dos cifras', `${M(`4,24 = ${Q('424', '100')}`)} ${M(`= ${Q('106', '25')}`)}`, 1],
+                  ['Dos cifras', `${M(`0,32 = ${Q('32', '100')}`)} ${M(`= ${Q('8', '25')}`)}`, 1],
+                  ['Por qué', `multiplicar por 100 corre la coma dos lugares: ${M('4,24 · 100 = 424')}`, 2]),
+      revela:{ txt:`424 centésimas: ${M(`4,24 = ${Q('424', '100')}`)}, y simplificando por 4, ${M(Q('106', '25'))}.` } },
+    { id:'gen-ecuacion', cajon:'teorema', chip:'Idea B · Teorema', titulo:'La generatriz es una ecuación',
+      pregunta:`Si ${M(`x = ${per('0,', '7')}`)}, ¿cuánto es ${M('10 · x')}? ¿Y ${M('10 · x − x')}?`,
+      enun:`Multiplicar por 10 <b>corre la coma</b>. Restar <b>borra la cola</b>: las dos colas son iguales y se van.`,
+      figura:reglas(['Corro la coma', `${M(`10 · x = ${per('7,', '7')}`)}`, 1],
+                  ['El número', `${M(`x = ${per('0,', '7')}`)}`, 1],
+                  ['Resto', `${M('10 · x − x = 7')}: el 7,777… menos el 0,777… deja el 7 solo`, 1],
+                  ['Despejo', `${M('9 · x = 7')}, así que ${M(`x = ${Q('7', '9')}`)}`, 2]),
+      revela:{ txt:`${M('10 · x = 7,777…')}, y al restarle ${M('x = 0,777…')} se van todas las cifras de atrás: queda 7. ${M('9 · x = 7')}.` },
+      mas:['Con un período de 2 cifras se multiplica por 100; con 3, por 1.000: la coma se corre lo que mide el período.'] },
+    { id:'reglas-gen', cajon:'estrategia', chip:'Estrategia', titulo:'Las tres reglas',
+      pregunta:`¿Qué fracción da ${M('0,0692692…')}? ¿Cuántos nueves y cuántos ceros van abajo?`,
+      enun:`Las reglas son las ecuaciones ya resueltas. Arriba, el número sin coma menos lo que no se repite; abajo, <b>un 9 por cifra del período</b> y <b>un 0 por cifra no periódica</b>.`,
+      figura:reglas(['Exacto', `${M(`4,24 = ${Q('424', '100')}`)}`, 1],
+                  ['Periódico puro', `${M(`${per('23,', '13')} = ${Q('2313 − 23', '99')}`)} ${M(`= ${Q('2290', '99')}`)}`, 1],
+                  ['Periódico mixto', `${M(`${per('2,8', '41')} = ${Q('2841 − 28', '990')}`)} ${M(`= ${Q('2813', '990')}`)}`, 1],
+                  ['Cuidado', `en ${M(per('0,0', '692'))} el período es 692 y la parte no periódica, el 0: tres nueves y un cero`, 3, 'regla-ojo']),
+      revela:{ txt:`El período es 692 (tres nueves) y antes hay un 0 que no se repite (un cero): ${M(`${Q('0692 − 0', '9990')} = ${Q('692', '9990')}`)} ${M(`= ${Q('346', '4995')}`)}.` },
+      mas:['Abajo, el puro tiene solo nueves (sin 2 ni 5) y el mixto, además, ceros (con 2 y 5): es la idea C, al revés.'] },
+    { id:'nueve', cajon:'teorema', chip:'Idea B · Teorema', titulo:'0,999… es 1',
+      pregunta:`¿${M('0,999…')} es menor que 1?`,
+      enun:`Con la ecuación: si ${M(`x = ${per('0,', '9')}`)}, entonces ${M('10 · x − x = 9')}, ${M('9 · x = 9')} y ${M('x = 1')}.`,
+      figura:reglas(['Por la regla', `${M(`${per('0,', '9')} = ${Q('9', '9')}`)} ${M('= 1')}`, 1],
+                  ['Por la idea A', `${M(`3 · ${Q('1', '3')} = 1`)}, y ${M('3 · 0,333… = 0,999…')}`, 1],
+                  ['En el examen', `${M(`${per('2,', '9')} = 3`)}, y ${M(`(${per('0,', '9')})^(−1) = 1`)}`, 2]),
+      revela:{ txt:'No: es exactamente 1. Son dos maneras de escribir el mismo número.' },
+      mas:['Si fueran distintos, habría un número entre los dos. No hay ninguno: no se le puede agregar nada a 0,999… sin pasarse de 1.'] },
+  ],
+  ejemplos:[
+    { tras:'gen-ecuacion', titulo:'El periódico puro: de dónde salen los nueves', prosa:true, fija:1,
+      enun:`Hallar la generatriz de ${M(per('14,', '27'))}.`,
+      pasos:[
+        'Lo que se busca: una fracción igual a 14,272727…. La idea: correr la coma un período entero y restar, para que la cola se vaya.',
+        P('Llamo x al número.', `x = ${per('14,', '27')}`),
+        P('El período tiene 2 cifras: multiplico por 100, que corre la coma dos lugares.', `100 · x = ${per('1427,', '27')}`),
+        P('Resto x a los dos miembros: las colas son iguales y se van.', `100 · x − x = ${per('1427,', '27')} − ${per('14,', '27')}`, '99 · x = 1427 − 14', ' = 1413'),
+        P('Divido los dos miembros por 99.', `x = ${Q('1413', '99')}`),
+        P('Simplifico por 9.', ` = ${Q('157', '11')}`),
+      ],
+      final:`${M(Q('157', '11'))}. Arriba quedó el número sin coma menos la parte entera; abajo, un 9 por cifra del período`,
+      control:`Al dividir vuelve el decimal:${A(`${Q('157', '11')} = ${per('14,', '27')}`)}y con la regla, ${M(`${Q('1427 − 14', '99')} = ${Q('1413', '99')}`)} ✓` },
+    { tras:'gen-ecuacion', titulo:'El periódico mixto: nueves y ceros', prosa:true, fija:1,
+      enun:`Hallar la generatriz de ${M(per('3,5', '27'))}.`,
+      pasos:[
+        'Lo que se busca: una fracción igual a 3,5272727…. Ahora hay un 5 que no se repite: se corre la coma dos veces, y se resta.',
+        P('Llamo x al número.', `x = ${per('3,5', '27')}`),
+        P('Corro la coma hasta el final del primer período: tres lugares.', `1000 · x = ${per('3527,', '27')}`),
+        P('Corro la coma hasta el principio del período: un lugar.', `10 · x = ${per('35,', '27')}`),
+        P('Resto: las colas son iguales y se van.', '1000 · x − 10 · x = 3527 − 35', '990 · x = 3492'),
+        P('Divido por 990.', `x = ${Q('3492', '990')}`),
+        P('Simplifico por 18.', ` = ${Q('194', '55')}`),
+      ],
+      final:`${M(Q('194', '55'))}. Abajo, 990: un 9 por cada cifra del período y un 0 por la cifra que no se repite`,
+      control:`Al dividir vuelve el decimal:${A(`${Q('194', '55')} = ${per('3,5', '27')}`)}y ${M('55 = 5 · 11')}: tiene un 5 y otro primo, mixto ✓` },
+    { tras:'nueve', titulo:'Todo junto: P = m/n', prosa:true, fija:1,
+      enun:`Sea ${M(`P = ${Q('m', 'n')}`)} la fracción irreducible de ${expr(Q(`(0,999…)<sup>−1</sup> ÷ 0,0444…`, '(0,333… + 1)<sup>2</sup> × 0,75'))}Se afirma: I) m + n = 143; II) P es un número entero; III) m − n = 127; IV) m · n = 1.080. ¿Cuántas son verdaderas?${fte('Como el ejemplo 2 del material de lectura, con otros números')}`,
+      pasos:[
+        'Lo que se busca: la fracción P, simplificada, y probar cada afirmación con su m y su n.',
+        P('Las generatrices: 0,999… es 1, 0,0444… es mixto, y 0,75 = 3/4.', `${per('0,0', '4')} = ${Q('4', '90')}`, ` = ${Q('2', '45')}`),
+        P('Arriba: 1 dividido por 2/45 es 1 por 45/2.', `1 : ${Q('2', '45')} = ${Q('45', '2')}`),
+        P('Abajo: 0,333… es 1/3. Primero el paréntesis y el cuadrado, después el producto.', `(${Q('1', '3')} + 1)^2 · ${Q('3', '4')} = ${Q('4', '3')}`),
+        P('Arriba entre abajo.', `${Q('45', '2')} : ${Q('4', '3')} = ${Q('135', '8')}`),
+        P('Es irreducible: m = 135 y n = 8. Pruebo cada afirmación.', '135 + 8 = 143', '135 − 8 = 127', '135 · 8 = 1.080'),
+        `La II es falsa: ${M(Q('135', '8'))} no es entera, porque 8 no divide a 135.`,
+      ],
+      final:'son verdaderas la I, la III y la IV: tres',
+      control:`Con la calculadora, ${M('135 : 8 = 16,875')}, que no es entero. Y ${M(`${Q('45', '2')} · ${Q('3', '4')} = ${Q('135', '8')}`)} ✓` },
+  ],
+  problemas:[
+    { cod:'E42-4', tras:'reglas-gen', titulo:'Efectuar y simplificar', largo:true,
+      enun:`Al efectuar y simplificar ${expr(Q(`(0,7333… + ${Q(34, 45)} ÷ 0,333…) × 1,8`, `1,111… ÷ ${Q(5, 3)} + ${Q(7, 30)}`))}, se obtiene:${E42(4)}`,
+      opciones:[
+        { t:'una fracción común.', error:'sumó antes de dividir: (11/15 + 34/45) ÷ 1/3 da 134/15' },
+        { t:'un número entero negativo.' },
+        { t:'un número primo mayor que 10.' },
+        { t:'un número par mayor que 20 y menor que 50.' },
+        { t:'media docena.', ok:true } ] },
+    { cod:'E42-9', tras:'reglas-gen', titulo:'La suma de los términos', largo:true,
+      enun:`La suma de los términos de la fracción simple que se obtiene al reducir la expresión ${expr(Q(Q(`1${Q(2, 3)} + ${Q(2, 5)} − 1,2555…`, '3 ÷ 1,2'), Q('2 + 0,2444… + 0,222…', '4 − 2,333…')))} es igual a:${E42(9)}`,
+      opciones:[
+        { t:'73', error:'dio solo el numerador de 73/333' },
+        { t:'406', ok:true },
+        { t:'333', error:'dio solo el denominador de 73/333' },
+        { t:'812' },
+        { t:'410' } ] },
+  ],
+  preguntas:[
+    { p:'¿Por qué por 100 y no por 10?',
+      r:'Porque el período tiene dos cifras: para que las colas queden iguales, la coma tiene que correrse un período entero. Con un período de 3 cifras, por 1.000.' },
+    { p:'¿Y si el período es largo, como el de 7/13?',
+      r:'La misma idea: 6 cifras, por 1.000.000. La regla lo dice sola: seis nueves abajo, 538461/999999, que simplificado es 7/13.' },
+    { p:'En el mixto, ¿por qué hay que correr la coma dos veces?',
+      r:'Para que las dos colas empiecen en el mismo lugar: una justo al terminar un período, la otra justo al empezar. Si no, la resta no borra nada.' },
+    { p:'¿0,999… no es «casi» 1?',
+      r:'No: es 1. 0,9, 0,99, 0,999 son cada vez más cerca de 1, pero 0,999… con infinitos nueves ya no es ninguno de esos: es el número al que se acercan, que es 1.' },
+    { p:'En el E42-4, ¿por qué no se suma primero lo de adentro del paréntesis?',
+      r:'Porque adentro hay una suma y una división, y la división va primero: 34/45 ÷ 1/3, y recién después se suma 11/15. El que suma primero llega a 134/15, una fracción común.' },
+    { p:'¿Hay que simplificar la generatriz?',
+      r:'En el examen, sí: casi siempre preguntan por sus términos (su suma, su diferencia), y esos son los de la fracción irreducible.' },
+  ],
+  notas:`<p><b>Ritmo.</b> Es el tema largo: una hora. Las tres reglas no se dictan: salen de la
+      ecuación, en dos ejemplos en la pizarra, y recién después se juntan en la diapositiva «Las tres
+      reglas». Si no alcanza el tiempo, lo que se recorta es el último ejemplo («Todo junto»), no las
+      demostraciones.</p>
+    <p><b>La idea B.</b> Multiplicar por una potencia de 10 corre la coma; restar dos números con
+      la misma cola la borra. En el puro, x y 100x tienen la misma cola; en el mixto, hay que correr
+      la coma dos veces (10x y 1000x en el ejemplo) para que las colas empiecen en el mismo lugar.
+      Cada paso dice la ley que usa: multiplicar o restar lo mismo a los dos miembros.</p>
+    <p><b>La idea C, al revés.</b> La generatriz de un puro tiene abajo solo nueves, que no tienen
+      ni 2 ni 5: por eso un denominador sin 2 ni 5 da puro. La de un mixto tiene nueves seguidos de
+      ceros, que traen sus 2 y sus 5: por eso da mixto, con tantas cifras no periódicas como
+      ceros.</p>
+    <p><b>Lo que hay que precisar del material de lectura</b>, sin decir que está mal:</p>
+    <ul>
+      <li>Dice que la generatriz «puede presentarse dos casos» y después da tres reglas: exacto,
+        puro y mixto. Son tres.</li>
+      <li>Su ejemplo 0,0692692… lo resuelve como (0692 − 6)/9900 = 343/4950, que es la generatriz de
+        0,069292… (período 92). En 0,0692692… el período es 692 y la parte no periódica, el 0: se
+        resta 0 y van tres nueves y un cero, 692/9990 = 346/4995. Es la pregunta de la diapositiva
+        «Las tres reglas».</li>
+      <li>472,0333… = 42483/90 está bien, pero sin simplificar: es 14161/30. La regla del exacto
+        dice «finalmente se simplifica», y vale para las tres.</li>
+      <li>En su ejemplo 2 (el de P = m/n), escribe «p = 72 y m = 5»: es m = 72 y n = 5. Y son
+        verdaderas tres afirmaciones (la I, la III y la IV), así que la opción es la C, «Tres», y no
+        la D.</li>
+      <li>Su ejemplo 1 no usa decimales y su enunciado es dudoso: «la primera potencia del
+        denominador de tres cifras» de 3/5 es 5³ = 125, que da 375 y 625 y una diferencia de 250
+        (la A); el material usa 243, que es una potencia del 3, y llega a la D. Por eso no se
+        proyecta.</li>
+    </ul>
+    <p>El ítem 4 del diagnóstico mide este tema: cada opción incorrecta es un error de la regla
+      (la del puro en un mixto, restar solo la parte entera, cambiar nueves por ceros, no restar).</p>
+    <p><b>Ejercicio 4 del 4.2.</b> La regla: primero las generatrices, después cada piso de la
+      fracción por separado, con la división antes que la suma. 0,7333… = (73 − 7)/90 = 11/15;
+      0,333… = 1/3; 1,111… = (11 − 1)/9 = 10/9; 1,8 = 9/5. Arriba, 34/45 ÷ 1/3 = 34/15, más 11/15 da
+      45/15 = 3, por 9/5 da 27/5. Abajo, 10/9 ÷ 5/3 = 2/3, más 7/30 da 9/10. Y 27/5 ÷ 9/10 = 6, media
+      docena: <b>la E</b>. El que sumó antes de dividir llega a 134/15, una fracción común: la A.
+      6 no es negativo, ni primo, ni está entre 20 y 50.</p>
+    <p><b>Ejercicio 9 del 4.2.</b> La regla: las generatrices, y una fracción de fracciones se
+      resuelve piso por piso. 1,2555… es mixto: (125 − 12)/90 = 113/90; 0,2444… = (24 − 2)/90 =
+      11/45; 0,222… = 2/9; 2,333… = 7/3; 1,2 = 6/5. Arriba: 1 2/3 + 2/5 − 113/90 = 73/90, y
+      3 ÷ 6/5 = 5/2, así que 73/90 ÷ 5/2 = 73/225. Abajo: 2 + 11/45 + 2/9 = 111/45 = 37/15, y
+      4 − 7/3 = 5/3, así que 37/15 ÷ 5/3 = 37/25. Todo: 73/225 ÷ 37/25 = 73/333, irreducible
+      (333 = 3² · 37), y 73 + 333 = 406: <b>la B</b>. La A y la C son el que da un solo término.</p>
+    <p><b>De tarea: cuestionario, tema 2.</b> La regla: las generatrices, cada piso por separado y,
+      al final, las propiedades del 1. 0,2525… = 25/99; 0,0909… = 1/11; 2 14/33 = 80/33. Arriba,
+      25/99 + 9/99 + 240/99 = 274/99, y ÷ 137/9 da 2/11. Abajo, 0,444… = 4/9, y 4/9 + 5/9 + 1/11 =
+      12/11. A = 2/11 ÷ 12/11 = 1/6, y P = 6 · 1/6 = 1. I) el 1 no es primo: falsa. II) el 1 divide
+      a todos los números: verdadera. III) 1 no es una fracción propia: falsa. IV) el 1 tiene un
+      solo divisor: verdadera. Son falsas dos: <b>la B</b>. El que eligió la C cree que el 1 tiene
+      dos divisores, como los primos.</p>
+    <p><b>De tarea: ejercicio 9 del 4.1.</b> La regla: las generatrices y cada corchete por separado.
+      0,0333… es mixto: (03 − 0)/90 = 1/30; 0,777… = 7/9; 8 1/9 = 73/9. Arriba, 1/30 + 7/9 = 73/90,
+      ÷ 73/9 da 1/10, y por 3, 3/10. Abajo, 1,25 − 9/8 = 1/8, por 0,8 = 4/5 da 1/10, y por 2, 1/5.
+      A = 3/10 ÷ 1/5 = 3/2. Pero pregunta el exceso de A sobre 1/2: 3/2 − 1/2 = 1, un entero
+      positivo, <b>la B</b>. La D es el que se quedó con A = 3/2, cuyos términos difieren en 1.</p>`
+},
+{
+  n:'→', id:'6', puente:true, entre:'la teoría y los problemas',
+  corto:'Lo que queda', titulo:'La fracción de lo que queda', pag:'la fracción de lo que queda',
+  teoria:[
+    { id:'de-multiplica', cajon:'estrategia', chip:'Idea E · Estrategia', titulo:'«De» multiplica',
+      pregunta:`¿Cuánto son los ${M(Q('2', '5'))} de 30.000 ₲?`,
+      enun:`«Los ${M(Q('a', 'b'))} de ${M('x')}» es ${M(`${Q('a', 'b')} · x`)}: se parte ${M('x')} en ${M('b')} partes iguales y se toman ${M('a')}.`,
+      figura:reglas(['Los 2/5 de 30.000', `${M(`${Q('2', '5')} · 30.000 = 12.000`)}`, 1],
+                  ['La mitad, el triple', `${M(`${Q('1', '2')} · x`)}, ${M('3 · x')}`, 1],
+                  ['Una fracción de una fracción', `la cuarta parte de los ${M(Q('2', '5'))} de ${M('x')} es ${M(`${Q('1', '4')} · ${Q('2', '5')} · x`)}`, 2]),
+      revela:{ txt:`Cada quinto es ${M('30.000 : 5 = 6.000')}, y dos quintos, ${M('12.000')}.` },
+      mas:['Es la idea A otra vez: tomar los 2/5 es partir en 5 y tomar 2.'] },
+    { id:'queda', cajon:'estrategia', chip:'Idea E · Estrategia', titulo:'Lo que queda: 1 − fracción',
+      pregunta:`Vende ${M(Q('2', '5'))} de las naranjas y después la mitad de lo que queda. ¿Qué parte del total vendió la segunda vez?`,
+      enun:`Si de algo se saca la fracción ${M('f')}, queda ${M('1 − f')} de eso. Y cuando la siguiente fracción es <b>del resto</b>, se multiplica.`,
+      figura:barra() +
+        reglas(['Primero', `vende ${M(Q('2', '5'))}: queda ${M(`1 − ${Q('2', '5')} = ${Q('3', '5')}`)} del total`, 1],
+               ['Después', `la mitad de lo que queda: ${M(`${Q('1', '2')} · ${Q('3', '5')} = ${Q('3', '10')}`)} del total`, 2],
+               ['Cuidado', 'la segunda fracción es del resto, no del total', 3, 'regla-ojo']),
+      revela:{ txt:`${M(Q('3', '10'))} del total: la mitad de ${M(Q('3', '5'))}, no la mitad de todo.` },
+      mas:[`Al final queda ${M(`x · ${Q('3', '5')} · ${Q('1', '2')}`)}: el total por cada «queda».`] },
+    { id:'atras', cajon:'estrategia', chip:'Idea E · Estrategia', titulo:'Hacia atrás',
+      pregunta:'Ahora tengo 232.000 ₲. Antes había prestado 20.000. ¿Cuánto tenía antes de prestar?',
+      enun:`Se empieza por <b>el final</b> y se deshace cada paso, en el <b>orden inverso</b>, con la <b>operación inversa</b>.`,
+      figura:reglas(['Si prestó o pagó', 'antes tenía eso más: se suma', 1],
+                  ['Si recibió o ganó', 'antes tenía eso menos: se resta', 1],
+                  ['Si se duplicó', 'antes tenía la mitad: se divide por 2', 1],
+                  ['Si le quedó 1/3', 'antes tenía el triple: se multiplica por 3', 1],
+                  ['El orden', 'como las medias y los zapatos: lo último que se hizo es lo primero que se deshace', 3]),
+      revela:{ txt:`Prestar le sacó 20.000: antes tenía ${M('232.000 + 20.000 = 252.000')}.` },
+      mas:['Cuando todo son fracciones, también sirve una sola ecuación con lo que queda. Hacia atrás conviene cuando se mezclan fracciones y cantidades.'] },
+  ],
+  ejemplos:[
+    { tras:'de-multiplica', titulo:'Las partes de un número', prosa:true, fija:1,
+      enun:`Si a la tercera parte de los ${M(Q('3', '4'))} de un número se le suman los ${M(Q('2', '3'))} de sus ${M(Q('3', '8'))}, y se le restan los ${M(Q('3', '4'))} de su sexta parte, se obtiene 33. ¿Cuál es el número?${fte('Como el ejemplo 4 del material de lectura, con otros números')}`,
+      pasos:[
+        'Lo que se busca: el número. Cada «de» es una multiplicación.',
+        P('Escribo cada parte como una fracción por x.', `${Q('1', '3')} · ${Q('3', '4')} · x + ${Q('2', '3')} · ${Q('3', '8')} · x − ${Q('3', '4')} · ${Q('1', '6')} · x = 33`),
+        P('Multiplico las fracciones de cada término.', `${Q('1', '4')} · x + ${Q('1', '4')} · x − ${Q('1', '8')} · x = 33`),
+        P('Sumo: 2/8 + 2/8 − 1/8.', `${Q('3', '8')} · x = 33`),
+        P('Multiplico los dos miembros por 8 y divido por 3.', 'x = 88'),
+      ],
+      final:'el número es 88',
+      control:`Cada parte de 88:${A(`${Q('1', '4')} · 88 + ${Q('1', '4')} · 88 − ${Q('1', '8')} · 88 = 22 + 22 − 11`, ' = 33')}✓` },
+    { tras:'queda', titulo:'Vender de lo que queda', prosa:true, fija:1,
+      enun:`Un almacenero vende ${M(Q('1', '4'))} de sus kilos de yerba y después los ${M(Q('2', '3'))} de lo que le queda. Le quedan 10 kg. ¿Cuántos kilos tenía?`,
+      pasos:[
+        'Lo que se busca: los kilos del principio, x. Cada venta deja una parte de lo que había.',
+        P('Después de vender 1/4, queda:', `1 − ${Q('1', '4')} = ${Q('3', '4')}`),
+        P('De eso vende 2/3, y queda:', `1 − ${Q('2', '3')} = ${Q('1', '3')}`),
+        P('Lo que queda al final es x por las dos partes que quedan.', `${Q('3', '4')} · ${Q('1', '3')} · x = 10`, `${Q('1', '4')} · x = 10`),
+        P('Multiplico los dos miembros por 4.', 'x = 40'),
+      ],
+      final:'tenía 40 kg',
+      control:`Hacia atrás: si de lo que tenía le quedó 1/3, tenía el triple; y si le quedaron 3/4, tenía 4/3 de eso:${A('10 · 3 = 30', `30 · ${Q('4', '3')} = 40`)}✓` },
+    { tras:'queda', titulo:'Lo que contestó y lo que no', prosa:true, fija:1,
+      enun:`Un postulante dice: «contesté los ${M(Q('3', '4'))} de lo que no contesté». ¿Qué parte del examen contestó? ¿Cuánto suman los términos de esa fracción?${fte('Como el ejemplo 3 del material de lectura, con otros números')}`,
+      pasos:[
+        'Lo que se busca: la parte que contestó, x, como fracción del examen entero, que es 1.',
+        P('Lo que no contestó es lo que queda: 1 − x.', `x = ${Q('3', '4')} · (1 − x)`),
+        P('Multiplico los dos miembros por 4.', '4 · x = 3 · (1 − x)', ' = 3 − 3 · x'),
+        P('Sumo 3 · x a los dos miembros.', `4 · x ${N('+ 3 · x')} = 3 − 3 · x ${N('+ 3 · x')}`, '7 · x = 3'),
+        P('Divido por 7.', `x = ${Q('3', '7')}`),
+      ],
+      final:`${M(Q('3', '7'))} del examen, y sus términos suman 10`,
+      control:`No contestó ${M(Q('4', '7'))}, y sus tres cuartos son lo que contestó:${A(`${Q('3', '4')} · ${Q('4', '7')} = ${Q('3', '7')}`)}✓` },
+  ],
+  problemas:[
+    { cod:'Cu-4', tras:'queda', titulo:'Las vacas de los cuatro hijos', largo:true,
+      enun:`Un padre decide repartir todas las vacas de su estancia entre sus cuatro hijos. El primero recibió la mitad, el segundo la cuarta parte, el tercero la quinta parte y el último las siete últimas vacas. La cantidad de vacas que había en la estancia es:${CU(4)}`,
+      opciones:[
+        { t:'100' },
+        { t:'70' },
+        { t:'140', ok:true },
+        { t:'150' },
+        { t:'160' } ] },
+    { cod:'E42-8', tras:'queda', titulo:'Las naranjas', largo:true,
+      enun:`Un comerciante ha vendido, sucesivamente, los ${Q(2, 5)} de las naranjas que tenía, luego la mitad del resto y finalmente los ${Q(2, 3)} del nuevo resto; si aún le quedan 15 naranjas, entonces la cantidad de naranjas que tenía al principio es igual a:${E42(8)}`,
+      opciones:[
+        { t:'75', error:'tomó que quedan los 2/3 del nuevo resto, cuando quedan 1/3' },
+        { t:'150', ok:true },
+        { t:'300' },
+        { t:'80' },
+        { t:'124' } ] },
+    { cod:'E41-7', tras:'atras', titulo:'La deuda de 86.000', largo:true,
+      enun:`Tenía cierta cantidad de dinero. Pagué una deuda de 86000 guaranies; entonces recibí una cantidad igual a la que me quedaba y después presté 20.000 guaranies a un amigo. Si ahora tengo 232.000 guaranies, ¿cuánto tenía al principio?${E41(7)}`,
+      opciones:[
+        { t:'200000' },
+        { t:'225000' },
+        { t:'212000', ok:true },
+        { t:'200500' },
+        { t:'172000' } ] },
+    { cod:'E42-2', tras:'atras', titulo:'Las vacas del hacendado', largo:true,
+      enun:`Un hacendado tenía cierta cantidad de vacas. Sucesivamente fue vendiendo una fracción de lo que le quedaba, así primero vendió los ${Q(1, 3)}, luego los ${Q(1, 7)}, posteriormente los ${Q(1, 9)} y por último los ${Q(1, 12)}, quedándole al final 792 vacas. La cantidad de vacas que vendió es:${E42(2)}`,
+      opciones:[
+        { t:'9.072' },
+        { t:'909', ok:true },
+        { t:'720' },
+        { t:'920' },
+        { t:'1.701', error:'son las vacas que tenía, no las que vendió' } ] },
+  ],
+  preguntas:[
+    { p:'¿«De» siempre es multiplicar?',
+      r:'Sí: los 2/5 de 30.000 son 2/5 · 30.000, y la mitad de algo es 1/2 por eso. Por eso «la cuarta parte de los 2/5» es 1/4 · 2/5.' },
+    { p:'En las vacas de los cuatro hijos se suman las fracciones, y en las naranjas no. ¿Por qué?',
+      r:'Porque en las vacas las tres fracciones son del mismo total: la mitad de todas, la cuarta parte de todas. En las naranjas cada fracción es de un resto distinto, y se multiplica.' },
+    { p:'¿Cuándo conviene ir hacia atrás y cuándo la ecuación?',
+      r:'Hacia atrás, cuando se mezclan fracciones con cantidades sueltas, como la deuda de 86.000. Cuando todo son fracciones de lo que queda, una sola ecuación es más rápida. Las dos tienen que dar lo mismo.' },
+    { p:'¿Por qué hay que deshacer en el orden inverso?',
+      r:'Como las medias y los zapatos: se ponen primero las medias, pero para sacarlas hay que sacar primero los zapatos. Lo último que se hizo es lo primero que se deshace.' },
+    { p:'En el hacendado, ¿por qué la E es una trampa?',
+      r:'Porque 1.701 son las vacas que tenía al principio, y la pregunta es cuántas vendió: 1.701 − 792 = 909.' },
+    { p:'En «contesté los 3/4 de lo que no contesté», ¿por qué 1 − x?',
+      r:'Porque el examen entero es 1: si contestó x, lo que no contestó es lo que queda, 1 − x.' },
+  ],
+  notas:`<p><b>Puente: no está en el material.</b> Casi todos los problemas del ejercitario y del
+      cuestionario son de «fracción de lo que queda» o de trabajar hacia atrás, y el material de
+      lectura no enseña ninguna de las dos estrategias. Unos 55 minutos.</p>
+    <p><b>La idea E.</b> Tres cosas, una por diapositiva: «de» multiplica; lo que queda es 1 − f, y
+      las fracciones de lo que queda se multiplican; hacia atrás se deshace en el orden inverso. La
+      barra de la segunda diapositiva conviene dibujarla también en el pizarrón: se ve que el
+      segundo corte es del resto y no del total.</p>
+    <p>Los ejemplos son los ejemplos 4 y 3 del material de lectura con otros números (las partes
+      de un número; lo que contestó y lo que no) y uno propio de dos ventas, resuelto con la
+      ecuación y controlado hacia atrás. El material da la clave del ejemplo 4 como la E, pero x =
+      120 y sus cifras suman 3: la opción es la C.</p>
+    <p>El ítem 5 del diagnóstico mide este tema: el que eligió 72 tomó la segunda fracción del
+      total; el de 360 multiplicó por las fracciones vendidas y no por las que quedan; el de 40
+      deshizo un solo paso; el de 42 sumó 1/3 + 1/4 como 2/7.</p>
+    <p><b>Cuestionario, tema 4.</b> La regla: las tres fracciones son del mismo total, así que se
+      suman, y lo que falta para 1 son las 7 vacas. 1/2 + 1/4 + 1/5 = 19/20, y falta 1/20. Si 1/20
+      del total son 7 vacas, el total es 7 · 20 = 140: <b>la C</b>.</p>
+    <p><b>Ejercicio 8 del 4.2.</b> La regla: cada venta es del resto, así que lo que queda se
+      multiplica por 1 − f en cada paso. Queda x · 3/5 · 1/2 · 1/3 = x/10, y eso son 15: x = 150,
+      <b>la B</b>. El que tomó que después de vender los 2/3 quedan 2/3 llega a 75: la A.</p>
+    <p><b>Ejercicio 7 del 4.1.</b> La regla: hacia atrás, en el orden inverso y con la operación
+      inversa. Ahora 232.000; antes de prestar, 232.000 + 20.000 = 252.000; antes de recibir otro
+      tanto, 252.000 : 2 = 126.000; antes de pagar la deuda, 126.000 + 86.000 = 212.000:
+      <b>la C</b>.</p>
+    <p><b>Ejercicio 2 del 4.2.</b> La regla: lo que queda se multiplica por 1 − f en cada venta.
+      x · 2/3 · 6/7 · 8/9 · 11/12 = 792; el producto, simplificado antes de multiplicar, es 88/189,
+      así que x = 792 · 189/88 = 1.701. Pero pregunta las que vendió: 1.701 − 792 = 909,
+      <b>la B</b>. La E (1.701) es la del que se olvida de leer la pregunta.</p>
+    <p><b>De tarea: ejercicio 5 del 4.2.</b> La regla: una fracción de una fracción, y los 30 son lo
+      que queda de los presentes. Se presentaron 3/4 de los inscriptos, x. Si aprobaron 3/5 de los
+      presentes, se aplazaron 1 − 3/5 = 2/5 de ellos: 2/5 · 3/4 · x = 3/10 · x = 30, y x = 100.
+      Pregunta la suma de las cifras: 1 + 0 + 0 = 1, <b>la E</b>. Lo que traba: tomar los 30 como
+      aprobados (con 3/5 en vez de 2/5).</p>
+    <p><b>De tarea: cuestionario, tema 6.</b> La regla: después del primer día falta x − 80, y desde
+      ahí todo es de lo que queda. (x − 80) · 3/7 · 5/11 · 2/5 = 24, o sea 6/77 · (x − 80) = 24:
+      x − 80 = 308 y x = 388. Hacia atrás sale lo mismo: 24 son los 2/5 de 60; 60, los 5/11 de 132;
+      132, los 3/7 de 308; más 80, 388. Cifras: 3 + 8 + 8 = 19, <b>la E</b>. El 80 se resta antes
+      de multiplicar por las fracciones, no al final.</p>`
+},
+];
+
+/* ══════ el desafío: de tarea, se corrige al empezar la clase siguiente ══════ */
+const DESAFIO = {
+  titulo:'La cooperativa', prosa:true, fija:1,
+  enun:`Una cooperativa vende primero ${M('0,1666…')} de su yerba, y después los ${M('0,4')} de lo que le queda. Le quedan 2.250 kg. ¿Cuántos kilos tenía? Y la parte del total que vendió el segundo día, ¿qué decimal da?`,
+  pasos:[
+    'Lo que se sabe: dos ventas, cada una de lo que había, y lo que queda al final. Las fracciones vienen como decimales.',
+    P('Las generatrices: 0,1666… es mixto, (16 − 1)/90 = 15/90; 0,4 es exacto, 4/10.', `${per('0,1', '6')} = ${Q('1', '6')}`, `0,4 = ${Q('2', '5')}`),
+    P('Lo que queda después de cada día:', `1 − ${Q('1', '6')} = ${Q('5', '6')}`, `1 − ${Q('2', '5')} = ${Q('3', '5')}`),
+    P('Lo que queda es x por las dos partes que quedan.', `${Q('5', '6')} · ${Q('3', '5')} · x = 2250`, `${Q('1', '2')} · x = 2250`),
+    P('Multiplico los dos miembros por 2.', 'x = 4500'),
+    P('El segundo día vendió los 2/5 de los 5/6 del total.', `${Q('2', '5')} · ${Q('5', '6')} = ${Q('1', '3')}`),
+    `El denominador es 3: ni 2 ni 5. Es periódico puro, ${M(per('0,', '3'))}.`,
+  ],
+  final:'tenía 4.500 kg, y el segundo día vendió 1/3 del total: periódico puro',
+  control:`La historia: vende 750 kg (un sexto) y después 1.500 (dos quintos de lo que queda).${A('4500 − 750 = 3750', '3750 − 1500 = 2250')}Y 1.500 es la tercera parte de 4.500 ✓`,
+  preguntas:[
+    { p:'¿Por qué el 0,4 es de lo que queda y no del total?',
+      r:'Porque el enunciado dice «de lo que le queda». Si fuera del total, quedarían 1 − 1/6 − 2/5 = 13/30, y no 1/2.' },
+    { p:'¿Hacía falta la generatriz?',
+      r:'Sí: con 0,1666… no se puede multiplicar exacto. Como fracción, 1/6, las cuentas cierran.' },
+    { p:'¿Qué une este problema con el tema 4?',
+      r:'La última pregunta: la parte del total se simplifica a 1/3, y el denominador dice el tipo de decimal sin dividir.' },
+  ],
+  notas:`<p>Un problema propio que junta tres temas: la generatriz (tema 5), la fracción de lo que
+      queda (el puente) y el denominador que dice qué decimal da (tema 4).</p>
+    <p><b>Va de tarea.</b> Se corrige al empezar la clase siguiente, que es la de ejercicios de la
+      misma unidad. En el recorrido se pasa de largo y se va al diagnóstico final.</p>
+    <p>Lo que traba: tomar el 0,4 del total (quedarían 13/30 y 2.250 kg no da un número entero de
+      kilos: 2.250 · 30/13), y dejar 0,1666… como decimal. La segunda pregunta pide la parte del
+      total, 2/5 · 5/6 = 1/3, no los 2/5.</p>`
+};
+
+
+/* ══════ el diagnóstico de antes y después ══════
+   Los errores de cada opción y la letra correcta salen del verificador:
+   verificacion/cursillo_fracciones.py --diag */
+const DIAGNOSTICO = {
+  clave:true, porHoja:5,
+  consigna:'Antes de empezar. Respondan en papel, solos: el código del ítem y la letra. Al final de la clase hay otros cinco iguales.',
+  notas:`<p><b>La prueba de antes y después.</b> Cinco ítems al empezar, uno por tema, y cinco
+      al terminar que miden lo mismo con otros números. Los temas 3 y 4 (los decimales y la
+      conversión) comparten el ítem 3. Que lo hagan solos y en papel, con su nombre, y
+      <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <p>La letra que eligieron dice más que el puntaje: cada incorrecta sale de un error distinto
+      (en la clave de abajo), y el que eligió el mismo error en los dos todavía lo tiene.</p>
+    <p>Los periódicos van con «…», como en el examen: la raya arriba recién la presenta el
+      tema 3.</p>`,
+  items:[
+    { cod:'I1', tema:'1', enun:`Al escribir ${M(Q('23', '4'))} como número mixto se obtiene:`, opciones:[
+      { t:M(mx(3, 5, 4)), error:'intercambió el cociente y el resto' },
+      { t:M(mx(5, 3, 4)), ok:true },
+      { t:M(mx(5, 4, 3)), error:'puso el divisor arriba y el resto abajo' },
+      { t:M(mx(6, 1, 4)), error:'dividió por exceso: tomó el cociente de más y su resto r′' },
+      { t:M(mx(5, 3, 23)), error:'puso el dividendo de denominador' } ] },
+    { cod:'I2', tema:'2', enun:`La fracción irreducible equivalente a ${M(Q('84', '126'))} es:`, opciones:[
+      { t:M(Q('42', '63')), error:'simplificó una sola vez, por 2: le quedan divisores comunes' },
+      { t:M(Q('4', '6')), error:'dividió por 21, un divisor común que no es el MCD' },
+      { t:M(Q('3', '2')), error:'invirtió los términos' },
+      { t:M(Q('2', '3')), ok:true },
+      { t:M(Q('42', '84')), error:'restó el MCD a los dos términos en vez de dividir' } ] },
+    { cod:'I3', tema:'3', enun:'Al dividir 7 entre 60, el número decimal que se obtiene es:', opciones:[
+      { t:'mixto, 2 cifras no periódicas', ok:true },
+      { t:'periódico puro', error:'vio el 3 y no miró el 2 ni el 5' },
+      { t:'exacto', error:'vio el 2 y el 5 y no miró el 3' },
+      { t:'mixto, 1 cifra no periódica', error:'contó las cifras no periódicas con el menor exponente, no con el mayor' },
+      { t:'no periódico', error:'creyó que si la división no termina, no tiene período' } ] },
+    { cod:'I4', tema:'5', enun:'La fracción generatriz de 1,2353535… es:', opciones:[
+      { t:M(Q('1234', '999')), error:'usó la regla del periódico puro: todo nueves y solo restó la parte entera' },
+      { t:M(Q('1234', '990')), error:'restó solo la parte entera, no la entera seguida de la no periódica' },
+      { t:M(Q('1223', '900')), error:'cambió nueves por ceros: un 9 por cifra no periódica y un 0 por cifra del período' },
+      { t:M(Q('1235', '990')), error:'no restó nada en el numerador' },
+      { t:M(Q('1223', '990')), ok:true } ] },
+    { cod:'I5', tema:'6', enun:`Una vendedora vende ${M(Q('1', '3'))} de sus huevos y después ${M(Q('1', '4'))} del resto. Le quedan 30. ¿Cuántos huevos tenía?`, opciones:[
+      { t:'72', error:'tomó la segunda fracción del total y no del resto' },
+      { t:'360', error:'multiplicó por las fracciones vendidas y no por las que quedan' },
+      { t:'60', ok:true },
+      { t:'40', error:'deshizo solo el último paso' },
+      { t:'42', error:'sumó las fracciones vendidas numerador con numerador y denominador con denominador' } ] },
+  ],
+  final:{
+    consigna:'Ahora, los cinco del final. Respondan en papel, solos, igual que al empezar.',
+    notas:`<p>Los mismos cinco del principio con otros números y los mismos errores. Juntar las
+        hojas antes de «Ver clave», y después corregir juntos los dos: el inicial y el final.</p>`,
+    preguntas:[
+      { p:'¿Son los mismos ejercicios del principio?',
+        r:'Son los mismos tipos, con otros números: así se ve si lo que cambió es lo que aprendimos y no la memoria.' },
+    ],
+    items:[
+      { cod:'F1', tema:'1', enun:`Al escribir ${M(Q('29', '6'))} como número mixto se obtiene:`, opciones:[
+        { t:M(mx(5, 4, 6)), error:'intercambió el cociente y el resto' },
+        { t:M(mx(4, 6, 5)), error:'puso el divisor arriba y el resto abajo' },
+        { t:M(mx(5, 1, 6)), error:'dividió por exceso: tomó el cociente de más y su resto r′' },
+        { t:M(mx(4, 5, 6)), ok:true },
+        { t:M(mx(4, 5, 29)), error:'puso el dividendo de denominador' } ] },
+      { cod:'F2', tema:'2', enun:`La fracción irreducible equivalente a ${M(Q('90', '150'))} es:`, opciones:[
+        { t:M(Q('3', '5')), ok:true },
+        { t:M(Q('45', '75')), error:'simplificó una sola vez, por 2: le quedan divisores comunes' },
+        { t:M(Q('6', '10')), error:'dividió por 15, un divisor común que no es el MCD' },
+        { t:M(Q('5', '3')), error:'invirtió los términos' },
+        { t:M(Q('60', '120')), error:'restó el MCD a los dos términos en vez de dividir' } ] },
+      { cod:'F3', tema:'3', enun:'Al dividir 7 entre 120, el número decimal que se obtiene es:', opciones:[
+        { t:'periódico puro', error:'vio el 3 y no miró el 2 ni el 5' },
+        { t:'exacto', error:'vio el 2 y el 5 y no miró el 3' },
+        { t:'mixto, 3 cifras no periódicas', ok:true },
+        { t:'mixto, 1 cifra no periódica', error:'contó las cifras no periódicas con el menor exponente, no con el mayor' },
+        { t:'no periódico', error:'creyó que si la división no termina, no tiene período' } ] },
+      { cod:'F4', tema:'5', enun:'La fracción generatriz de 2,4161616… es:', opciones:[
+        { t:M(Q('2414', '999')), error:'usó la regla del periódico puro: todo nueves y solo restó la parte entera' },
+        { t:M(Q('2392', '990')), ok:true },
+        { t:M(Q('2414', '990')), error:'restó solo la parte entera, no la entera seguida de la no periódica' },
+        { t:M(Q('2392', '900')), error:'cambió nueves por ceros: un 9 por cifra no periódica y un 0 por cifra del período' },
+        { t:M(Q('2416', '990')), error:'no restó nada en el numerador' } ] },
+      { cod:'F5', tema:'6', enun:`Una persona gasta ${M(Q('2', '5'))} de su dinero y después ${M(Q('1', '3'))} del resto. Le quedan 40.000 ₲. ¿Cuánto dinero tenía?`, opciones:[
+        { t:'150.000', error:'tomó la segunda fracción del total y no del resto' },
+        { t:'300.000', error:'multiplicó por las fracciones vendidas y no por las que quedan' },
+        { t:'60.000', error:'deshizo solo el último paso' },
+        { t:'64.000', error:'sumó las fracciones vendidas numerador con numerador y denominador con denominador' },
+        { t:'100.000', ok:true } ] },
+    ],
+  },
+};
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Para qué sirven las fracciones si existe la calculadora?',
+      r:'La calculadora da 0,333333333 y corta: no sabe que sigue para siempre. La fracción 1/3 es exacta, y en el examen las opciones vienen en fracciones.' },
+    { p:'¿Hay que saberse las reglas de la generatriz de memoria?',
+      r:'Conviene, para el examen, pero salen solas de la ecuación: correr la coma y restar. Si se olvidan, se rehacen.' },
+  ],
+  notas:`<p>Clase del cursillo de ingreso sobre la <b>unidad 5</b> de Aritmética y Álgebra
+      (números fraccionarios y decimales): la clase de teoría. Después viene la de ejercicios
+      (fracciones-ejercicios.html), con todos los ejercicios de la unidad en una lámina. El
+      pizarrón sigue siendo del profesor.</p>
+    <p><b>El recorrido:</b> teoría, ejemplo, ejercicio, en el orden del material de lectura
+      (fracciones y su clasificación, equivalentes e irreducibles, decimales, conversión,
+      generatriz) y un puente que no está en el material: la fracción de lo que queda y el trabajo
+      hacia atrás, que es lo que piden casi todos los problemas. Cada diapositiva de teoría arranca
+      con una pregunta: que la contesten antes de ver la regla.</p>
+    <p><b>Las ideas madre</b>, que cada teoría dice en su chip: <b>A</b>, una fracción es una
+      división (el mixto, el decimal y la generatriz salen de ahí); <b>B</b>, la generatriz es una
+      ecuación (correr la coma y restar); <b>C</b>, el denominador irreducible dice qué decimal da
+      (la tabla de exponentes de la unidad 4); <b>D</b>, los restos son menores que el divisor (por
+      eso una fracción da exacto o periódico); <b>E</b>, «de» multiplica y lo que queda es 1 − f.</p>
+    <p><b>El reparto de las cuatro horas:</b></p>
+    <p class="reparto">Diagnóstico inicial, 15 minutos. Temas 1 y 2, 35. Temas 3 y 4, 35.
+      <b>Pausa</b>, 15. Tema 5, 60. El puente, 55. Diagnóstico final, 15. Cierre, 10.</p>
+    <p>Si no alcanza, lo que se recorta es el ejemplo «Todo junto» del tema 5 y la demostración por
+      el absurdo del tema 2 (se cuenta en voz alta), no la generatriz ni el puente.</p>
+    <p><b>Lo que se proyecta:</b> 8 ejercicios, los de nivel A y dos de nivel B: el 7 del 4.2,
+      el tema 1 del cuestionario, el 4 y el 9 del 4.2, el tema 4 del cuestionario, el 8 del 4.2,
+      el 7 del 4.1 y el 2 del 4.2. Las demostraciones llevan tiempo, y los de nivel C quedan
+      enteros para la clase de ejercicios. <b>De tarea</b>, resueltos en las Notas de su tema:
+      el tema 2 del cuestionario y el 9 del 4.1 (en la generatriz), el 5 del 4.2 y el tema 6 del
+      cuestionario (en el puente), y el desafío. Los demás están en la lámina de la clase de
+      ejercicios.</p>
+    <p><b>La notación.</b> El período va con la raya arriba de las cifras que se repiten; se
+      presenta en el tema 3. Los enunciados del ejercitario van tal cual, con «…», porque así los
+      van a leer en el examen.</p>
+    <p>La clase no tiene diapositiva de introducción (lo pidió Juan): arranca con el
+      diagnóstico.</p>`
+};
+
+Pizarra.unidad({ TEMAS, DESAFIO, UNIDAD, DIAGNOSTICO, grado:'cursillo', temasLibro:6 });
+</script>
+
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

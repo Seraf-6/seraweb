@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraccionarios y decimales: ejercicios · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: la clase de ejercicios de números fraccionarios y decimales. Diagnóstico, corrección, el mapa de las categorías y los ejercicios del material, de A a C, con sus opciones; al final, el diagnóstico de salida.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* de qué ejercicio del material sale cada uno */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+/* las afirmaciones I), II)… de un ejercicio, una por renglón */
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* una expresión larga, sola en su renglón y centrada */
+.expr{display:block; margin:.35em 0; text-align:center; line-height:1.2}
+.expr .fr{font-size:1em}
+.indice{font-size:.6em; margin-right:-.35em; vertical-align:.9em}
+/* la dificultad, en el título de cada ejercicio */
+.dif{display:inline-block; min-width:1.5em; margin-right:.4em; padding:0 .3em; border-radius:4px;
+  font-family:var(--sans); font-weight:700; text-align:center; color:var(--papel); background:var(--acento)}
+.dif-B{background:var(--acento2, #00565C)}
+.dif-C{background:var(--dest)}
+/* las reglas: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.1em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+.forma-grande{margin:.1em 0 .5em; font-size:1.6em; text-align:center}
+/* la corrección: la categoría y sus ejercicios, en cajitas */
+.ejs{display:flex; flex-wrap:wrap; gap:.4em; margin:.3em 0 .5em}
+.ejs > span{padding:.15em .55em; border:1px solid var(--linea-fuerte); border-radius:6px; background:var(--papel-2);
+  font-family:var(--mono); font-size:.85em}
+.ejs .dif{font-size:.95em}
+.corr-item{display:block; margin:.2em 0 .5em; padding:.4em .7em; border-left:3px solid var(--linea-fuerte); font-style:italic}
+/* el mapa: la categoría a la izquierda; la idea, los ejercicios y el ítem a la derecha */
+.mapa-reglas{width:100%; font-size:.95em}
+.mapa-reglas th{width:15em; color:var(--tinta); font-size:.85em}
+.mapa-reglas td > span{display:block}
+.mapa-idea{color:var(--lapiz); font-size:.85em; line-height:1.3}
+.mapa-ejs{margin-top:.15em; font-family:var(--mono); font-size:.8em}
+.mapa-ejs .dif{font-size:.95em; margin-right:.2em}
+.mapa-ejs i{font-style:normal; margin-right:.8em}
+.mapa-item{float:right; margin-left:1em; font-family:var(--mono); font-size:.8em; color:var(--acento); font-weight:700}
+#d-mapa .teoria-pregunta{margin-bottom:.4em}
+#d-mapa .teoria-enun{margin-bottom:.4em}
+body[data-solo="1"] .envoltura:has(#d-mapa.activa){max-width:none}
+body[data-solo="1"] #d-mapa .cajon-chip{display:none}
+body[data-solo="1"] #d-mapa .teoria-tit{font-size:1.5em; margin-bottom:2px}
+body[data-solo="1"] #d-mapa .teoria-pregunta{font-size:1.05em; margin-bottom:.2em}
+body[data-solo="1"] #d-mapa .teoria-enun{font-size:1em; padding-block:.25em}
+body[data-solo="1"] #d-mapa .mapa-reglas{font-size:.88em; line-height:1.2}
+body[data-solo="1"] #d-mapa .mapa-reglas :is(th,td){padding-block:.12em}
+body[data-solo="1"] #d-mapa .mapa-reglas th{line-height:1.15}
+/* las opciones: cortas, en fila; las largas, en dos columnas o en una */
+.problema-diapo .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:2.2em}
+:is(#mc-E42-4,#mc-Cu-1,#mc-E41-9,#mc-E42-7) .mc-ops{grid-template-columns:repeat(2,max-content) !important}
+#mc-Cu-9 .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+/* los dos de enunciado más largo, con la letra un poco más chica */
+body[data-solo="1"] :is(#prob-Cu-2,#prob-E41-10,#prob-E41-9) .mc-enun{font-size:.96em; line-height:1.3}
+body[data-solo="1"] :is(#prob-Cu-2,#prob-E41-10) .expr{margin:.15em 0}
+body[data-solo="1"] :is(#prob-Cu-2,#prob-E41-10) .afirm{margin:.15em 0 .2em 1em}
+/* la idea de cada categoría: el texto a la izquierda y la regla a la derecha, como en divisibilidad */
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas, .forma-grande){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+.teoria-figura .reglas{font-size:1em; margin-top:.2em}
+.teoria-figura .forma-grande{font-size:1.3em; margin-top:1em}
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa :is(.reglas, .forma-grande)){max-width:none}
+body[data-solo="1"] [id^="d-idea-"] .teoria-tit{font-size:1.8em; margin-bottom:8px}
+body[data-solo="1"] [id^="d-idea-"] .teoria-enun{font-size:1.15em}
+body[data-solo="1"] [id^="d-idea-"] .teoria-figura .reglas{font-size:1.05em}
+body[data-solo="1"] [id^="d-idea-"] .teoria-figura .reglas :is(th,td){padding-block:.2em}
+/* el enlace a la lámina */
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+@media (max-width:700px){
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .mapa-item{float:none}
+  .problema-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-E42-4,#mc-Cu-1,#mc-E41-9,#mc-E42-7,#mc-Cu-9) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .teoria-cuerpo.con-figura:has(.reglas, .forma-grande){grid-template-columns:minmax(0,1fr)}
+  .expr{overflow-x:auto}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Fraccionarios y decimales: ejercicios</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Fraccionarios y decimales: ejercicios</h1>
+    <p class="bajada">«Un gran descubrimiento resuelve un gran problema, pero en la solución de todo problema hay un grano de descubrimiento.»<span class="firma">George Pólya, How to Solve It, 1945</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidad 5</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una categoría">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidad 5 · clase de ejercicios</p>
+    <h2>Cada uno a su ritmo</h2>
+    <ul class="puntos">
+      <li><b>1.</b> Un diagnóstico de diez ítems, en papel y solos.</li>
+      <li><b>2.</b> La corrección: cada ítem se parece a un ejercicio de la lámina.</li>
+      <li><b>3.</b> Trabajo libre con la lámina: empezá por lo que te salió mal.</li>
+      <li><b>4.</b> Un diagnóstico de salida, de seis ítems.</li>
+    </ul>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="fracciones-lamina.html">La lámina para imprimir y repartir →</a></p>
+  </section>
+
+  <div id="diagnostico-lugar"></div>
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Sigue la unidad 5 (Números fraccionarios y
+    decimales) del programa de Aritmética y Álgebra. Los ejercicios son los del Ejercitario 4.1,
+    el Ejercitario 4.2 y el Cuestionario de la unidad, transcriptos con sus opciones y su número;
+    las categorías, las pistas y los diagnósticos son propios. Cada respuesta y cada opción de
+    esta página están verificadas en <span class="ec">verificacion/cursillo_fracciones_ejercicios.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="fracciones-ejercicios.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas: MCD y MCM quedan derechas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+const dif = d => d ? `<span class="dif dif-${d}">${d}</span>` : '';
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const CAT = Object.fromEntries(FRAC.categorias.map(c => [c.id, c]));
+/* los ejercicios de una categoría, de A a C, en cajitas */
+const ejsDe = c => `<span class="ejs">${c.ejercicios.map(e => `<span>${dif(e.dif)}${e.ref}</span>`).join('')}</span>`;
+
+/* La diapositiva de cada categoría: la idea clave, como las teorías de
+   divisibilidad. Primero la pregunta; con Siguiente, la idea, la regla y la
+   respuesta. Las cuentas de las respuestas están en el verificador. */
+const IDEAS = {
+  generatriz:{ pregunta:'¿0,2333… es lo mismo que 233/1000?',
+    html:reglas(['Periódico puro', `${M('0,ababab…')} es ${Q('ab', '99')}: el período sobre tantos 9 como cifras tiene`],
+                ['Periódico mixto', `${M('0,abbb…')} es ${Q('ab − a', '90')}: todo menos lo que no se repite, sobre 9 y 0`],
+                ['El caso raro', `${M('0,999… = 1')}: su generatriz es ${Q(9, 9)}`]),
+    revela:'No: 0,2333… es periódico mixto y vale (23 − 2)/90 = 21/90 = 7/30. Lo de 233/1000 es cortar el decimal.' },
+  leer:{ pregunta:'¿7/40 da un decimal exacto o periódico?',
+    html:reglas(['Exacto', 'el denominador, simplificado, solo tiene doses y cincos'],
+                ['Periódico puro', 'no tiene ni doses ni cincos'],
+                ['Periódico mixto', 'tiene doses o cincos, y además otros factores'],
+                ['Mixta', `${M('200/11 = 18')} ${Q(2, 11)}: la parte entera, 18, y la fracción, ${Q(2, 11)}`]),
+    revela:'Exacto: 40 = 2 · 2 · 2 · 5, solo doses y cincos. 7/40 = 0,175.' },
+  total:{ pregunta:'Si 1/2 de un grupo vino en colectivo y 1/3 caminando, ¿qué parte falta?',
+    html:`<p class="forma-grande">1 − (lo que suman las partes) = el dato</p>`,
+    revela:'1/6: 1 − 1/2 − 1/3 = 1/6. Si esa parte son 5 alumnos, el grupo tiene 30.' },
+  queda:{ pregunta:'Gasto 1/4 y después 1/3 de lo que me queda. ¿Qué parte me queda?',
+    html:reglas(['De lo que queda', 'si sacan una fracción, queda 1 − fracción'],
+                ['Varios pasos', 'se multiplica lo que queda en cada uno'],
+                ['Cuidado', 'las fracciones no se suman: cada una es de un total distinto']),
+    revela:'3/4 · 2/3 = 1/2: la mitad. Si se sumaran, 1/4 + 1/3 = 7/12, y quedarían 5/12: es otra cuenta.' },
+  resuelto:{ pregunta:'Pensé un número, lo dupliqué y le sumé 5: dio 31. ¿Qué número pensé?',
+    html:reglas(['Al revés', 'se empieza por el final'],
+                ['Cada paso', 'con su operación inversa: + y −, · y :'],
+                ['El orden', 'del último al primero']),
+    revela:'31 − 5 = 26, y 26 : 2 = 13. Se controla para adelante: 13 · 2 + 5 = 31.' },
+  variable:{ pregunta:'Ana tiene el triple que Bea, y entre las dos tienen 48. ¿Cuánto tiene Bea?',
+    html:reglas(['Una parte', 'es x'],
+                ['La otra', 'es una fracción de x, o el total menos x'],
+                ['La ecuación', 'la suma de las dos es el total']),
+    revela:'Bea tiene x y Ana 3x: 4x = 48, así que x = 12. Bea tiene 12 y Ana 36.' },
+  sistema:{ pregunta:'Si pago la mitad de una deuda me sobran 10; si la pago entera, me faltan 20. ¿Cuánto debo?',
+    html:reglas(['Dos incógnitas', 'la deuda y lo que tengo'],
+                ['Dos datos', 'una ecuación por cada uno'],
+                ['Para resolver', 'se restan, se igualan o se reemplaza']),
+    revela:'Entre pagar la mitad y pagar todo hay media deuda, que son 10 + 20 = 30: la deuda es 60. Tengo 40.' },
+  castellano:{ pregunta:'¿Cómo se escribe «el doble de la mitad de x»?',
+    html:reglas(['«los 2/3 de»', `por ${Q(2, 3)}`],
+                ['«aumentado en»', 'más'],
+                ['«el exceso de A sobre B»', `${M('A − B')}`],
+                ['«1/3 más que x»', `${M('x +')} ${Q('x', 3)}, que son ${Q(4, 3)} de ${M('x')}`],
+                ['«el opuesto de la inversa»', `de ${Q('a', 'b')}, es ${M('−')}${Q('b', 'a')}`]),
+    revela:'2 · x/2, que es x: el doble y la mitad se cancelan.' },
+};
+
+/* las preguntas del observador, una por categoría y algunas más */
+const PREGUNTAS = {
+  generatriz:[
+    { p:'¿Por qué en el periódico mixto se divide por 90 y no por 99?',
+      r:'Porque hay una cifra que no se repite: un 9 por la cifra que se repite y un 0 por la que no.' },
+    { p:'¿0,999… no es un poquito menos que 1?',
+      r:'No: entre 0,999… y 1 no hay ningún número. Con la regla, 9/9 = 1.' } ],
+  leer:[
+    { p:'¿Por qué el signo menos no cambia el tipo de decimal?',
+      r:'Porque el tipo depende solo del denominador: −1/11 y 1/11 tienen las mismas cifras.' },
+    { p:'¿El 1 es primo?',
+      r:'No: un primo tiene exactamente dos divisores, y el 1 tiene uno solo.' } ],
+  total:[
+    { p:'¿Cómo sé si las fracciones son del mismo total?',
+      r:'Si cada una dice «del total», o «de los alumnos», sin «del resto» ni «de lo que queda». Si una es de otra cosa, primero se pasa al total.' } ],
+  queda:[
+    { p:'¿Por qué no se suman las fracciones, como en la categoría 3?',
+      r:'Porque cada una es de un total distinto: lo que quedaba en ese momento. Por eso se multiplica lo que queda.' },
+    { p:'¿Esto también se puede hacer de atrás para adelante?',
+      r:'Sí: desde lo que queda al final, se divide por lo que quedaba en cada paso. Es la categoría 5.' } ],
+  resuelto:[
+    { p:'¿Por qué «recibí lo mismo que me quedaba» divide por 2 al volver?',
+      r:'Porque tener lo que me quedaba más otro tanto es tener el doble. Para volver, se divide por 2.' } ],
+  variable:[
+    { p:'¿A cuál de las dos partes le pongo x?',
+      r:'A la que sirve de referencia: si el menor es 2/9 del mayor, el mayor es x. Así no quedan fracciones de fracciones.' } ],
+  sistema:[
+    { p:'¿Por qué en el de la deuda se suman 16.000 y 18.000?',
+      r:'Porque de un pago al otro se pasa de faltar 16.000 a sobrar 18.000: la diferencia entre los dos pagos es 34.000.' } ],
+  castellano:[
+    { p:'¿«1/3 más que x» no es x/3?',
+      r:'No: es x más su tercio. x/3 es «la tercera parte de x».' } ],
+  conceptuales:[
+    { p:'¿Simplificar cambia la fracción?',
+      r:'Cambian los términos, no el número que representa: 6/8 y 3/4 son el mismo número.' } ],
+};
+
+/* las Notas de cada categoría: para qué está, y por ejercicio las tres pistas
+   (la idea, cómo plantearlo, el paso donde se traban), la letra y la resolución */
+const NOTA = {
+  generatriz:'Lo que más se traba es el periódico mixto: que lo digan en voz alta antes de cada cuenta, «¿qué cifras se repiten?».',
+  leer:'El examen pregunta por el tipo de número más que por el número: hay que saber leerlo de varias formas.',
+  total:'Antes de sumar, preguntar siempre «¿de qué es esta fracción?». El 4.1-6 es la trampa: dos de sus fracciones no son del total.',
+  queda:'La confusión con la categoría 3 es la más común: si dice «del resto» o «de lo que queda», no se suma.',
+  resuelto:'Sirve también para controlar cualquier problema de la categoría 4: se recorre al revés y se llega al dato.',
+  variable:'Conviene que escriban en palabras qué es x antes de plantear: «x: lo que pagó el mayor».',
+  sistema:'No hay un ejercicio A en el material. El que no puede con el Cu-5, que vuelva a la diapositiva de la idea.',
+  castellano:'Que traduzcan frase por frase, en renglones separados, antes de juntar nada.',
+  conceptuales:'Se resuelve en clase, entre todos, sobre la marcha: no tiene «Ver clave». La B, «una fracción igual a la primitiva»: es la misma fracción, simplificada; si se pide irreducible, también lo es.',
+};
+const notasDe = c => `<p>${c.idea}</p><p>${NOTA[c.id]}</p>` +
+  (c.mide.length ? `<p>La mide${c.mide.length > 1 ? 'n' : ''} ${c.mide.join(' y ')} del diagnóstico: el que la falló empieza por los A.</p>` : '') +
+  c.ejercicios.filter(e => e.pistas).map(e => `<h4>${e.ref} (${e.dif})</h4><ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol>
+    <p>Respuesta: <b>${e.letra}</b>. ${e.res}</p>`).join('');
+
+const TEMAS = FRAC.categorias.map(c => ({
+  id:c.id, n:c.n, corto:c.corto, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  teoria:IDEAS[c.id] ? [{ id:'idea-' + c.id, cajon:'estrategia', chip:`Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS[c.id].html,
+    revela:{ txt:IDEAS[c.id].revela } }] : [],
+  problemas:c.ejercicios.map(e => ({ ...e, titulo:`${dif(e.dif)}${e.ref} · ${e.titulo}` })),
+  preguntas:PREGUNTAS[c.id], notas:notasDe(c),
+}));
+
+/* El diagnóstico: diez ítems al empezar y seis al terminar. Propios, cortos,
+   uno por idea; cada opción incorrecta sale de un error, y el error arma la
+   clave de las Notas. Los del final miden lo mismo que su par del inicial,
+   con otros números y con los mismos errores. Todo se recalcula en el
+   verificador. */
+const DIAGNOSTICO = {
+  clave:true, porHoja:5,
+  consigna:'Antes de empezar. Respondan en papel, solos: el código del ítem y la letra.',
+  notas:`<p><b>La prueba de antes y después.</b> Diez ítems al empezar, uno por idea, y seis al
+      terminar, que miden con otros números las categorías que más pesan. Que lo hagan solos y en
+      papel, con su nombre, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <p>Después del diagnóstico viene la corrección: una diapositiva por ítem, que pregunta a qué
+      ejercicio de la lámina se parece. La resolución la hace el profesor en el pizarrón; al
+      avanzar, la diapositiva muestra la categoría y sus ejercicios.</p>
+    <p>Cada incorrecta sale de un error distinto (en la clave de abajo): la letra que eligieron
+      dice qué hay que mirar en la categoría.</p>`,
+  items:[
+    { cod:'I1', tema:'generatriz', enun:`La fracción generatriz de 0,4777… es:`, opciones:[
+      { t:`${Q(47, 99)}`, error:'la tomó como periódico pura: todo el número sobre 99' },
+      { t:`${Q(47, 90)}`, error:'no restó la parte no periódica' },
+      { t:`${Q(43, 90)}`, ok:true },
+      { t:`${Q(43, 99)}`, error:'restó la parte no periódica pero dividió por 99' },
+      { t:`${Q(4777, 10000)}`, error:'cortó el decimal: lo tomó exacto con cuatro cifras' },
+    ] },
+    { cod:'I2', tema:'generatriz', enun:`El resultado de 0,333… · 0,6 + 1,8 es:`, opciones:[
+      { t:'2', ok:true },
+      { t:`${Q(4, 5)}`, error:'sumó antes de multiplicar' },
+      { t:`${Q(99, 50)}`, error:'tomó 0,333… como 3/10' },
+      { t:`${Q(19, 50)}`, error:'tomó 1,8 como 18/100' },
+      { t:`${Q(94, 45)}`, error:'tomó 1,8 como si fuera 1,888…' },
+    ] },
+    { cod:'I3', tema:'leer', enun:`Al simplificar ${Q(14, 24)} y escribirlo como número decimal se obtiene:`, opciones:[
+      { t:'0,58', error:'cortó la división en dos cifras' },
+      { t:'0,58333…', ok:true },
+      { t:'0,5858…', error:'tomó 58 como período' },
+      { t:'0,583583…', error:'creyó que es periódico puro y tomó 583 como período' },
+      { t:'1,714285…', error:'dividió 24 entre 14' },
+    ] },
+    { cod:'I4', tema:'total', enun:`De los alumnos de un grupo, ${Q(1, 2)} viene en colectivo, ${Q(1, 3)} caminando y los 6 restantes en moto. ¿Cuántos alumnos tiene el grupo?`, opciones:[
+      { t:'30', error:'respondió la parte que suman las dos fracciones' },
+      { t:'12', error:'se olvidó de los 1/3' },
+      { t:'10', error:'sumó numeradores con numeradores y denominadores con denominadores' },
+      { t:'36', ok:true },
+      { t:'9', error:'se olvidó de los 1/2' },
+    ] },
+    { cod:'I5', tema:'queda', enun:`Gasté ${Q(1, 3)} de mi dinero y después ${Q(1, 4)} de lo que me quedaba. Si me quedan ₲ 30.000, ¿cuánto tenía?`, opciones:[
+      { t:'₲ 72.000', error:'tomó las dos fracciones del total, no de lo que queda' },
+      { t:'₲ 360.000', error:'multiplicó por las fracciones gastadas, no por lo que queda' },
+      { t:'₲ 180.000', error:'usó lo que queda en el primer paso, pero la fracción gastada en el segundo' },
+      { t:'₲ 45.000', error:'se olvidó del segundo gasto' },
+      { t:'₲ 60.000', ok:true },
+    ] },
+    { cod:'I6', tema:'queda', enun:`De los inscriptos a un examen se presentaron los ${Q(3, 4)}, y de los presentes aprobaron los ${Q(3, 5)}. Si aprobaron 18, ¿cuántos inscriptos había?`, opciones:[
+      { t:'30', error:'respondió los presentes' },
+      { t:'40', ok:true },
+      { t:'60', error:'tomó los 2/5 que no aprobaron' },
+      { t:'120', error:'tomó el 1/4 que no se presentó' },
+      { t:'180', error:'tomó las dos partes de afuera: 1/4 y 2/5' },
+    ] },
+    { cod:'I7', tema:'resuelto', enun:`Tenía cierta cantidad de dinero. Pagué ₲ 7.000 de una deuda; después mi papá me dio el doble de lo que me quedaba, y gasté ₲ 6.000 en la cantina. Si me quedan ₲ 36.000, ¿cuánto tenía al principio?`, opciones:[
+      { t:'₲ 21.000', ok:true },
+      { t:'₲ 28.000', error:'«el doble de lo que me quedaba» lo tomó como que se duplica, no que se triplica' },
+      { t:'₲ 19.000', error:'no deshizo el gasto de 6.000' },
+      { t:'₲ 7.000', error:'al final restó el pago de 7.000 en vez de sumarlo' },
+      { t:'₲ 17.000', error:'restó el gasto de 6.000 en vez de sumarlo' },
+    ] },
+    { cod:'I8', tema:'variable', enun:`Dos hermanos se reparten ₲ 40.000 de modo que lo del menor es los ${Q(3, 5)} de lo del mayor. ¿Cuánto recibe el menor?`, opciones:[
+      { t:'₲ 25.000', error:'respondió la parte más grande' },
+      { t:'₲ 24.000', error:'calculó los 3/5 del total' },
+      { t:'₲ 15.000', ok:true },
+      { t:'₲ 12.000', error:'repartió por la mitad y tomó los 3/5 de una mitad' },
+      { t:'₲ 60.000', error:'restó las dos partes en vez de sumarlas' },
+    ] },
+    { cod:'I9', tema:'sistema', enun:`Si pago los ${Q(3, 4)} de una deuda me faltan ₲ 10.000; si pago la mitad, me sobran ₲ 15.000. ¿Cuál es la deuda?`, opciones:[
+      { t:'₲ 20.000', error:'restó lo que falta y lo que sobra, en vez de sumarlos' },
+      { t:'₲ 65.000', error:'respondió el dinero que tengo, no la deuda' },
+      { t:'₲ 6.250', error:'multiplicó por la diferencia de fracciones en vez de dividir' },
+      { t:'₲ 25.000', error:'restó numeradores y denominadores por separado' },
+      { t:'₲ 100.000', ok:true },
+    ] },
+    { cod:'I10', tema:'castellano', enun:`Si a un número le sumo los ${Q(2, 3)} de su mitad, obtengo 140. ¿Cuál es el número?`, opciones:[
+      { t:'84', error:'no tomó «de su mitad»: le sumó los 2/3 del número' },
+      { t:'60', error:'tomó «los 2/3 de su mitad» como 2/3 dividido 1/2' },
+      { t:'420', error:'se olvidó del número: igualó a 140 solo los 2/3 de su mitad' },
+      { t:'105', ok:true },
+      { t:'35', error:'respondió los 2/3 de la mitad, no el número' },
+    ] },
+  ],
+  final:{
+    porHoja:3,
+    consigna:'Ahora, los seis de salida. Respondan en papel, solos, igual que al empezar.',
+    notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números. Miden seis
+        categorías: la generatriz, las fracciones del total, lo que queda, imaginar el problema
+        resuelto, una variable y el sistema. Quedaron solo en el inicial las categorías 2 y 8 (I3 e
+        I10) y los segundos ítems de las categorías 1 y 4 (I2 e I6). Juntar las hojas antes de «Ver
+        clave».</p>`,
+    preguntas:[
+      { p:'¿Son los mismos del principio?',
+        r:'Son los mismos tipos, con otros números: así se ve si lo que cambió es lo que aprendimos y no la memoria.' } ],
+    items:[
+      { cod:'F1', tema:'generatriz', par:'I1', enun:`La fracción generatriz de 0,5222… es:`, opciones:[
+        { t:`${Q(52, 99)}`, error:'la tomó como periódico pura: todo el número sobre 99' },
+        { t:`${Q(47, 90)}`, ok:true },
+        { t:`${Q(26, 45)}`, error:'no restó la parte no periódica' },
+        { t:`${Q(47, 99)}`, error:'restó la parte no periódica pero dividió por 99' },
+        { t:`${Q(2611, 5000)}`, error:'cortó el decimal: lo tomó exacto con cuatro cifras' },
+      ] },
+      { cod:'F2', tema:'total', par:'I4', enun:`En una escuela, ${Q(1, 5)} de los alumnos llega caminando, ${Q(3, 5)} en colectivo y los 12 restantes en auto. ¿Cuántos alumnos tiene la escuela?`, opciones:[
+        { t:'48', error:'respondió la parte que suman las dos fracciones' },
+        { t:'15', error:'se olvidó de los 3/5' },
+        { t:'20', error:'sumó numeradores con numeradores y denominadores con denominadores' },
+        { t:'30', error:'se olvidó de los 1/5' },
+        { t:'60', ok:true },
+      ] },
+      { cod:'F3', tema:'queda', par:'I5', enun:`Gasté ${Q(2, 5)} de mi sueldo y después ${Q(1, 3)} de lo que me quedaba. Si me quedan ₲ 12.000, ¿cuánto era el sueldo?`, opciones:[
+        { t:'₲ 30.000', ok:true },
+        { t:'₲ 45.000', error:'tomó las dos fracciones del total, no de lo que queda' },
+        { t:'₲ 90.000', error:'multiplicó por las fracciones gastadas, no por lo que queda' },
+        { t:'₲ 60.000', error:'usó lo que queda en el primer paso, pero la fracción gastada en el segundo' },
+        { t:'₲ 20.000', error:'se olvidó del segundo gasto' },
+      ] },
+      { cod:'F4', tema:'resuelto', par:'I7', enun:`Tenía cierta cantidad de dinero. Pagué ₲ 20.000 de una deuda; después mi abuela me dio el doble de lo que me quedaba, y gasté ₲ 30.000 en útiles. Si me quedan ₲ 210.000, ¿cuánto tenía al principio?`, opciones:[
+        { t:'₲ 140.000', error:'«el doble de lo que me quedaba» lo tomó como que se duplica, no que se triplica' },
+        { t:'₲ 90.000', error:'no deshizo el gasto de 30.000' },
+        { t:'₲ 60.000', error:'al final restó el pago de 20.000 en vez de sumarlo' },
+        { t:'₲ 100.000', ok:true },
+        { t:'₲ 80.000', error:'restó el gasto de 30.000 en vez de sumarlo' },
+      ] },
+      { cod:'F5', tema:'variable', par:'I8', enun:`Dos socias se reparten ₲ 35.000 de modo que lo de una es los ${Q(3, 7)} de lo de la otra. ¿Cuánto recibe la que cobra menos?`, opciones:[
+        { t:'₲ 24.500', error:'respondió la parte más grande' },
+        { t:'₲ 10.500', ok:true },
+        { t:'₲ 15.000', error:'calculó los 3/7 del total' },
+        { t:'₲ 7.500', error:'repartió por la mitad y tomó los 3/7 de una mitad' },
+        { t:'₲ 26.250', error:'restó las dos partes en vez de sumarlas' },
+      ] },
+      { cod:'F6', tema:'sistema', par:'I9', enun:`Si pago los ${Q(2, 3)} de una deuda me faltan ₲ 5.000; si pago la mitad, me sobran ₲ 10.000. ¿Cuál es la deuda?`, opciones:[
+        { t:'₲ 90.000', ok:true },
+        { t:'₲ 30.000', error:'restó lo que falta y lo que sobra, en vez de sumarlos' },
+        { t:'₲ 55.000', error:'respondió el dinero que tengo, no la deuda' },
+        { t:'₲ 2.500', error:'multiplicó por la diferencia de fracciones en vez de dividir' },
+        { t:'₲ 15.000', error:'restó numeradores y denominadores por separado' },
+      ] },
+    ],
+  },
+};
+
+/* La corrección: una diapositiva por ítem del inicial, con la pregunta «¿a
+   qué ejercicio se parece?». Al avanzar, la categoría y sus ejercicios. Al
+   final, el mapa. */
+const INICIO = DIAGNOSTICO.items.map(it => {
+  const c = CAT[it.tema];
+  return { id:'corr-' + it.cod, cajon:'estrategia', chip:'Corrección', cinta:'<b>Corrección</b> · diagnóstico inicial',
+    titulo:`${it.cod}: ¿a qué ejercicio se parece?`,
+    pregunta:`<span class="corr-item">${it.enun}</span>¿A qué ejercicio de la lámina se parece?`,
+    enun:`Es de la categoría ${c.n}: <b>${c.nombre}</b>.`,
+    html:ejsDe(c) };
+}).concat([{
+  id:'mapa', cajon:'estrategia', chip:'El mapa', cinta:'<b>El mapa</b> · a dónde ir', titulo:'El mapa: a dónde ir',
+  pregunta:'¿Qué ítems del diagnóstico te salieron mal?',
+  html:`<p class="teoria-enun">Si fallaste un ítem, empezá por los A de su categoría. Si acertaste todos, andá a los C.</p><table class="reglas mapa-reglas"><tbody>${FRAC.categorias.filter(c => c.mide.length).map(c =>
+    `<tr><th>${c.n}. ${c.nombre}</th><td><span class="mapa-item">${c.mide.join(' ')}</span><span class="mapa-idea">${c.idea}</span><span class="mapa-ejs">${
+      c.ejercicios.map(e => `<i>${dif(e.dif)}${e.ref}</i>`).join('')}</span></td></tr>`).join('')}</tbody></table>`,
+}]);
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Tengo que hacer todos los ejercicios?',
+      r:'No: los de las categorías que fallaste en el diagnóstico, de A a C. Si acertaste todo, los C.' },
+    { p:'¿Por qué los ejercicios no están en el orden del ejercitario?',
+      r:'Porque están agrupados por la idea que los resuelve: dos problemas de temas distintos pueden resolverse igual.' },
+  ],
+  notas:`<p>La <b>clase de ejercicios</b> de la unidad 5 de Aritmética y Álgebra (números
+      fraccionarios y decimales): cuatro horas en las que cada alumno trabaja a su ritmo. La
+      teoría es de la otra clase; acá, para cada categoría hay una sola diapositiva con la idea
+      clave.</p>
+    <p><b>El recorrido.</b> El diagnóstico inicial (diez ítems); la corrección, una diapositiva por
+      ítem que pregunta a qué ejercicio de la lámina se parece (la resolución va en el pizarrón);
+      el mapa; las ocho categorías, cada una con su idea y sus ejercicios de A a C; los
+      conceptuales; y el diagnóstico final (seis ítems).</p>
+    <p><b>La lámina</b> (fracciones-lamina.html) tiene todos los ejercicios agrupados por
+      categoría, con su código y su dificultad, para imprimir y repartir. Los alumnos van a ella
+      según el mapa.</p>
+    <p><b>El reparto de las cuatro horas.</b> Diagnóstico inicial, 30 minutos. Corrección, 40.
+      Trabajo libre, 60. <b>Pausa</b>, 15. Trabajo libre, 70. Diagnóstico final, 25.</p>
+    <p><b>Las categorías</b> son la idea que resuelve el ejercicio, no el tema del enunciado:
+      dos problemas de vacas pueden ir en categorías distintas. A es base (una idea), B tipo
+      examen, C desafío (junta ideas o tiene trampa).</p>
+    <p><b>Lo raro del material</b>, para tenerlo a mano:</p>
+    <ul>
+      <li>4.1-1: el total de libros es 2.000 (la B) y los que vende son 1.760 (la C). Pregunta
+        «que vende»: la C.</li>
+      <li>4.1-8: «el doble de lo que tenía el martes» es lo que tenía al terminar el martes.</li>
+      <li>4.1-10: el 0,0033 va exacto, sin período; con período no daría ninguna opción. I y II
+        están raramente escritas: el período y la parte entera son 18.</li>
+      <li>4.2-6: termina en una cuadrática; la otra raíz, 4/3, no es entera.</li>
+      <li>Cu-7: el original escribe «1.6363…» con punto.</li>
+      <li>Cu-9: la C, «2 decenas de 2 millar», es 20 · 2.000 = 40.000; la A y la B valen lo
+        mismo (0,04).</li>
+    </ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, DIAGNOSTICO, INICIO, grado:'cursillo', temasLibro:FRAC.categorias.length });
+</script>
+
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

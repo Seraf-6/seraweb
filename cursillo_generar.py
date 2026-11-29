@@ -52,13 +52,13 @@ def rotulo_semana(s):
 
 
 def material_tema(tid, sube):
-    """Los enlaces de un tema: clase, teoría, ejercicios."""
+    """Los enlaces de un tema: sus clases (teoría y ejercicios), teoría, ejercicios.
+    Una clase que todavía no está sale punteada y sin enlace."""
     t = TEMAS[tid]
     out = []
-    if t.get('clase'):
-        out.append(f'<a class="cur-mat clase" href="{sube}{e(t["clase"])}">Clase</a>')
-    else:
-        out.append('<span class="cur-mat por-hacer">Clase por hacer</span>')
+    for rotulo, url in t['clases']:
+        out.append(f'<a class="cur-mat clase" href="{sube}{e(url)}">{e(rotulo)}</a>' if url
+                   else f'<span class="cur-mat por-hacer" title="todavía no está">{e(rotulo)} · por hacer</span>')
     for titulo, url in t.get('teoria', []):
         out.append(f'<a class="cur-mat teoria" href="{sube}{e(url)}">Teoría · {e(titulo)}</a>')
     for libro, donde, url in t.get('ejercicios', []):
@@ -135,13 +135,16 @@ def banco(sube):
             for tid in tids:
                 t = TEMAS[tid]
                 dado = se_dio(tid)
-                et = ('<span class="etiqueta diapo-et">Clase lista</span>' if t.get('clase')
-                      else '<span class="etiqueta pend">Clase por hacer</span>')
+                hay = sum(1 for _, u in t['clases'] if u)
+                tot = len(t['clases'])
+                et = ('<span class="etiqueta diapo-et">Clases listas</span>' if hay == tot
+                      else f'<span class="etiqueta diapo-et">{hay} de {tot} clases</span>' if hay
+                      else '<span class="etiqueta pend">Clases por hacer</span>')
                 dado_html = (f'<p class="cur-dado">Se dio en: {e(" / ".join(dado))}</p>'
                              if dado else '')
                 if t.get('fuente'):
                     dado_html = f'<p class="cur-dado">Sale de: {e(t["fuente"])}</p>' + dado_html
-                out.append(f"""<div class="tarjeta cur-tarjeta{'' if t.get('clase') else ' sin-clase'}" id="tema-{tid}">
+                out.append(f"""<div class="tarjeta cur-tarjeta{'' if hay else ' sin-clase'}" id="tema-{tid}">
       {et}<h3>{e(t['titulo'])}</h3>
       <div class="cur-mats">{material_tema(tid, sube)}</div>{dado_html}
     </div>""")
@@ -236,12 +239,13 @@ def pagina_alumnos(pagina):
     sube = '../../'
     tarjetas = []
     for tid, t in TEMAS.items():
-        if not t.get('clase'):
-            continue
-        tarjetas.append(
-            f'<a class="tarjeta" href="{sube}{e(t["clase"])}">'
-            f'<span class="rotulo">{e(t["materia"])} · {e(t["bloque"])}</span>'
-            f'<h3>{e(t["titulo"])}</h3><p>{e(t["fuente"])}</p></a>')
+        for rotulo, url in t['clases']:
+            if not url:
+                continue
+            tarjetas.append(
+                f'<a class="tarjeta" href="{sube}{e(url)}">'
+                f'<span class="rotulo">{e(t["materia"])} · {e(t["bloque"])}</span>'
+                f'<h3>{e(t["titulo"])}</h3><p>{e(rotulo)} · {e(t["fuente"])}</p></a>')
     cuerpo = f"""<div class="envoltura ancha">
 <header class="portada">
   <p class="sello">Cursillo de ingreso</p>

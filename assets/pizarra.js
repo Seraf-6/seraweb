@@ -1017,6 +1017,7 @@ function opciones(it, conCod = true){
 function claveDe(items){
   return '<ul class="mc-clave">' + items.map(it => {
     const k = it.opciones.findIndex(o => o.ok);
+    if (k < 0) return `<li><b>${it.ref || it.cod}</b>: sin clave, se resuelve en clase.</li>`;
     return `<li><b>${it.cod}</b>: la <b>${LETRAS[k]}</b> (${it.opciones[k].t}).<ul>${it.opciones.map((o, j) =>
       o.ok ? '' : `<li>${LETRAS[j]}) ${o.t}${o.error ? ': ' + o.error : ''}</li>`).join('')}</ul></li>`;
   }).join('') + '</ul>';
@@ -1122,9 +1123,10 @@ Pizarra.unidad = cfg => {
      el examen; «Ver clave» marca la correcta. Si el tema tiene ejemplos
      resueltos aparte, el ejercicio lleva a ellos. Un ejercicio con
      tras:'<id de una teoría>' va justo después de esa diapositiva de teoría
-     (teoría, ejercicio, teoría, ejercicio); los demás, al final del tema */
+     (teoría, ejercicio, teoría, ejercicio); los demás, al final del tema.
+     Con sinClave:true no lleva «Ver clave»: es para resolverlo en clase. */
   const problemasDe = (t, tras = null) => (t.problemas || []).map((it, i, todos) => (it.tras || null) !== tras ? '' : hojaMC({
-    clase:'problema-diapo', id:'prob-' + it.cod, clave:true, sinCod:true, items:[it],
+    clase:'problema-diapo', id:'prob-' + it.cod, clave:!it.sinClave, sinCod:true, items:[it],
     cinta:`<b>${etiqueta(t)}</b> · ${t.corto} · ejercicio${todos.length > 1 ? ` ${i + 1} de ${todos.length}` : ''}`,
     titulo:it.titulo || 'Ejercicio',
     despues:ayudaAparte && t.ejemplos && t.ejemplos.length ?
@@ -1221,7 +1223,8 @@ Pizarra.unidad = cfg => {
      juntas, más apretadas: porHoja:5), con «Ver clave» si clave:true. Si
      trae final:{ consigna, notas, items }, el mismo diagnóstico con otros
      números va al final, después del desafío: la prueba de antes y después.
-     Los ítems van de a pares, en el mismo orden (I1 y F1 miden lo mismo). */
+     Los ítems van de a pares, en el mismo orden (I1 y F1 miden lo mismo),
+     o cada ítem final dice el suyo con par:'I4'. */
   const lugarDiag = document.getElementById('diagnostico-lugar');
   const FINAL = DIAGNOSTICO && DIAGNOSTICO.final;
   const hojasDiag = (D, nombre, id, tema) => {
@@ -1277,7 +1280,7 @@ Pizarra.unidad = cfg => {
   const inicio = document.getElementById('teoria-inicio');
   if (INICIO && inicio){
     inicio.outerHTML = raices(INICIO.map(td =>
-      teoria(td, '<b>Antes de empezar</b> · geometría a la manera de los griegos', ' data-tema="unidad"')).join(''));
+      teoria(td, td.cinta || '<b>Antes de empezar</b> · geometría a la manera de los griegos', ' data-tema="unidad"')).join(''));
   }
 
   /* el recorrido de la unidad y el navegador */
@@ -1302,7 +1305,7 @@ Pizarra.unidad = cfg => {
     ...(FINAL ? [{ id:'final', titulo:'Diagnóstico final', preguntas:FINAL.preguntas, notas:(FINAL.notas || '') +
         `<p><b>Los pares</b>: cada ítem del final mide lo mismo que el del inicial, con otros números.</p>
         <table class="diag-pares"><thead><tr><th>Inicial</th><th>Final</th><th>Qué mide</th></tr></thead><tbody>${
-          FINAL.items.map((it, i) => { const a = DIAGNOSTICO.items[i] || {}, t = TEMAS.find(t => idT(t) === String(it.tema));
+          FINAL.items.map((it, i) => { const a = (it.par && DIAGNOSTICO.items.find(x => x.cod === it.par)) || DIAGNOSTICO.items[i] || {}, t = TEMAS.find(t => idT(t) === String(it.tema));
             return `<tr><td><b>${a.cod || ''}</b></td><td><b>${it.cod}</b></td><td>${it.mide || (t ? `Tema ${t.n} · ${t.corto}` : '')}</td></tr>`; }).join('')
         }</tbody></table><p><b>La clave</b>, con el error que lleva a cada opción incorrecta:</p>${claveDe(FINAL.items)}` }] : []),
   ].map(s => ({ ...s, notas:raices(s.notas || ''),
