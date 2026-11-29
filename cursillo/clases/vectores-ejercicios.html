@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vectores: ejercicios · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: la clase de ejercicios de vectores en el plano. Diagnóstico, corrección, el mapa de las categorías y los ejercicios del material, de A a C, con sus opciones; al final, el diagnóstico de salida.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* de qué ejercicio del material sale cada uno */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+/* la flecha de arriba de un vector: una raya y su punta (la de vectores.html) */
+.vec{position:relative; display:inline-block; padding-top:.2em; line-height:1; text-indent:0}
+.vec::before{content:""; position:absolute; left:.04em; right:.16em; top:.1em; border-top:.06em solid currentColor}
+.vec::after{content:""; position:absolute; right:.02em; top:.025em; border-left:.2em solid currentColor;
+  border-top:.1em solid transparent; border-bottom:.1em solid transparent}
+sub .vec{padding-top:.1em}
+.vec-angosta{margin:0 .08em}
+.vec-angosta::before{left:-.14em; right:-.06em}
+.vec-angosta::after{right:-.18em}
+/* las afirmaciones I), II)… de un ejercicio, una por renglón */
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* los dibujos: flechas sobre la cuadrícula */
+.vdib{display:block; max-width:100%; height:auto; margin:0 auto}
+.vdib .v-eje{stroke:var(--lapiz); stroke-width:1.6}
+.vdib .v-guia{stroke:var(--lapiz); stroke-width:1.4; stroke-dasharray:5 5; fill:none}
+.vdib .v-num{font-family:var(--sans); font-size:14px; fill:var(--lapiz); text-anchor:middle}
+.vdib .v-pto{font-family:var(--sans); font-size:15px; font-weight:700; fill:var(--tinta)}
+.vdib .fl{color:var(--tinta)}
+.vdib .fl line{stroke:currentColor; stroke-width:3; stroke-linecap:round}
+.vdib .fl polygon{fill:currentColor}
+.vdib .fl text{font-family:var(--serif); font-style:italic; font-weight:700; font-size:19px; fill:currentColor;
+  paint-order:stroke; stroke:var(--papel); stroke-width:4px; stroke-linejoin:round}
+.vdib .v-mini{fill:none; stroke:currentColor; stroke-width:1.6}
+/* la figura de un ejercicio, a la derecha del enunciado */
+.ej-fig{float:right; margin:0 0 .4em 1.2em}
+.ej-fig .vdib{width:auto; max-height:40vh}
+/* la dificultad, en el título de cada ejercicio */
+.dif{display:inline-block; min-width:1.5em; margin-right:.4em; padding:0 .3em; border-radius:4px;
+  font-family:var(--sans); font-weight:700; text-align:center; color:var(--papel); background:var(--acento)}
+.dif-B{background:var(--acento2, #00565C)}
+.dif-C{background:var(--dest)}
+/* las reglas: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.1em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+/* la corrección: la categoría y sus ejercicios, en cajitas */
+.ejs{display:flex; flex-wrap:wrap; gap:.4em; margin:.3em 0 .5em}
+.ejs > span{padding:.15em .55em; border:1px solid var(--linea-fuerte); border-radius:6px; background:var(--papel-2);
+  font-family:var(--mono); font-size:.85em}
+.ejs .dif{font-size:.95em}
+.corr-item{display:block; margin:.2em 0 .5em; padding:.4em .7em; border-left:3px solid var(--linea-fuerte); font-style:italic}
+/* el mapa: una tarjeta por categoría, en una grilla; arriba el nombre y el ítem que la mide */
+.mapa{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.6em; margin-top:.5em}
+.mapa-cat{padding:.5em .7em .6em; border:1px solid var(--linea-fuerte); border-radius:10px; background:var(--papel)}
+.mapa-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:.5em}
+.mapa-nom{font-family:var(--sans); font-weight:700; font-size:.9em; line-height:1.2}
+.mapa-nom b{color:var(--acento); margin-right:.25em}
+.mapa-item{flex:none; padding:.05em .4em; border-radius:4px; font-family:var(--mono); font-size:.75em; font-weight:700;
+  color:var(--papel); background:var(--acento)}
+.mapa-ejs{display:flex; flex-wrap:wrap; gap:.3em .5em; margin-top:.5em; font-family:var(--mono); font-size:.78em}
+.mapa-ejs span{white-space:nowrap}
+.mapa-ejs .dif{font-size:.95em; margin-right:.2em}
+#d-mapa .teoria-pregunta{margin-bottom:.4em}
+body[data-solo="1"] .envoltura:has(#d-mapa.activa){max-width:none}
+body[data-solo="1"] #d-mapa .cajon-chip{display:none}
+body[data-solo="1"] #d-mapa .teoria-tit{font-size:1.5em; margin-bottom:2px}
+body[data-solo="1"] #d-mapa .teoria-pregunta{font-size:1.05em; margin-bottom:.2em}
+body[data-solo="1"] #d-mapa .teoria-enun{font-size:1em; padding-block:.3em}
+/* las opciones: cortas, en fila; las largas, en una columna */
+.problema-diapo .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:2.2em}
+:is(#mc-E21-5,#mc-E21-4,#mc-E21-18,#mc-E21-15,#mc-E21-14) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+:is(#mc-E21-19,#mc-E22-11) .mc-ops{grid-template-columns:repeat(3,max-content) !important}
+/* la idea de cada categoría: el texto a la izquierda y la regla a la derecha */
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+.teoria-figura .reglas{font-size:1em; margin-top:.2em}
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+body[data-solo="1"] [id^="d-idea-"] .teoria-tit{font-size:1.8em; margin-bottom:8px}
+body[data-solo="1"] [id^="d-idea-"] .teoria-enun{font-size:1.15em}
+body[data-solo="1"] [id^="d-idea-"] .teoria-figura .reglas{font-size:1.05em}
+body[data-solo="1"] [id^="d-idea-"] .teoria-figura .reglas :is(th,td){padding-block:.2em}
+/* el enlace a la lámina */
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+@media (max-width:1100px){ .mapa{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .mapa{grid-template-columns:minmax(0,1fr)}
+  .ej-fig{float:none; margin:.4em 0}
+  .problema-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-E21-5,#mc-E21-4,#mc-E21-18,#mc-E21-15,#mc-E21-14) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Vectores: ejercicios</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Vectores: ejercicios</h1>
+    <p class="bajada">«La geometría es el arte de razonar bien sobre figuras mal hechas.»<span class="firma">Henri Poincaré, Analysis situs, 1895</span></p>
+    <div class="pie-tapa">
+      <span>Geometría Analítica y Cálculo · unidad 2</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una categoría">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Geometría Analítica y Cálculo · unidad 2 · clase de ejercicios</p>
+    <h2>Cada uno a su ritmo</h2>
+    <ul class="puntos">
+      <li><b>1.</b> Un diagnóstico de diez ítems, en papel y solos.</li>
+      <li><b>2.</b> La corrección: cada ítem se parece a un ejercicio de la lámina.</li>
+      <li><b>3.</b> Trabajo libre con la lámina: empezá por lo que te salió mal.</li>
+      <li><b>4.</b> Un diagnóstico de salida, de seis ítems.</li>
+    </ul>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="vectores-lamina.html">La lámina para imprimir y repartir →</a></p>
+  </section>
+
+  <div id="diagnostico-lugar"></div>
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Sigue la unidad 2 (Vectores en el plano) de
+    Geometría Analítica y Cálculo. Los ejercicios son los del Ejercitario 2.1 y del 2.2 de
+    fijación, transcriptos con sus opciones y su número, con las figuras redibujadas; las
+    categorías, las pistas y los diagnósticos son propios. Cada respuesta y cada opción de esta
+    página están verificadas en <span class="ec">verificacion/cursillo_vectores_ejercicios.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="vectores-ejercicios.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas (u, v, x, k, y la ı y la ȷ sin punto);
+   cos, proy y las palabras quedan derechas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñıȷ&])(?<!\d )[A-Za-zıȷ](?![A-Za-zÁ-úñıȷ;])/g;
+
+const dif = d => d ? `<span class="dif dif-${d}">${d}</span>` : '';
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const CAT = Object.fromEntries(VECT.categorias.map(c => [c.id, c]));
+/* lo que se proyecta: todo, menos los que van solo a la lámina */
+const seProyecta = e => !e.soloLamina;
+/* los ejercicios de una categoría, de A a C, en cajitas */
+const ejsDe = c => `<span class="ejs">${c.ejercicios.map(e => `<span>${dif(e.dif)}${e.ref}</span>`).join('')}</span>`;
+
+/* La diapositiva de cada categoría: la idea clave. Primero la pregunta; con
+   Siguiente, la idea, la regla y la respuesta. Las cuentas de las respuestas
+   están en el verificador. */
+const IDEAS = {
+  simplificar:{ pregunta:`¿Cuánto da ${W('2(~a + ~b) − 2~a')}?`,
+    html:reglas(['Distributiva', W('k(~u + ~v) = k~u + k~v')],
+                ['Agrupar', 'los términos de cada vector, como con números'],
+                ['Recién después', 'se reemplazan las componentes']),
+    revela:`${W('2~a + 2~b − 2~a = 2~b')}: no hace falta saber cuánto vale ${W('~a')}.` },
+  igualar:{ pregunta:'Si (x + 1, 4) = (3, y), ¿cuánto valen x e y?',
+    html:reglas(['Iguales', 'misma primera y misma segunda componente'],
+                ['Los versores', `${W('~ı = (1, 0)')} y ${W('~ȷ = (0, 1)')}: ${W('2~ı − 4~ȷ = (2, −4)')}`],
+                ['Una combinación', `${W('~w = k~u + m~v')} da un sistema: una ecuación por componente`]),
+    revela:'x + 1 = 3 y 4 = y: x = 2 e y = 4.' },
+  flechas:{ pregunta:`En un triángulo ABC, ¿cuánto da ${M(`${V('AB')} + ${V('BC')} + ${V('CA')}`)}?`,
+    html:reglas(['Punta con cola', M(`${V('AB')} + ${V('BC')} = ${V('AC')}`)],
+                ['Camino cerrado', 'suma el vector nulo'],
+                ['Dos caminos', 'entre los mismos puntos, el mismo vector'],
+                ['El punto medio M de AB', M(`${V('OM')} = ½(${V('OA')} + ${V('OB')})`)]),
+    revela:`${W('~0')}: el camino sale de A y vuelve a A.` },
+  extremo:{ pregunta:'¿Qué vector va de A = (1, 2) a B = (4, −1)?',
+    html:reglas([V('AB'), 'B − A: el extremo menos el origen'],
+                ['Desde el origen', 'las componentes son las coordenadas de la punta'],
+                ['Cuidado', 'A − B es el mismo vector al revés']),
+    revela:'B − A = (3, −3).' },
+  buscark:{ pregunta:'¿(−2, 4) y (1, −2) tienen la misma dirección?',
+    html:reglas(['Misma dirección', `${W('~v = k~u')}: las componentes son proporcionales`],
+                ['k positivo', 'el mismo sentido'],
+                ['k negativo', 'sentido contrario']),
+    revela:'Sí: (−2, 4) = −2 · (1, −2). Como k = −2 es negativo, tienen sentidos contrarios.' },
+  modulo:{ pregunta:`¿Cuánto mide ${Q('(3, 4)', 5)}?`,
+    html:reglas(['El módulo', `${W('‖(x, y)‖ = √(x^2 + y^2)')}`],
+                ['El versor', `${Q(W('~v'), W('‖~v‖'))}: mide 1 y apunta como ${W('~v')}`],
+                ['Con módulo m', `${M('m · ')}${Q(W('~v'), W('‖~v‖'))}`]),
+    revela:`‖(3, 4)‖ = 5, así que (3, 4)/5 = (${Q(3, 5)}, ${Q(4, 5)}) mide 1: es el versor de (3, 4).` },
+  cero:{ pregunta:'¿(2, 3) y (−3, 2) son perpendiculares?',
+    html:reglas(['Producto escalar', `con ${W('~u = (x₁, y₁)')} y ${W('~v = (x₂, y₂)')}, ${W('~u · ~v = x₁x₂ + y₁y₂')}`],
+                ['Perpendiculares', W('~u · ~v = 0')],
+                ['Cuidado', 'perpendiculares no son paralelos']),
+    revela:'2 · (−3) + 3 · 2 = 0: sí, son perpendiculares.' },
+  cuadrado:{ pregunta:`Si ${W('‖~u‖ = 3')}, ${W('‖~v‖ = 4')} y ${W('~u · ~v = 0')}, ¿cuánto mide ${W('~u + ~v')}?`,
+    html:reglas(['El cuadrado del módulo', W('‖~u‖^2 = ~u · ~u')],
+                ['La suma', W('‖~u + ~v‖^2 = ‖~u‖^2 + 2~u · ~v + ‖~v‖^2')],
+                ['La resta', W('‖~u − ~v‖^2 = ‖~u‖^2 − 2~u · ~v + ‖~v‖^2')]),
+    revela:`9 + 0 + 16 = 25: ${W('~u + ~v')} mide 5.` },
+  angulo:{ pregunta:`Si ${W('~u · ~v')} es negativo, ¿el ángulo es agudo u obtuso?`,
+    html:reglas(['El coseno', `${M('cos θ = ')}${Q(W('~u · ~v'), W('‖~u‖ ‖~v‖'))}`],
+                [W('~u · ~v > 0'), 'agudo'],
+                [W('~u · ~v = 0'), 'recto'],
+                [W('~u · ~v < 0'), 'obtuso, o llano (180°) si tienen sentidos contrarios']),
+    revela:'Obtuso o llano: el coseno es negativo, y vale −1 si tienen sentidos contrarios.' },
+  sombra:{ pregunta:'La sombra de (3, 4) sobre el eje X, ¿qué vector es?',
+    html:reglas(['La proyección', `${W('proy_~v ~u = ')}${Q(W('~u · ~v'), W('‖~v‖^2'))}${W('~v')}`],
+                ['Su largo', W('‖~u‖ cos θ')],
+                [W('~u · ~v < 0'), `apunta al revés de ${W('~v')}`]),
+    revela:'(3, 0): la sombra sobre el eje X se queda con la primera componente.' },
+  conceptuales:{ pregunta:'¿El vector nulo tiene versor?',
+    html:reglas(['Versor', `${Q(W('~v'), W('‖~v‖'))}, solo si ${W('~v')} no es nulo`],
+                ['Colineales', 'misma dirección: forman 0° o 180°'],
+                ['Opuestos', W('~v = −~u')]),
+    revela:'No: para hallarlo habría que dividir por 0.' },
+};
+
+/* las preguntas del observador, por categoría */
+const PREGUNTAS = {
+  simplificar:[
+    { p:'¿Puedo reemplazar primero y simplificar después?',
+      r:'Sí, da lo mismo, pero se hacen más cuentas y hay más lugar para equivocarse con un signo.' } ],
+  igualar:[
+    { p:'¿Por qué hacen falta dos ecuaciones?',
+      r:'Porque hay dos incógnitas, k y m, y un vector del plano da dos números: uno por componente.' } ],
+  flechas:[
+    { p:'¿Por qué en el 2.1-5 no hace falta que el triángulo sea isósceles?',
+      r:'Porque el punto medio parte AB en dos mitades iguales en cualquier triángulo: 2m = a + b vale siempre.' } ],
+  extremo:[
+    { p:'¿Por qué es extremo menos origen y no al revés?',
+      r:'Porque el origen más el vector tiene que dar el extremo: A + (B − A) = B.' } ],
+  buscark:[
+    { p:'¿Tienen la misma dirección (2, 0) y (5, 0)?',
+      r:'Sí: los dos están sobre el eje X. Uno es 5/2 veces el otro.' } ],
+  modulo:[
+    { p:'¿Por qué el versor mide 1?',
+      r:'Porque se divide el vector por su propio módulo: el largo queda dividido por sí mismo.' } ],
+  cero:[
+    { p:'Si u · v = 0, ¿siempre son perpendiculares?',
+      r:'Si ninguno es el vector nulo, sí. El nulo da producto 0 con cualquiera.' } ],
+  cuadrado:[
+    { p:'¿Por qué al restar ‖u + v‖² − ‖u − v‖² queda 4u · v?',
+      r:'Porque los ‖u‖² y ‖v‖² se cancelan, y +2u · v menos −2u · v da 4u · v.' } ],
+  angulo:[
+    { p:'¿Un coseno puede ser 90°?',
+      r:'No: el coseno es un número entre −1 y 1. El que mide 90° es el ángulo; su coseno es 0.' } ],
+  sombra:[
+    { p:'¿La proyección es un vector o un número?',
+      r:'Un vector, sobre la recta de v. Su largo con signo, ‖u‖ cos θ, es un número.' } ],
+  conceptuales:[
+    { p:'¿Opuestos quiere decir sentidos contrarios?',
+      r:'Opuestos es v = −u: misma dirección, mismo módulo y sentido contrario.' } ],
+};
+
+/* las Notas de cada categoría: para qué está, y por ejercicio las tres pistas
+   (la idea, cómo plantearlo, el paso donde se traban), la letra y la resolución */
+const NOTA = {
+  simplificar:'Que lo digan en voz alta antes de reemplazar: «primero, agrupo».',
+  igualar:'El paso que más se traba es pasar ı y ȷ a componentes; después es un sistema de dos por dos.',
+  flechas:'Conviene que dibujen el camino con el dedo: de dónde sale y adónde llega cada suma.',
+  extremo:'El error más común es el signo de una componente: que lean cada número en el eje antes de escribirlo.',
+  buscark:'Para ver si son proporcionales, alcanza con dividir componente a componente, o con x₁y₂ − x₂y₁ = 0.',
+  modulo:'La trampa es multiplicar por el módulo sin dividir antes por el módulo del vector dado.',
+  cero:'El 2.2-10 va solo en la lámina por su clave dudosa (ver las Notas de la unidad).',
+  cuadrado:'Es la categoría que más pesa en el examen: casi todos los ejercicios sin componentes se resuelven así.',
+  angulo:'El 2.1-11 va solo en la lámina por su clave dudosa (ver las Notas de la unidad); se proyecta el 2.2-11.',
+  sombra:'El 2.1-20 es el de la clase de teoría: si el grupo ya la vio, que lo expliquen ellos.',
+  conceptuales:`Se resuelven en clase, entre todos, sin «Ver clave»: cada afirmación, con un ejemplo o un contraejemplo. Las respuestas:</p><ul>
+    <li>2.1-7, la <b>A</b>: solo la II es falsa. u y −u tienen producto negativo y forman 180°, que no es obtuso.</li>
+    <li>2.1-13, la <b>C</b>: la II, la III y la IV son falsas (u · (v + w) es un número; k(u − v) es un vector; u · v puede ser negativo).</li>
+    <li>2.1-15, la <b>D</b>: u y 2u tienen el mismo versor y no son iguales.</li>
+    <li>2.2-7 (en la lámina), la <b>A</b>: solo la I es falsa (u · (−u) = −‖u‖², no 0).</li>
+    <li>2.2-13 (en la lámina), la <b>B</b>: son verdaderas la II y la III.</li>
+    <li>2.2-15 (en la lámina), la <b>D</b>: si u es el versor de v, u · v = ‖v‖, que es 1 solo si v mide 1.</li>
+  </ul><p>`,
+};
+const notasDe = c => `<p>${c.idea}</p><p>${NOTA[c.id]}</p>` +
+  (c.mide.length ? `<p>La mide${c.mide.length > 1 ? 'n' : ''} ${c.mide.join(' y ')} del diagnóstico: el que la falló empieza por los A.</p>` : '') +
+  c.ejercicios.filter(e => e.pistas).map(e => `<h4>${e.ref} (${e.dif})${e.soloLamina ? ', solo en la lámina' : ''}</h4><ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol>
+    <p>Respuesta: <b>${e.letra}</b>. ${e.res}${e.dudoso ? ` <b>Clave dudosa:</b> ${e.dudoso}` : ''}</p>`).join('');
+
+const TEMAS = VECT.categorias.map(c => ({
+  id:c.id, n:c.n, corto:c.corto, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  teoria:[{ id:'idea-' + c.id, cajon:'estrategia', chip:`Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS[c.id].html,
+    revela:{ txt:IDEAS[c.id].revela } }],
+  problemas:c.ejercicios.filter(seProyecta).map(e => ({ ...e, titulo:`${dif(e.dif)}${e.ref} · ${e.titulo}` })),
+  preguntas:PREGUNTAS[c.id], notas:notasDe(c),
+}));
+
+/* El diagnóstico: diez ítems al empezar, uno por categoría, y seis al terminar.
+   Propios y cortos; cada opción incorrecta sale de un error, y el error arma la
+   clave de las Notas. Los del final miden lo mismo que su par del inicial, con
+   otros números y los mismos errores, en otro orden. Todo se recalcula en el
+   verificador. */
+const DIAGNOSTICO = {
+  clave:true, porHoja:5,
+  consigna:'Antes de empezar. Respondan en papel, solos: el código del ítem y la letra.',
+  notas:`<p><b>La prueba de antes y después.</b> Diez ítems al empezar, uno por categoría, y seis
+      al terminar, que miden con otros números las categorías que más pesan. Que lo hagan solos y
+      en papel, con su nombre, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <p>Después del diagnóstico viene la corrección: una diapositiva por ítem, que pregunta a qué
+      ejercicio de la lámina se parece. La resolución la hace el profesor en el pizarrón; al
+      avanzar, la diapositiva muestra la categoría y sus ejercicios.</p>
+    <p>Cada incorrecta sale de un error distinto (en la clave de abajo): la letra que eligieron
+      dice qué hay que mirar en la categoría.</p>`,
+  items:[
+    { cod:'I1', tema:'simplificar', enun:`Si ${W('~a = (2, −1)')} y ${W('~b = (1, 3)')}, la suma de las componentes de ${W('~x = 2(~a + ~b) − 2~a + ~b')} es:`, opciones:[
+      { t:'16', error:'sumó 2a en vez de restarlo' },
+      { t:'12', ok:true },
+      { t:'8', error:'distribuyó el 2 solo en el primer término' },
+      { t:'4', error:'dio la suma de las componentes de b' },
+      { t:'3', error:'dio solo la primera componente' },
+    ] },
+    { cod:'I2', tema:'igualar', enun:`Si ${W('(7, 0) = k(1, 2) + m(3, −1)')}, el valor de ${M('k + m')} es:`, opciones:[
+      { t:'2', error:'dio solo m' },
+      { t:'1', error:'dio solo k' },
+      { t:'−1', error:'restó: k − m' },
+      { t:'3', ok:true },
+      { t:'7', error:'sumó las componentes del vector de la izquierda' },
+    ] },
+    { cod:'I3', tema:'flechas', enun:`En el paralelogramo ABCD, ${M(`${V('AB')} + ${V('BC')} + ${V('CD')}`)} es igual a:`, opciones:[
+      { t:V('AD'), ok:true },
+      { t:W('~0'), error:'creyó que todo camino de flechas se cierra' },
+      { t:V('AC'), error:'sumó solo los dos primeros' },
+      { t:V('DA'), error:'le dio la vuelta al sentido' },
+      { t:V('BD'), error:'tomó la otra diagonal' },
+    ] },
+    { cod:'I4', tema:'extremo', enun:'El vector que va del punto P = (2, −1) al punto Q = (−1, 3) es:', opciones:[
+      { t:'(3, −4)', error:'restó al revés: el origen menos el extremo' },
+      { t:'(1, 2)', error:'sumó los dos puntos' },
+      { t:'(−3, 4)', ok:true },
+      { t:'(−1, 3)', error:'dio el punto Q' },
+      { t:'(−3, 2)', error:'se le fue el signo de la segunda: 3 − 1' },
+    ] },
+    { cod:'I5', tema:'buscark', enun:`El valor de k para que ${W('(k, 6)')} y ${W('(2, 3)')} tengan la misma dirección es:`, opciones:[
+      { t:'9', error:'armó la proporción al revés' },
+      { t:'−9', error:'los hizo perpendiculares' },
+      { t:'5', error:'sumó en cruz en vez de multiplicar' },
+      { t:'2', error:'dio la razón entre 6 y 3' },
+      { t:'4', ok:true },
+    ] },
+    { cod:'I6', tema:'modulo', enun:`El vector de módulo 10 con la misma dirección y sentido que ${W('(3, −4)')} es:`, opciones:[
+      { t:'(30, −40)', error:'multiplicó por 10 sin dividir por el módulo' },
+      { t:'(6, −8)', ok:true },
+      { t:`(${Q(3, 5)}, −${Q(4, 5)})`, error:'dio el versor y no lo multiplicó por 10' },
+      { t:'(−6, 8)', error:'se le fue el sentido' },
+      { t:'(−8, 6)', error:'intercambió las componentes' },
+    ] },
+    { cod:'I7', tema:'cero', enun:`El valor de m para que ${W('(m, 2)')} y ${W('(3, −6)')} sean perpendiculares es:`, opciones:[
+      { t:'−1', error:'los hizo paralelos' },
+      { t:'−4', error:'se le fue un signo en el producto' },
+      { t:'−7', error:'sumó las componentes en vez de multiplicarlas' },
+      { t:'4', ok:true },
+      { t:'12', error:'dio el número de la ecuación, no m' },
+    ] },
+    { cod:'I8', tema:'cuadrado', enun:`Si ${W('‖~u‖ = 3')}, ${W('‖~v‖ = 4')} y ${W('~u · ~v = 6')}, entonces ${W('‖~u + ~v‖')} es:`, opciones:[
+      { t:M('√37'), ok:true },
+      { t:M('√31'), error:'se olvidó del 2 del producto escalar' },
+      { t:'7', error:'sumó los módulos' },
+      { t:'37', error:'no sacó la raíz' },
+      { t:'5', error:'se olvidó del producto escalar' },
+    ] },
+    { cod:'I9', tema:'angulo', enun:`Si ${W('~u · ~v = −6')}, ${W('‖~u‖ = 3')} y ${W('‖~v‖ = 4')}, el ángulo entre ${W('~u')} y ${W('~v')} es:`, opciones:[
+      { t:'60°', error:'se olvidó del signo del producto escalar' },
+      { t:'180°', error:'creyó que todo producto negativo es llano' },
+      { t:'120°', ok:true },
+      { t:'90°', error:'creyó que todo producto negativo es recto' },
+      { t:'150°', error:'usó el seno en vez del coseno' },
+    ] },
+    { cod:'I10', tema:'sombra', enun:`La proyección de ${W('~u = (3, 4)')} sobre ${W('~v = (2, 0)')} es:`, opciones:[
+      { t:'(12, 0)', error:'no dividió por el cuadrado del módulo de v' },
+      { t:'(6, 0)', error:'dividió por el módulo de v y no por su cuadrado' },
+      { t:`(${Q(18, 25)}, ${Q(24, 25)})`, error:'proyectó v sobre u' },
+      { t:'(0, 4)', error:'se quedó con la otra componente' },
+      { t:'(3, 0)', ok:true },
+    ] },
+  ],
+  final:{
+    porHoja:3,
+    consigna:'Ahora, los seis de salida. Respondan en papel, solos, igual que al empezar.',
+    notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números, en otro
+        orden. Miden seis categorías: simplificar, dividir por el módulo, el producto cero, elevar
+        al cuadrado el módulo, el ángulo y la sombra. Juntar las hojas antes de «Ver clave».</p>`,
+    preguntas:[
+      { p:'¿Son los mismos del principio?',
+        r:'Son los mismos tipos, con otros números: así se ve si lo que cambió es lo que aprendimos y no la memoria.' } ],
+    items:[
+      { cod:'F1', tema:'cuadrado', par:'I8', enun:`Si ${W('‖~u‖ = 2')}, ${W('‖~v‖ = 5')} y ${W('~u · ~v = 3')}, entonces ${W('‖~u + ~v‖')} es:`, opciones:[
+        { t:'7', error:'sumó los módulos' },
+        { t:M('√35'), ok:true },
+        { t:M('√32'), error:'se olvidó del 2 del producto escalar' },
+        { t:'35', error:'no sacó la raíz' },
+        { t:M('√29'), error:'se olvidó del producto escalar' },
+      ] },
+      { cod:'F2', tema:'simplificar', par:'I1', enun:`Si ${W('~a = (3, 1)')} y ${W('~b = (−2, 4)')}, la suma de las componentes de ${W('~x = 3(~a + ~b) − 3~a + 2~b')} es:`, opciones:[
+        { t:'34', error:'sumó 3a en vez de restarlo' },
+        { t:'6', error:'distribuyó el 3 solo en el primer término' },
+        { t:'2', error:'dio la suma de las componentes de b' },
+        { t:'10', ok:true },
+        { t:'−10', error:'dio solo la primera componente' },
+      ] },
+      { cod:'F3', tema:'angulo', par:'I9', enun:`Si ${W('~u · ~v = −3')}, ${W('‖~u‖ = 2')} y ${W('‖~v‖ = √3')}, el ángulo entre ${W('~u')} y ${W('~v')} es:`, opciones:[
+        { t:'150°', ok:true },
+        { t:'30°', error:'se olvidó del signo del producto escalar' },
+        { t:'180°', error:'creyó que todo producto negativo es llano' },
+        { t:'90°', error:'creyó que todo producto negativo es recto' },
+        { t:'120°', error:'usó el seno en vez del coseno' },
+      ] },
+      { cod:'F4', tema:'sombra', par:'I10', enun:`La proyección de ${W('~u = (2, 5)')} sobre ${W('~v = (0, 3)')} es:`, opciones:[
+        { t:'(0, 45)', error:'no dividió por el cuadrado del módulo de v' },
+        { t:'(0, 5)', ok:true },
+        { t:'(0, 15)', error:'dividió por el módulo de v y no por su cuadrado' },
+        { t:`(${Q(30, 29)}, ${Q(75, 29)})`, error:'proyectó v sobre u' },
+        { t:'(2, 0)', error:'se quedó con la otra componente' },
+      ] },
+      { cod:'F5', tema:'modulo', par:'I6', enun:`El vector de módulo 26 con la misma dirección y sentido que ${W('(−5, 12)')} es:`, opciones:[
+        { t:'(−130, 312)', error:'multiplicó por 26 sin dividir por el módulo' },
+        { t:`(−${Q(5, 13)}, ${Q(12, 13)})`, error:'dio el versor y no lo multiplicó por 26' },
+        { t:'(10, −24)', error:'se le fue el sentido' },
+        { t:'(−10, 24)', ok:true },
+        { t:'(24, −10)', error:'intercambió las componentes' },
+      ] },
+      { cod:'F6', tema:'cero', par:'I7', enun:`El valor de m para que ${W('(m, 3)')} y ${W('(4, −2)')} sean perpendiculares es:`, opciones:[
+        { t:'−6', error:'los hizo paralelos' },
+        { t:`−${Q(3, 2)}`, error:'se le fue un signo en el producto' },
+        { t:'−3', error:'sumó las componentes en vez de multiplicarlas' },
+        { t:'6', error:'dio el número de la ecuación, no m' },
+        { t:Q(3, 2), ok:true },
+      ] },
+    ],
+  },
+};
+
+/* La corrección: una diapositiva por ítem del inicial, con la pregunta «¿a
+   qué ejercicio se parece?». Al avanzar, la categoría y sus ejercicios. Al
+   final, el mapa. */
+const INICIO = DIAGNOSTICO.items.map(it => {
+  const c = CAT[it.tema];
+  return { id:'corr-' + it.cod, cajon:'estrategia', chip:'Corrección', cinta:'<b>Corrección</b> · diagnóstico inicial',
+    titulo:`${it.cod}: ¿a qué ejercicio se parece?`,
+    pregunta:`<span class="corr-item">${it.enun}</span>¿A qué ejercicio de la lámina se parece?`,
+    enun:`Es de la categoría ${c.n}: <b>${c.nombre}</b>.`,
+    html:ejsDe(c) };
+}).concat([{
+  id:'mapa', cajon:'estrategia', chip:'El mapa', cinta:'<b>El mapa</b> · a dónde ir', titulo:'El mapa: a dónde ir',
+  pregunta:'¿Qué ítems del diagnóstico te salieron mal?',
+  html:`<p class="teoria-enun">Si fallaste un ítem, empezá por los A de su categoría. Si acertaste todos, andá a los C.</p><div class="mapa">${VECT.categorias.filter(c => c.mide.length).map(c =>
+    `<div class="mapa-cat"><div class="mapa-cab"><span class="mapa-nom"><b>${c.n}</b>${c.nombre}</span><span class="mapa-item">${c.mide.join(' ')}</span></div><div class="mapa-ejs">${
+      c.ejercicios.map(e => `<span>${dif(e.dif)}${e.ref}</span>`).join('')}</div></div>`).join('')}</div>`,
+}]);
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Tengo que hacer todos los ejercicios?',
+      r:'No: los de las categorías que fallaste en el diagnóstico, de A a C. Si acertaste todo, los C.' },
+    { p:'¿Por qué hay ejercicios que no se proyectan?',
+      r:'Porque el 2.2 de fijación repite el 2.1 con otros números: se proyecta uno y el otro queda en la lámina, para practicar.' },
+  ],
+  notas:`<p>La <b>clase de ejercicios</b> de la unidad 2 de Geometría Analítica y Cálculo (vectores
+      en el plano): cuatro horas en las que cada alumno trabaja a su ritmo. La teoría es de la
+      otra clase (vectores.html); acá, para cada categoría hay una sola diapositiva con la idea
+      clave. Es para un grupo que puede no haber hecho esa clase: se proyectan también los que
+      se usaron en ella.</p>
+    <p><b>El recorrido.</b> El diagnóstico inicial (diez ítems); la corrección, una diapositiva por
+      ítem que pregunta a qué ejercicio de la lámina se parece (la resolución va en el pizarrón);
+      el mapa; las diez categorías, cada una con su idea y sus ejercicios de A a C; los
+      conceptuales; y el diagnóstico final (seis ítems).</p>
+    <p><b>Las fuentes.</b> Los 40 ejercicios de la unidad: el Ejercitario 2.1 y el 2.2 de
+      fijación. La unidad no tiene cuestionario, y para este tema no tenemos el capítulo de
+      Matemáticas esenciales. El 2.2 es el 2.1 con otros números: de cada par se proyecta uno (el
+      del 2.1, salvo en el par 11) y el otro va solo a la lámina, como práctica del mismo tipo.
+      Se proyectan 20; la lámina (vectores-lamina.html) tiene los 40.</p>
+    <p><b>El reparto de las cuatro horas.</b> Diagnóstico inicial, 30 minutos. Corrección, 40.
+      Trabajo libre, 60. <b>Pausa</b>, 15. Trabajo libre, 70. Diagnóstico final, 25.</p>
+    <p><b>Las categorías</b> son la idea que resuelve el ejercicio, no el tema del enunciado. A es
+      base (una idea), B tipo examen, C desafío (junta ideas o tiene trampa). Cada resolución de
+      las Notas empieza por la fórmula general que usa.</p>
+    <p><b>Las claves dudosas</b>, con su aviso; van solo en la lámina:</p>
+    <ul>
+      <li>2.1-11: pide «el ángulo cuyo suplemento es de». El ángulo entre −2u y 3v es 125° 15′ 52″,
+        y su suplemento, 54° 44′ 8″, la C. El solucionario marca la E, el ángulo mismo. La clase de
+        teoría proyecta la C. Se proyecta el 2.2-11, que pregunta el ángulo sin vueltas.</li>
+      <li>2.2-10: la II dice que el coseno «es 90°». Tal cual es falsa (el coseno es 0), y son tres
+        las falsas, la C, como marca el solucionario; si se lee «el ángulo es 90°», son dos, la B.
+        Se proyecta el 2.1-10.</li>
+    </ul>
+    <p><b>Lo raro del material</b>, que no cambia la letra:</p>
+    <ul>
+      <li>2.1-7: la II dice «obtuso» a secas. Es falsa por el llano: u y −u tienen producto
+        negativo y forman 180°. Es justamente la trampa del ejercicio.</li>
+      <li>2.2-4: la figura no tiene G, y la opción E es «G».</li>
+      <li>2.2-3: en la figura del material falta el rótulo B; acá está.</li>
+      <li>2.1-5 y 2.2-5: que el triángulo sea isósceles no hace falta.</li>
+    </ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, DIAGNOSTICO, INICIO, grado:'cursillo', temasLibro:VECT.categorias.length });
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

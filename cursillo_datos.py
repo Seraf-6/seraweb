@@ -100,9 +100,10 @@ TEMAS = {
         'materia': 'Analítica', 'bloque': 'Geometría analítica',
         'fuente': 'Geometría Analítica y Cálculo · Unidad 2',
         'clases': [('Teoría', 'cursillo/clases/vectores.html'),
-                   ('Ejercicios', None)],
+                   ('Ejercicios', 'cursillo/clases/vectores-ejercicios.html')],
         'teoria': [],
-        'ejercicios': [('Ejercitario', '2.1 y 2.2 de fijación', None),
+        'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/vectores-lamina.html'),
+                       ('Ejercitario', '2.1 y 2.2 de fijación', None),
                        ('Ejercitario Principia', 'Capítulo 2', None)],
     },
 }

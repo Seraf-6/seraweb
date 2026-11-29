@@ -74,6 +74,9 @@ cursillo/clases/fracciones-lamina.html      la lámina para imprimir y repartir
 cursillo/clases/divisibilidad-ejercicios.html  clase de ejercicios, unidad 4 de Aritmética y Álgebra ← escrita a mano
 cursillo/clases/divisibilidad-ejercicios.js    sus ejercicios por categoría (los lee también la lámina)
 cursillo/clases/divisibilidad-lamina.html      la lámina para imprimir y repartir
+cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
+cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
+cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
 cursillo/materiales…/        el material del Poli (zip): FUENTE, no se publica (.gitignore)
 cursillo/Presentaciones…/    presentaciones y ejercitarios del cursillo: FUENTE, no se publica (.gitignore)
 omapa/index.html            módulo de olimpiada          ← lo genera build.py
@@ -1104,6 +1107,24 @@ la tabla de exponentes, las cinco opciones, la letra del solucionario o de la pr
 clase; que no quede ninguna marca de «visto»; cada error con una cuenta,
 recalculado; cada ítem del diagnóstico por la idea y por fuerza bruta).
 
+**La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
+29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
+Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
+*Matemáticas esenciales* para este tema). **El 2.2 es el 2.1 con otros números: de cada par se
+proyecta uno** (el del 2.1, salvo el par 11) y el otro va a la lámina con `soloLamina:true`,
+como práctica del mismo tipo; se proyectan 20. Diez categorías (simplificar, igualar componente
+a componente, encadenar flechas, extremo menos origen, buscar el k, dividir por el módulo,
+producto escalar cero, elevar al cuadrado el módulo, el coseno dice el ángulo, la sombra) y los
+conceptuales; diagnóstico de 10 ítems y final de 6. Claves dudosas: el 2.1-11 («el ángulo
+cuyo suplemento es de»: la C; el solucionario marca la E, el ángulo mismo) y el 2.2-10 (un
+coseno que «es 90°»). La notación, las figuras (`dib()`, con un pentágono sin G para el 2.2-4
+y el triángulo OAB) y `Pizarra.letras` son los de vectores.html, copiados al archivo de datos.
+Cada resolución de las Notas empieza por la fórmula general que usa. Verificador:
+`verificacion/cursillo_vectores_ejercicios.py` (cada ejercicio con componentes y sin ellas, las
+figuras con puntos al azar, la letra resaltada del solucionario leída del PDF; los datos y la
+página con un lector de las expresiones de la notación; cada ítem del diagnóstico por la fórmula
+y por otro camino).
+
 El formato por niveles (diagnóstico que ubica, mapa de rutas, franjas A, B y C
 con los ejercicios del libro, puertas de 5 ítems) sigue en el motor (`rutas()`,
 `practicaDe`, `PUERTA_REGLA`) para otra clase que lo quiera; sistema métrico
@@ -1411,7 +1432,7 @@ sus herramientas y su verificador, esperando la lista de alumnos; y el Cursillo,
 con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico y
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
-ejercicios, con su lámina; y la clase de ejercicios de divisibilidad, con la suya.
+ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas.
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta
