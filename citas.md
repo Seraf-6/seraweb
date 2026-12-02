@@ -75,6 +75,7 @@ mujeres y gente de otras épocas.
 | «Dios hizo los números enteros; todo lo demás es obra del hombre.» | Leopold Kronecker, en una conferencia de 1886; la cuenta Heinrich Weber en su necrológica de 1893 |
 | «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» | Carl Friedrich Gauss, según Wolfgang Sartorius von Waltershausen, *Gauss zum Gedächtniss*, 1856 |
 | «La geometría es el arte de razonar bien sobre figuras mal hechas.» | Henri Poincaré, *Analysis situs*, 1895, en la introducción («l'art de bien raisonner sur des figures mal faites») |
+| «En matemática, el arte de plantear una pregunta vale más que el de resolverla.» | Georg Cantor, tesis doctoral, Berlín, 1867: la tercera de las tesis que defendió («In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi») |
 | «La belleza de la matemática solo se le muestra a quien la sigue con paciencia.» | Maryam Mirzakhani, entrevista de 2014 |
 | «No se puede ser matemático sin ser, además, poeta del alma.» | Sofia Kovalévskaya, en sus memorias |
 | «Lo que sabemos es una gota; lo que ignoramos, un océano.» | Atribuida a Isaac Newton |
@@ -111,4 +112,5 @@ explicarlo.
 | Cursillo | Números fraccionarios y decimales | «Dios hizo los números enteros; todo lo demás es obra del hombre.» (**en uso**) |
 | Cursillo | Divisibilidad: ejercicios | «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» (**en uso**) |
 | Cursillo | Vectores: ejercicios | «La geometría es el arte de razonar bien sobre figuras mal hechas.» (**en uso**) |
+| Cursillo | Divisibilidad: ejercicios, nivel 1 | «En matemática, el arte de plantear una pregunta vale más que el de resolverla.» (**en uso**) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |

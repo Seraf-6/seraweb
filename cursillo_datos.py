@@ -70,9 +70,12 @@ TEMAS = {
         'fuente': 'Aritmética y Álgebra · Unidad 4',
         'clases': [('Teoría', 'cursillo/clases/divisibilidad.html'),
                    ('Ejercicios', 'cursillo/clases/divisibilidad-ejercicios.html'),
-                   ('Refuerzo', 'cursillo/clases/divisibilidad-refuerzo.html')],
+                   ('Refuerzo', 'cursillo/clases/divisibilidad-refuerzo.html'),
+                   # por niveles (1/12/2026): el nivel 1, el ejercitario del cursillo; el 2, los Ejercicios Extra
+                   ('Ejercicios por niveles', 'cursillo/clases/divisibilidad-niveles.html')],
         'teoria': [],
         'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/divisibilidad-lamina.html'),
+                       ('La lámina por niveles', 'para imprimir', 'cursillo/clases/divisibilidad-niveles-lamina.html'),
                        ('Ejercitario', '3.1 y 3.2', None),
                        ('Cuestionario', 'Unidad 4', None)],
     },

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divisibilidad: ejercicios por niveles · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: los ejercicios de divisibilidad por niveles. Cada nivel con su autodiagnóstico inicial, sus ejercicios agrupados y su autodiagnóstico final.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* el mapa de las ideas: una tarjeta por idea, con su ítem y los ejercicios que dependen de ella */
+.ideas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45em .55em; margin-top:.45em}
+.idea{padding:.4em .7em .5em; border:1px solid var(--linea-fuerte); border-radius:10px; background:var(--papel)}
+.idea-cab{display:flex; justify-content:space-between; align-items:baseline; gap:.6em}
+.idea-nom{font-family:var(--sans); font-weight:700; font-size:.9em; line-height:1.2}
+.idea-nom b{color:var(--acento); margin-right:.3em}
+.idea-item{flex:none; padding:.05em .45em; border-radius:4px; font-family:var(--mono); font-size:.75em; font-weight:700;
+  color:var(--papel); background:var(--acento)}
+.idea-ejs{display:flex; flex-wrap:wrap; gap:.15em .5em; margin-top:.3em; font-family:var(--mono); font-size:.78em; color:var(--tinta)}
+.idea-ejs span{white-space:nowrap}
+#d-ideas .teoria-pregunta{margin-bottom:.4em}
+body[data-solo="1"] .envoltura:has(#d-ideas.activa){max-width:none}
+body[data-solo="1"] #d-ideas .cajon-chip{display:none}
+body[data-solo="1"] #d-ideas .teoria-tit{font-size:1.5em; margin-bottom:2px}
+body[data-solo="1"] #d-ideas .teoria-pregunta{font-size:1.05em; margin-bottom:.2em}
+body[data-solo="1"] #d-ideas .teoria-enun{font-size:.95em; padding-block:.25em}
+body[data-solo="1"] #d-ideas .ideas{font-size:.9em}
+@media (max-width:1100px){ .ideas{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* las opciones del diagnóstico: cortas, en tres columnas; las largas, en una */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.6em}
+:is(#mc-N1,#mc-N2,#mc-N12,#mc-N13) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+/* los 39 ejercicios del ejercitario: de qué ejercicio sale, sus afirmaciones y qué ideas usa */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+.usa{display:inline-block; margin-left:.6em; padding:.05em .5em; border:1px solid var(--linea-fuerte); border-radius:6px;
+  font-family:var(--sans); font-size:.68em; font-weight:600; color:var(--lapiz); vertical-align:middle}
+.problema-diapo .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:2.2em}
+:is(#mc-E32-1,#mc-EC-37,#mc-EC-38,#mc-EC-11,#mc-EC-13,#mc-E32-4) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+body[data-solo="1"] :is(#prob-EC-38,#prob-EC-37,#prob-Cu-2,#prob-EC-6,#prob-EC-12) .mc-enun{font-size:.92em; line-height:1.3}
+/* la entrada: una tarjeta por nivel, cada una lleva al comienzo del suyo */
+.niveles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; margin:.6em 0}
+.nivel{display:block; padding:.8em 1em; border:2px solid var(--acento); border-radius:12px; background:var(--papel);
+  color:var(--tinta); text-decoration:none}
+a.nivel:hover{background:var(--papel-2)}
+.nivel b{display:block; font-family:var(--sans); font-size:1.15em; color:var(--acento)}
+.nivel span{display:block; margin-top:.3em; font-size:.92em; line-height:1.35}
+.nivel i{display:block; margin-top:.45em; font-family:var(--sans); font-style:normal; font-size:.82em; color:var(--lapiz)}
+.nivel.por-venir{border-style:dashed; border-color:var(--linea-fuerte)}
+.nivel.por-venir b{color:var(--lapiz)}
+/* el nivel 2: cada categoría con su color del arco iris (el de divisibilidad-nivel2.js),
+   en sus tarjetas, en su idea y en el ítem del autodiagnóstico que la mide. Las reglas
+   que dicen qué elemento lleva qué color las escribe el guion; acá, cómo se pinta. */
+.cat2 .mc, .mc.cat2{border:4px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.cat2.teoria-diapo{--cajon:var(--cat); --cajon-suave:var(--cat-fondo)}
+.cat2.teoria-diapo .teoria-enun{color:#1B1B1B}
+.cat2.teoria-diapo .cajon-chip{color:var(--tinta)}
+.pinta{display:inline-block; width:.9em; height:.9em; margin-right:.45em; border-radius:3px; vertical-align:-.08em;
+  background:var(--cat); print-color-adjust:exact; -webkit-print-color-adjust:exact}
+/* las reglas de la idea de cada categoría: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.05em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+/* el autodiagnóstico del nivel 2: tres por hoja */
+:is(#mc-D2-I6,#mc-D2-F4) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+/* las opciones largas del nivel 2, en una columna; los enunciados largos, un poco más chicos */
+:is(#mc-X-18,#mc-X-22,#mc-X-24,#mc-X-35,#mc-X-41,#mc-X-42,#mc-X-43,#mc-X-16,#mc-X-21) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+body[data-solo="1"] :is(#prob-X-1,#prob-X-2,#prob-X-32,#prob-X-38,#prob-X-35,#prob-X-30,#prob-X-31,#prob-X-17,#prob-X-41) .mc-enun{font-size:1.3em; line-height:1.35}
+@media (max-width:700px){
+  .niveles{grid-template-columns:minmax(0,1fr)}
+  :is(#mc-X-18,#mc-X-22,#mc-X-24,#mc-X-35,#mc-X-41,#mc-X-42,#mc-X-43,#mc-X-16,#mc-X-21) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .ideas{grid-template-columns:minmax(0,1fr)}
+  .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-N1,#mc-N2,#mc-N12,#mc-N13) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .problema-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-E32-1,#mc-EC-37,#mc-EC-38,#mc-EC-11,#mc-EC-13,#mc-E32-4) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Divisibilidad: ejercicios por niveles</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Divisibilidad: ejercicios por niveles</h1>
+    <p class="bajada">«En matemática, el arte de plantear una pregunta vale más que el de resolverla.»<span class="firma">Georg Cantor, en su tesis doctoral, 1867</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidad 4</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una parte">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidad 4 · ejercicios por niveles</p>
+    <h2>Elegí tu nivel</h2>
+    <div class="niveles">
+      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Las ideas de base: un autodiagnóstico de 14 ítems
+        y los 39 ejercicios de Matemáticas esenciales.</span><i>Empezá acá si es la primera vez que ves divisibilidad.</i></a>
+      <a class="nivel" href="#d-portada-n2"><b>Nivel 2</b><span>Ejercicios extra: 45 problemas en 6 categorías,
+        con su autodiagnóstico inicial y final.</span><i>Pasá directo si el nivel 1 ya te sale.</i></a>
+      <span class="nivel por-venir"><b>Nivel 3</b><span>Por venir.</span></span>
+    </div>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="divisibilidad-niveles-lamina.html">La lámina de los niveles, para imprimir →</a></p>
+  </section>
+
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Divisibilidad (unidad 4 de Aritmética y Álgebra).
+    El nivel 1 sale de los 39 ejercicios del ejercitario del cursillo (Matemáticas esenciales); el
+    nivel 2, de los Ejercicios Extra Nivel 2. Los autodiagnósticos son propios. Cada respuesta y cada
+    opción están verificadas en <span class="ec">verificacion/cursillo_divisibilidad_nivel1.py</span> y
+    <span class="ec">verificacion/cursillo_divisibilidad_nivel2.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="divisibilidad-ejercicios.js"></script>
+<script src="divisibilidad-nivel2.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas: MCD y MCM quedan derechas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+/* ── las 14 ideas (la matriz de la fase 1) ──
+   n, el nombre, el ítem que la mide y los ejercicios del ejercitario del cursillo
+   (Matemáticas esenciales) que la usan. El 35 es el 26. */
+const IDEAS = [
+  { n:1, nombre:'Vocabulario', item:'N1', ejs:[1, 2, 4, 6, 7, 11, 12, 32] },
+  { n:2, nombre:'Los casos especiales: el 0, el 1 y el 2', item:'N2', ejs:[1, 2, 4, 6, 11, 12, 32] },
+  { n:3, nombre:'Principios y división entera', item:'N3', ejs:[1, 6, 12, 13, 28] },
+  { n:4, nombre:'Criterios', item:'N4', ejs:[4, 7, 16, 17, 37] },
+  { n:5, nombre:'Descomposición única', item:'N5', ejs:[2, 3, 5, 8, 9, 12, 21, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 36] },
+  { n:6, nombre:'Factor común en potencias', item:'N6', ejs:[24, 25, 29] },
+  { n:7, nombre:'Cantidad de divisores', item:'N7', ejs:[2, 8, 24, 25, 27, 28, 29, 31, 32, 33, 34, 36] },
+  { n:8, nombre:'Contar con condición', item:'N8', ejs:[24, 25, 27, 33, 36] },
+  { n:9, nombre:'Suma y producto de los divisores', item:'N9', ejs:[29, 33] },
+  { n:10, nombre:'MCD y MCM por exponentes', item:'N10', ejs:[9, 10, 14, 15, 16, 18, 19, 20, 21, 22, 23, 26, 30, 31, 34, 38, 39] },
+  { n:11, nombre:'MCD · MCM = A · B', item:'N11', ejs:[11, 22, 26, 28, 34] },
+  { n:12, nombre:'¿Reparto o coincidencia?', item:'N12', ejs:[10, 14, 15, 19, 39] },
+  { n:13, nombre:'Mismo resto o falta lo mismo', item:'N13', ejs:[20, 22, 23, 30] },
+  { n:14, nombre:'Leer qué se pide', item:'N14', ejs:[9, 10, 14, 15, 18, 19, 20, 37, 38, 39] },
+];
+/* cómo figura cada uno en la lámina de divisibilidad: los que también están en el
+   material del Poli llevan su código (el 26 es el 3.1-9) */
+const EN_LAMINA = { 1:'3.1-1', 2:'3.1-2', 24:'3.1-4', 25:'3.1-6', 26:'3.1-9', 27:'3.2-1', 28:'3.2-2', 29:'3.2-3',
+  30:'3.2-8', 31:'3.2-6', 32:'Cu-2', 33:'3.1-7', 34:'3.1-8', 35:'3.1-9', 36:'3.2-10' };
+const ej = n => EN_LAMINA[n] ? `${n} (${EN_LAMINA[n]})` : String(n);
+const listaEjs = xs => xs.map(ej).join(', ');
+
+/* ── el diagnóstico: un ítem por idea ──
+   Propios y con números chicos; cada opción incorrecta sale de un error típico
+   de esa idea, y el error arma la clave de las Notas. Todo se recalcula en el
+   verificador. */
+const DIAGNOSTICO = {
+  clave:true, porHoja:5,
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Cada pregunta mide una sola idea.',
+  notas:`<p><b>El diagnóstico de prerrequisitos.</b> No es el de categorías de la clase de
+      ejercicios: cada ítem mide una sola idea, aislada, de las que hay detrás de los 39
+      ejercicios del ejercitario del cursillo. Si un alumno falla un ejercicio grande, el ítem dice
+      qué idea se le cayó. Que lo hagan solos y en papel, y <b>juntar las hojas antes de «Ver
+      clave»</b>.</p>
+    <p><b>Si falla un ítem, estos ejercicios se le van a trabar</b> (entre paréntesis, el código
+      con que figuran en la lámina de divisibilidad):</p>
+    <ul>${IDEAS.map(i => `<li><b>${i.item}</b>, ${i.nombre}: ${listaEjs(i.ejs)}.</li>`).join('')}</ul>
+    <p>Cada incorrecta sale de un error distinto (en la clave de abajo): la letra que eligieron
+      dice qué confundieron.</p>`,
+  items:[
+    { cod:'N1', tema:'ideas', enun:'8 y 15 son:', opciones:[
+      { t:'primos absolutos', error:'creyó que primos entre sí quiere decir que cada uno es primo' },
+      { t:'múltiplos uno del otro', error:'confundió primos entre sí con múltiplos' },
+      { t:'primos entre sí', ok:true },
+      { t:'no primos entre sí, porque ninguno es primo', error:'creyó que dos compuestos no pueden ser primos entre sí' },
+      { t:'divisores uno del otro', error:'confundió primos entre sí con divisores' },
+    ] },
+    { cod:'N2', tema:'ideas', enun:'De las afirmaciones siguientes, la verdadera es:', opciones:[
+      { t:'El 1 es primo.', error:'creyó que el 1 es primo porque solo se divide por sí mismo' },
+      { t:'El 0 no es múltiplo de 7.', error:'creyó que el 0 no es múltiplo de ningún número' },
+      { t:'El 7 tiene infinitos divisores.', error:'confundió los divisores con los múltiplos' },
+      { t:'Todo número primo es impar.', error:'se olvidó del 2' },
+      { t:'El 1 no es primo ni compuesto.', ok:true },
+    ] },
+    { cod:'N3', tema:'ideas', enun:`Si ${M('7 ∣ A')} y ${M('7 ∣ B')}, entonces seguro:`, opciones:[
+      { t:M('14 ∣ (A + B)'), error:'sumó los divisores' },
+      { t:M('7 ∣ (A − B)'), ok:true },
+      { t:M('49 ∣ (A + B)'), error:'multiplicó los divisores' },
+      { t:M('7 ∣ (A : B)'), error:'creyó que el principio vale también para la división' },
+      { t:M('7 ∣ (A + B + 1)'), error:'creyó que sumar 1 no cambia nada' },
+    ] },
+    { cod:'N4', tema:'ideas', enun:'¿Cuál de estos números es divisible por 12?', opciones:[
+      { t:'126', error:'lo tomó como divisible por 2 y por 6: hace falta 3 y 4' },
+      { t:'128', error:'miró el 4 y no el 3' },
+      { t:'134', error:'miró solo que es par' },
+      { t:'132', ok:true },
+      { t:'135', error:'miró el 3 y no que es impar' },
+    ] },
+    { cod:'N5', tema:'ideas', enun:`Si ${M('2^a · 3^b · 7^c = 72')}, entonces ${M('a + b + c')} es:`, opciones:[
+      { t:'5', ok:true },
+      { t:'6', error:'le puso exponente 1 al 7' },
+      { t:'2', error:'tomó 72 = 8 · 9 como si 8 y 9 fueran primos' },
+      { t:'3', error:'dejó el 9 sin descomponer' },
+      { t:'NDA', error:'creyó que no se puede porque 72 no es múltiplo de 7' },
+    ] },
+    { cod:'N6', tema:'ideas', enun:`${M('2^(n + 3) − 2^n')} es igual a:`, opciones:[
+      { t:M('2^3'), error:'restó los exponentes' },
+      { t:M('8 · 2^n'), error:'sacó factor común y no le restó el 1' },
+      { t:M('7 · 2^n'), ok:true },
+      { t:M('9 · 2^n'), error:'sumó adentro del paréntesis en vez de restar' },
+      { t:M('6 · 2^n'), error:'tomó 2³ como 2 · 3' },
+    ] },
+    { cod:'N7', tema:'ideas', enun:`¿Cuántos divisores tiene ${M('2^3 · 5^2')}?`, opciones:[
+      { t:'6', error:'multiplicó los exponentes sin sumarles 1' },
+      { t:'5', error:'sumó los exponentes' },
+      { t:'7', error:'sumó los exponentes más uno, en vez de multiplicarlos' },
+      { t:'10', error:'no contó el 1 ni el número' },
+      { t:'12', ok:true },
+    ] },
+    { cod:'N8', tema:'ideas', enun:`¿Cuántos divisores de ${M('2^3 · 3^2')} son múltiplos de 6?`, opciones:[
+      { t:'12', error:'contó todos los divisores' },
+      { t:'6', ok:true },
+      { t:'2', error:'contó solo los primos' },
+      { t:'9', error:'contó los múltiplos de 2' },
+      { t:'8', error:'contó los múltiplos de 3' },
+    ] },
+    { cod:'N9', tema:'ideas', enun:`La suma de los divisores de ${M('2^2 · 3')} es:`, opciones:[
+      { t:'18', error:'multiplicó las sumas sin el 1 en cada una' },
+      { t:'11', error:'sumó las dos sumas en vez de multiplicarlas' },
+      { t:'6', error:'dio la cantidad de divisores' },
+      { t:'28', ok:true },
+      { t:'16', error:'no contó el número mismo' },
+    ] },
+    { cod:'N10', tema:'ideas', enun:`Si ${M('A = 2^3 · 3 · 5^2')} y ${M('B = 2 · 3^2 · 7')}, el ${M('MCD(A, B)')} es:`, opciones:[
+      { t:'6', ok:true },
+      { t:'72', error:'tomó el mayor exponente de cada primo común' },
+      { t:'210', error:'tomó también los primos que no son comunes' },
+      { t:'12.600', error:'dio el MCM' },
+      { t:'432', error:'sumó los exponentes de los primos comunes' },
+    ] },
+    { cod:'N11', tema:'ideas', enun:`Si ${M('MCD(A, B) = 4')} y ${M('MCM(A, B) = 60')}, entonces ${M('A · B')} es:`, opciones:[
+      { t:'15', error:'dividió el MCM por el MCD' },
+      { t:'64', error:'sumó el MCD y el MCM' },
+      { t:'240', ok:true },
+      { t:'56', error:'restó el MCD al MCM' },
+      { t:'60', error:'creyó que el producto es siempre el MCM' },
+    ] },
+    { cod:'N12', tema:'ideas', enun:'Dos cintas de 24 cm y 36 cm se cortan en pedazos iguales, lo más largos posible, sin que sobre nada. El largo de cada pedazo es:', opciones:[
+      { t:'el MCM de 24 y 36', error:'confundió el reparto con la coincidencia' },
+      { t:'el producto 24 · 36', error:'multiplicó las dos medidas' },
+      { t:'24 cm, el largo de la cinta más corta', error:'tomó la cinta más corta como pedazo' },
+      { t:'30 cm, el promedio', error:'sacó el promedio de las dos' },
+      { t:'el MCD de 24 y 36', ok:true },
+    ] },
+    { cod:'N13', tema:'ideas', enun:'Un número N dividido por 4, por 6 y por 9 da resto 3 en los tres casos. Entonces seguro:', opciones:[
+      { t:'N + 3 es múltiplo de 36', error:'sumó el resto en vez de restarlo' },
+      { t:'N − 3 es múltiplo de 36', ok:true },
+      { t:'N − 3 es múltiplo de 216', error:'multiplicó los divisores en vez de buscar el MCM' },
+      { t:'N es múltiplo de 36', error:'se olvidó del resto' },
+      { t:'N − 3 es divisor de 36', error:'confundió múltiplo con divisor' },
+    ] },
+    { cod:'N14', tema:'ideas', enun:'Se reparten 48 lápices rojos y 36 azules en cajas, sin mezclar los colores y con 12 lápices en cada caja. ¿Cuántas cajas se necesitan?', opciones:[
+      { t:'12', error:'dio los lápices de cada caja' },
+      { t:'84', error:'dio el total de lápices' },
+      { t:'4', error:'contó solo las cajas de rojos' },
+      { t:'7', ok:true },
+      { t:'3', error:'contó solo las cajas de azules' },
+    ] },
+  ],
+};
+
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+
+/* después del diagnóstico, el mapa: cada idea con su ítem y sus ejercicios */
+const tarjetas = IDEAS.map(i => `<div class="idea"><div class="idea-cab"><span class="idea-nom"><b>${i.n}</b>${i.nombre}</span>` +
+  `<span class="idea-item">${i.item}</span></div><div class="idea-ejs">${i.ejs.map(n => `<span>${n}</span>`).join('')}</div></div>`).join('');
+
+/* ── los 39 ejercicios, uno por diapositiva, en el orden del ejercitario ──
+   Salen de divisibilidad-ejercicios.js, donde están transcriptos y verificados:
+   cada número del ejercitario con el código que tiene ahí. El 35 es el 26. */
+const ORDEN = { 1:'E31-1', 2:'E31-2', 3:'EC-3', 4:'EC-4', 5:'EC-5', 6:'EC-6', 7:'EC-7', 8:'EC-8', 9:'EC-9', 10:'EC-10',
+  11:'EC-11', 12:'EC-12', 13:'EC-13', 14:'EC-14', 15:'EC-15', 16:'EC-16', 17:'EC-17', 18:'EC-18', 19:'EC-19', 20:'EC-20',
+  21:'EC-21', 22:'EC-22', 23:'EC-23', 24:'E31-4', 25:'E31-6', 26:'E31-9', 27:'E32-1', 28:'E32-2', 29:'E32-3', 30:'E32-8',
+  31:'E32-6', 32:'Cu-2', 33:'E31-7', 34:'E31-8', 36:'E32-10', 37:'EC-37', 38:'EC-38', 39:'EC-39' };
+/* la respuesta de los conceptuales, que en pantalla van sin clave (la calcula el verificador) */
+const CONCEPTUALES = { 'E31-1':'C', 'E32-2':'B', 'EC-4':'E', 'EC-6':'E', 'EC-7':'E', 'EC-11':'A', 'EC-13':'B' };
+const PORCOD = Object.fromEntries(DIVI.categorias.flatMap(c => c.ejercicios).map(e => [e.cod, e]));
+const ideasDe = n => IDEAS.filter(i => i.ejs.includes(n)).map(i => i.n);
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+const numero = n => n === 26 ? '26 y 35' : String(n);
+const EJERCICIOS = Object.entries(ORDEN).map(([n, cod]) => {
+  n = +n;
+  const e = PORCOD[cod], ids = ideasDe(n);
+  return { ...e, titulo:`${numero(n)} · ${e.titulo}<span class="usa">${ids.length > 1 ? 'Ideas' : 'Idea'} ${yLista(ids)}</span>` };
+});
+const notaDe = ([n, cod]) => {
+  n = +n;
+  const e = PORCOD[cod];
+  const resp = e.sinClave ? `conceptual, sin clave en pantalla: la <b>${CONCEPTUALES[cod]}</b>.`
+    : `la <b>${e.letra}</b>. ${e.res}${e.dudoso ? ` <b>Clave dudosa:</b> ${e.dudoso}` : ''}`;
+  return `<li><b>${numero(n)}</b> (${e.ref}; ideas ${yLista(ideasDe(n))}): ${resp}</li>`;
+};
+
+const TEMAS = [{
+  id:'ideas', n:1, corto:'N1 · Las ideas', titulo:'¿Qué idea se cayó?', pag:'las ideas de divisibilidad',
+  diagnostico:{ ...DIAGNOSTICO, nombre:'Nivel 1 · Autodiagnóstico', tras:'portada-n1' },
+  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: las ideas de base',
+    pregunta:'¿Por dónde empiezo?',
+    enun:'<b>14 ideas</b> que hay debajo de los 39 ejercicios del ejercitario del cursillo (Matemáticas esenciales).',
+    figura:reglas(['Autodiagnóstico', '14 ítems cortos, uno por idea'], ['El mapa', 'cada idea, con los ejercicios que se traban si falla'],
+                  ['Los 39', 'uno por diapositiva, con las ideas que usa']),
+    revela:{ txt:'Por el autodiagnóstico: cada ítem que falla dice qué idea repasar antes de los ejercicios.' } },
+   { id:'ideas', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué idea se cayó?',
+    pregunta:'¿Qué ítems te salieron mal?',
+    html:`<p class="teoria-enun">Cada ítem mide una idea. Si fallaste uno, estos ejercicios del ejercitario se te van a trabar: repasá la idea antes de volver a ellos.</p><div class="ideas">${tarjetas}</div>` }],
+  problemas:[],
+  preguntas:[
+    { p:'Si fallé el N5, ¿tengo que dejar todos esos ejercicios?',
+      r:'No: tenés que repasar descomponer, con bases como 8, 9 o 270 y con el exponente 0 cuando falta un primo. Después esos ejercicios salen.' },
+    { p:'¿Por qué el N12 no pide ninguna cuenta?',
+      r:'Porque mide solo si hay que buscar el MCD o el MCM. La cuenta es otra idea, la 10.' } ],
+  notas:`<p>El mapa sale de la matriz de las 14 ideas: cada ejercicio del ejercitario del cursillo
+      con todas las ideas que usa, no solo la principal. Las que más ejercicios traban son la
+      descomposición única (18) y el MCD y el MCM por exponentes (17).</p>
+    <p>En el mapa van los números del ejercitario del cursillo. En la lámina de divisibilidad,
+      los que también están en el material del Poli figuran con el código del Poli:
+      ${Object.entries(EN_LAMINA).map(([n, r]) => `${n} es ${r}`).join('; ')}.</p>`,
+}, {
+  id:'ejercitario', n:2, corto:'N1 · Los 39', titulo:'Los ejercicios del ejercitario', pag:'los ejercicios del ejercitario',
+  teoria:[],
+  problemas:EJERCICIOS,
+  preguntas:[
+    { p:'¿Por qué cada ejercicio dice qué ideas usa?',
+      r:'Para que, si se traba, sepas qué ítem del diagnóstico repasar: cada idea tiene el suyo.' } ],
+  notas:`<p>Los 39 del ejercitario del cursillo (Matemáticas esenciales), uno por diapositiva y en su
+      orden; el 26 y el 35 son el mismo y van juntos. Cada uno dice arriba qué ideas usa: si un
+      alumno se traba, el ítem de esa idea dice qué repasar. Los conceptuales van sin clave, para
+      resolverlos entre todos. Entre paréntesis, el código en la lámina de divisibilidad.</p>
+    <ul>${Object.entries(ORDEN).map(notaDe).join('')}</ul>`,
+}];
+
+/* ══════════════ NIVEL 2: Ejercicios Extra Nivel 2 ══════════════
+   Los 45 ejercicios en 6 categorías (divisibilidad-nivel2.js), cada una con su color y
+   sus ejercicios en el orden de los números. El nivel
+   abre con su portada y su autodiagnóstico inicial (6 ítems, uno por categoría) y
+   cierra con el final (6 ítems con su par). Todo se recalcula en
+   verificacion/cursillo_divisibilidad_nivel2.py. */
+const CAT2 = NIVEL2.categorias;
+
+const DIAG_N2 = {
+  porHoja:3, nombre:'Nivel 2 · Autodiagnóstico inicial', tras:'portada-n2',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Seis ítems, uno por categoría. El que falla uno empieza por esa categoría, por el primer ejercicio.</p>
+    <ul>${CAT2.map(c => `<li><b>D2-I${c.n}</b>, ${c.nombre}: ejercicios ${c.ejercicios.map(e => e.cod.slice(2)).join(', ')}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D2-I1', enun:'En una división entera el divisor es 9, el cociente por defecto es 12 y el resto por defecto es 5. ¿Cuál es el resto por exceso?', opciones:[
+      { t:'5', error:'dio el resto por defecto' },
+      { t:'4', ok:true },
+      { t:'14', error:'sumó el divisor y el resto' },
+      { t:'7', error:'restó el resto al cociente' },
+      { t:'13', error:'dio el cociente por exceso' } ] },
+    { cod:'D2-I2', enun:`Escrito con sus factores primos, ${M('5^(n + 1) + 5^n')} es:`, opciones:[
+      { t:M('5^(2n + 1)'), error:'multiplicó en vez de sumar' },
+      { t:M('2 · 5^(n + 1)'), error:'contó dos veces la potencia mayor' },
+      { t:M('5 · 5^n'), error:'sacó factor común y se olvidó del 1' },
+      { t:M('2 · 3 · 5^n'), ok:true },
+      { t:M('2 · 5^n'), error:'sumó las potencias como si fueran iguales' } ] },
+    { cod:'D2-I3', enun:`Si ${M('2^n · 5')} tiene 10 divisores, ¿cuántos divisores tiene ${M('2^n · 25')}?`, opciones:[
+      { t:'15', ok:true },
+      { t:'20', error:'duplicó la cantidad porque el exponente del primo se duplica' },
+      { t:'11', error:'sumó un divisor' },
+      { t:'10', error:'creyó que la cantidad no cambia' },
+      { t:'30', error:'multiplicó la cantidad por 3' } ] },
+    { cod:'D2-I4', enun:'El MCM de dos números es 12 veces su MCD, y el producto de los dos es 432. ¿Cuál es el MCD?', opciones:[
+      { t:'36', error:'no sacó la raíz' },
+      { t:'72', error:'dio el MCM' },
+      { t:'6', ok:true },
+      { t:'18', error:'sacó la mitad en vez de la raíz' },
+      { t:'3', error:'dividió dos veces por el número de veces' } ] },
+    { cod:'D2-I5', enun:'Unas monedas se cuentan de 6 en 6, de 8 en 8 y de 10 en 10, y siempre sobran 3. Si son más de 100 y menos de 150, ¿cuántas son?', opciones:[
+      { t:'120', error:'se olvidó del resto' },
+      { t:'117', error:'restó el resto' },
+      { t:'483', error:'multiplicó los números en vez de buscar el MCM' },
+      { t:'5', error:'usó el MCD en vez del MCM' },
+      { t:'123', ok:true } ] },
+    { cod:'D2-I6', enun:'De las afirmaciones siguientes, la verdadera es:', opciones:[
+      { t:'La suma de dos impares es impar.', error:'cambió una operación por la otra' },
+      { t:'El producto de dos impares es impar.', ok:true },
+      { t:'Todo número primo es impar.', error:'se olvidó del 2' },
+      { t:'Todo número entero es natural.', error:'se olvidó de los negativos' },
+      { t:'Todo número racional es entero.', error:'confundió los conjuntos' } ] },
+  ],
+};
+const DIAG_N2_FINAL = {
+  porHoja:3, nombre:'Nivel 2 · Autodiagnóstico final',
+  consigna:'Ahora, los seis de salida. Respondan en papel, solos, igual que al empezar.',
+  notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    F1 es el par del I3, F2 del I5, F3 del I1, F4 del I6, F5 del I2 y F6 del I4.</p>`,
+  items:[
+    { cod:'D2-F1', par:'D2-I3', enun:`Si ${M('3^n · 7')} tiene 12 divisores, ¿cuántos divisores tiene ${M('3^n · 49')}?`, opciones:[
+      { t:'24', error:'duplicó la cantidad porque el exponente del primo se duplica' },
+      { t:'13', error:'sumó un divisor' },
+      { t:'18', ok:true },
+      { t:'12', error:'creyó que la cantidad no cambia' },
+      { t:'36', error:'multiplicó la cantidad por 3' } ] },
+    { cod:'D2-F2', par:'D2-I5', enun:'Unas fichas se cuentan de 4 en 4, de 6 en 6 y de 9 en 9, y siempre sobra 1. Si son más de 100 y menos de 140, ¿cuántas son?', opciones:[
+      { t:'109', ok:true },
+      { t:'108', error:'se olvidó del resto' },
+      { t:'107', error:'restó el resto' },
+      { t:'217', error:'multiplicó los números en vez de buscar el MCM' },
+      { t:'2', error:'usó el MCD en vez del MCM' } ] },
+    { cod:'D2-F3', par:'D2-I1', enun:'En una división entera el divisor es 11, el cociente por defecto es 8 y el resto por defecto es 3. ¿Cuál es el resto por exceso?', opciones:[
+      { t:'3', error:'dio el resto por defecto' },
+      { t:'14', error:'sumó el divisor y el resto' },
+      { t:'5', error:'restó el resto al cociente' },
+      { t:'8', ok:true },
+      { t:'9', error:'dio el cociente por exceso' } ] },
+    { cod:'D2-F4', par:'D2-I6', enun:'De las afirmaciones siguientes, la verdadera es:', opciones:[
+      { t:'El producto de dos impares es par.', error:'cambió una operación por la otra' },
+      { t:'Todo número par es compuesto.', error:'se olvidó del 2' },
+      { t:'Todo número entero es positivo.', error:'se olvidó de los negativos' },
+      { t:'Todo número racional es natural.', error:'confundió los conjuntos' },
+      { t:'La suma de dos impares es par.', ok:true } ] },
+    { cod:'D2-F5', par:'D2-I2', enun:`Escrito con sus factores primos, ${M('7^(n + 1) + 7^n')} es:`, opciones:[
+      { t:M('7^(2n + 1)'), error:'multiplicó en vez de sumar' },
+      { t:M('2^3 · 7^n'), ok:true },
+      { t:M('2 · 7^(n + 1)'), error:'contó dos veces la potencia mayor' },
+      { t:M('7 · 7^n'), error:'sacó factor común y se olvidó del 1' },
+      { t:M('2 · 7^n'), error:'sumó las potencias como si fueran iguales' } ] },
+    { cod:'D2-F6', par:'D2-I4', enun:'El MCM de dos números es 20 veces su MCD, y el producto de los dos es 2.000. ¿Cuál es el MCD?', opciones:[
+      { t:'100', error:'no sacó la raíz' },
+      { t:'200', error:'dio el MCM' },
+      { t:'10', ok:true },
+      { t:'50', error:'sacó la mitad en vez de la raíz' },
+      { t:'5', error:'dividió dos veces por el número de veces' } ] },
+  ],
+};
+
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta */
+const IDEAS_N2 = {
+  division:{ pregunta:'En 47 : 5, ¿cuánto dan el cociente y el resto por exceso?',
+    html:reglas(['Por defecto', `${M('D = d · c + r')}, con r menor que d`], ['Por exceso', `${M('D = d · (c + 1) − r′')}`],
+                ['Los dos restos', `${M('r + r′ = d')}`]),
+    revela:'47 = 5 · 9 + 2; por exceso, 47 = 5 · 10 − 3. El cociente es 10 y el resto, 3: y 2 + 3 = 5.' },
+  primos:{ pregunta:`¿Cómo se escribe ${M('3^(n + 2) + 3^n')} con sus factores primos?`,
+    html:reglas(['La potencia de un compuesto', `se abre: ${M('18^n = 2^n · 3^(2n)')}`],
+                ['Una suma o una resta de potencias', 'factor común, la menor'],
+                ['Con coeficientes', `entran al paréntesis: ${M('2 · 11^(n + 1) + 11^n = 11^n (22 + 1)')}`]),
+    revela:`${M('3^n (9 + 1) = 3^n · 10')}, que es ${M('2 · 3^n · 5')}.` },
+  contar:{ pregunta:`Si ${M('2^n · 3')} tiene 8 divisores, ¿cuánto vale n?`,
+    html:reglas(['La cantidad', 'el producto de (exponente + 1)'], ['Los compuestos', 'todos menos los primos y menos el 1'],
+                ['De la cantidad a la forma', `21 = 3 · 7: ${M('p^20')} o ${M('p^2 · q^6')}`]),
+    revela:`(n + 1) · 2 = 8, así que n = 3: ${M('2^3 · 3 = 24')} tiene 8 divisores.` },
+  entresi:{ pregunta:'Si MCD(A, B) = 6 y MCM(A, B) = 36, ¿cuánto es A · B?',
+    html:reglas(['El producto', 'MCD · MCM = A · B'], ['Si el MCD es d', 'A = d · p y B = d · q, con p y q primos entre sí'],
+                ['El factor común', 'MCD(k · A, k · B) = k · MCD(A, B), y lo mismo el MCM']),
+    revela:'6 · 36 = 216. Por ejemplo, 12 y 18: MCD 6, MCM 36 y 12 · 18 = 216.' },
+  problemas:{ pregunta:'¿Cuándo hace falta el MCD y cuándo el MCM?',
+    html:reglas(['Repartir, lo más grande posible', 'el MCD'], ['Volver a coincidir', 'el MCM'],
+                ['Si sobra lo mismo', 'N − r es múltiplo común'], ['Si falta lo mismo', 'N + f es múltiplo común']),
+    revela:'Si los pedazos salen de los datos, son más chicos que ellos: el MCD. Si se espera a que algo coincida, el número es más grande: el MCM.' },
+  numeros:{ pregunta:'El producto de dos impares, ¿es par o impar?',
+    html:reglas(['La paridad', 'par por cualquiera es par; impar por impar es impar; par más impar es impar'],
+                ['Los conjuntos', 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ'], ['De qué es múltiplo', `se factoriza: ${M('28n + 14 = 14(2n + 1)')}`]),
+    revela:`Impar: ${M('(2a + 1)(2b + 1) = 2(2ab + a + b) + 1')}.` },
+};
+
+/* las Notas de cada categoría: por ejercicio, las tres pistas, la letra y la resolución */
+const notasN2 = c => `<p>${c.idea}</p>` + c.ejercicios.map(e => `<h4>${e.cod.slice(2)} · ${e.titulo}</h4><ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol>
+    <p>Respuesta: <b>${e.letra}</b>. ${e.res}${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}</p>`).join('');
+
+TEMAS.push(...CAT2.map((c, i) => ({
+  id:'n2-' + c.id, n:3 + i, corto:'N2 · ' + c.corto, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnostico:i === 0 ? DIAG_N2 : undefined,
+  diagnosticoFinal:i === CAT2.length - 1 ? DIAG_N2_FINAL : undefined,
+  teoria:[...(i === 0 ? [{ id:'portada-n2', cajon:'estrategia', chip:'Nivel 2', titulo:'Nivel 2: ejercicios extra',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>45 ejercicios</b> de Ejercicios Extra Nivel 2, en 6 categorías de problemas parecidos.',
+      figura:reglas(...CAT2.map(k => [`<span class="pinta" style="--cat:${k.color}"></span>${k.n}. ${k.nombre}`, `${k.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: seis ítems, uno por categoría. Cada categoría tiene su color; el que falla un ítem empieza por la categoría de ese color.' } }] : []),
+    { id:'idea-' + c.id, cajon:'estrategia', chip:`Nivel 2 · Categoría ${c.n}`, titulo:c.nombre,
+      pregunta:IDEAS_N2[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS_N2[c.id].html,
+      revela:{ txt:IDEAS_N2[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, titulo:`Ejercicio ${e.cod.slice(2)}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' }],
+  notas:notasN2(c),
+})));
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Esto cuenta para la nota?',
+      r:'No: sirve para saber qué idea repasar antes de los ejercicios grandes.' } ],
+  notas:`<p><b>Una clase, tres niveles.</b> Cada nivel abre con su portada y su autodiagnóstico y
+      sigue con sus ejercicios; la entrada («Elegí tu nivel») lleva a cada uno, así que el que
+      domina el nivel 1 entra directo al 2. El nivel 3 está por venir.</p>
+    <p><b>Nivel 2</b>: los 45 Ejercicios Extra Nivel 2, en 6 categorías de problemas parecidos
+      (no por idea suelta, para que los autodiagnósticos sean cortos: 6 ítems al empezar y 6 al
+      terminar, unos 12 minutos cada uno). Cada categoría tiene su color, y dentro de cada una los ejercicios van
+      en el orden de sus números; el título de cada ejercicio es solo su número. Lo raro: la tabla
+      de clave del material dice D en el 22, pero es la B; el 24 depende de si «par» incluye a los
+      negativos; el 33 se puede leer «sobran 4» (604) o «faltan 4» (596); en el 39, la D y la E
+      dicen lo mismo; el 16 usa «módulo» por elemento neutro; y el 3 es el 8 del nivel 1.</p>
+    <p><b>Divisibilidad, nivel 1</b>: el diagnóstico de las ideas que hay debajo de los
+      ejercicios de divisibilidad. Catorce ítems, uno por idea, con números chicos: cada uno se
+      resuelve en uno o dos minutos y mide una sola idea, para que no haya dudas de cuál falló.
+      Vive aparte de las clases de teoría y de ejercicios.</p>
+    <p><b>Las 14 ideas</b> salen de resolver los 39 ejercicios del ejercitario del cursillo
+      (Matemáticas esenciales, capítulo de divisibilidad). Dos quedan medidas en parte: el N13
+      mide «sobra lo mismo» y no «falta lo mismo» (el 30); el N7, la cantidad de divisores en el
+      sentido directo, no al revés (el 8).</p>
+    <p><b>Lo raro del ejercitario</b>:</p>
+    <ul>
+      <li>15: ambiguo. «La mayor cantidad de billetes» puede ser el rollo más grande (325) o el
+        total (812, que no está entre las opciones).</li>
+      <li>18: la C y la E dicen las dos 12.</li>
+      <li>26 y 35: son el mismo ejercicio (en la lámina, el 3.1-9).</li>
+      <li>39: en el libro Matemáticas esenciales la página trae «Respuesta: 66 segundos» antes de
+        las opciones; en el PDF del ejercitario esa línea no está.</li>
+      <li>2-III: no se sabe si «factor simple» incluye el 1, pero no cambia la letra (con el 1
+        suman 24 y sin él, 23: ninguno da 20). Donde sí importa es en el 32: con «tres divisores
+        simples» el 1, el 3 y el 5, el número es 45; si el 1 no contara, serían tres primos y el
+        número no quedaría determinado. La clave solo sale contando el 1.</li>
+    </ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+
+/* el color de cada categoría del nivel 2 (de divisibilidad-nivel2.js): sus ejercicios,
+   su idea y el ítem del autodiagnóstico que la mide (el Ik es de la categoría k; el F, la de su par) */
+const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
+CAT2.forEach(c => {
+  c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+  pinta(document.getElementById('d-idea-' + c.id), c);
+});
+[...DIAG_N2.items, ...DIAG_N2_FINAL.items].forEach(it =>
+  pinta(document.getElementById('mc-' + it.cod), CAT2[+(it.par || it.cod).slice(-1) - 1]));
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

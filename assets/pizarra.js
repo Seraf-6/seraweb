@@ -1174,6 +1174,22 @@ Pizarra.unidad = cfg => {
       antes:`<p class="puerta-regla">${t.puerta.regla || PUERTA_REGLA}</p>` }) : ''}${hojasDe('C')}`;
   };
 
+  /* el autodiagnóstico de un tema: una clase con niveles es una serie de temas, y
+     cada nivel abre y cierra con el suyo. t.diagnostico va al principio del tema
+     (o después de la teoría que diga tras:'<id>'), t.diagnosticoFinal al final;
+     las mismas hojas de opción múltiple que el diagnóstico de la unidad. */
+  function hojasDe(D, nombre, id, tema){
+    const its = D.items, n = D.porHoja || 5, hojas = [];
+    for (let i = 0; i < its.length; i += n) hojas.push(hojaMC({
+      clase:`diagnostico-diapo${n >= 5 ? ' diag-cinco' : ''}`, id:`${id}-${i / n + 1}`, attrs:` data-tema="${tema}"`,
+      items:its.slice(i, i + n), clave:D.clave !== false,
+      cinta:`<b>${nombre}</b> · ${its.length <= n ? `${its.length} ítems` : `ítems ${i + 1} a ${Math.min(i + n, its.length)} de ${its.length}`}`,
+      titulo:i ? `${nombre} (sigue)` : nombre, antes:i ? '' : `<p class="diag-consigna">${D.consigna}</p>` }));
+    return hojas.join('');
+  }
+  const diagIni = t => t.diagnostico ? hojasDe(t.diagnostico, t.diagnostico.nombre || 'Autodiagnóstico inicial', 'diag-' + idT(t), idT(t)) : '';
+  const diagFin = t => t.diagnosticoFinal ? hojasDe(t.diagnosticoFinal, t.diagnosticoFinal.nombre || 'Autodiagnóstico final', 'diagfin-' + idT(t), idT(t)) : '';
+
   const ayudas = [];
   document.getElementById('temas').innerHTML = raices(TEMAS.map(t => {
     const c = t.concepto;
@@ -1201,7 +1217,9 @@ Pizarra.unidad = cfg => {
     ${c.figura ? `<div class="concepto-figura">${c.figura}</div>` : ''}
     <ul class="puntos">${c.puntos.map(p => `<li>${p}</li>`).join('')}</ul>
   </section>` : ''}
-  ${(t.teoria || []).map(td => teoria(td, cintaT(t)) + ejemplosTras(t, td.id) + problemasDe(t, td.id)).join('')}
+  ${t.diagnostico && !t.diagnostico.tras ? diagIni(t) : ''}
+  ${(t.teoria || []).map(td => teoria(td, cintaT(t)) + (t.diagnostico && t.diagnostico.tras === td.id ? diagIni(t) : '') +
+    ejemplosTras(t, td.id) + problemasDe(t, td.id)).join('')}
   ${problemasDe(t)}
 
   ${ayudaAparte || !t.ejemplos ? '' : `<div class="ejemplos">${ejemplosDe(t)}</div>`}
@@ -1214,6 +1232,7 @@ Pizarra.unidad = cfg => {
 
   ${t.ficha ? `<p class="ficha-link">Para practicar:
     <a href="../../fichas/pdf/${grado}/Ficha_${String(t.ficha).padStart(2, '0')}.pdf">Ficha ${t.ficha}</a></p>` : ''}
+  ${diagFin(t)}
 </article>`;
   }).join('') + (DESAFIO ? bloque('desafio', DESAFIO, {
       cinta:'<b>Desafío final</b> · toda la unidad junta', clase:'desafio', id:'desafio',
@@ -1295,7 +1314,9 @@ Pizarra.unidad = cfg => {
     { id:'unidad', titulo:'La unidad', preguntas:UNIDAD.preguntas, notas:UNIDAD.notas + (DIAGNOSTICO ?
         `<h4>El diagnóstico</h4>${DIAGNOSTICO.notas || ''}<p><b>La clave</b>, con el error que lleva a cada opción incorrecta:</p>${claveDe(DIAGNOSTICO.items)}` : '') },
     ...TEMAS.map(t => ({ id:idT(t), titulo:t.puente ? `Puente · ${t.titulo.toLowerCase()}` : `Tema ${t.n} · ${t.corto}`,
-                          preguntas:t.preguntas, notas:t.notas + (t.problemas ?
+                          preguntas:t.preguntas, notas:t.notas + (t.diagnostico ?
+        `<h4>La clave del autodiagnóstico inicial</h4>${t.diagnostico.notas || ''}${claveDe(t.diagnostico.items)}` : '') + (t.diagnosticoFinal ?
+        `<h4>La clave del autodiagnóstico final</h4>${t.diagnosticoFinal.notas || ''}${claveDe(t.diagnosticoFinal.items)}` : '') + (t.problemas ?
         `<h4>La clave ${t.problemas.length > 1 ? 'de los ejercicios' : 'del ejercicio'}</h4>${claveDe(t.problemas)}` : '') + (t.puerta ?
         `<h4>La clave de la puerta</h4>${claveDe(t.puerta.items)}` : '') + (t.franjas ? Object.keys(FRANJAS).map(k => {
           const its = (t.franjas[k] || []).filter(it => it.opciones);

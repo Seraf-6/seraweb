@@ -74,6 +74,10 @@ cursillo/clases/fracciones-lamina.html      la lámina para imprimir y repartir
 cursillo/clases/divisibilidad-ejercicios.html  clase de ejercicios, unidad 4 de Aritmética y Álgebra ← escrita a mano
 cursillo/clases/divisibilidad-ejercicios.js    sus ejercicios por categoría (los lee también la lámina)
 cursillo/clases/divisibilidad-lamina.html      la lámina para imprimir y repartir
+cursillo/clases/divisibilidad-niveles.html    divisibilidad: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
+cursillo/clases/divisibilidad-nivel2.js       los 45 Ejercicios Extra Nivel 2 por categoría (los lee también la lámina)
+cursillo/clases/divisibilidad-niveles-lamina.html  la lámina de los niveles, para imprimir
+cursillo/clases/divisibilidad-nivel1.html     redirección a divisibilidad-niveles.html
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -1107,6 +1111,58 @@ la tabla de exponentes, las cinco opciones, la letra del solucionario o de la pr
 clase; que no quede ninguna marca de «visto»; cada error con una cuenta,
 recalculado; cada ítem del diagnóstico por la idea y por fuerza bruta).
 
+**Divisibilidad: ejercicios por niveles** (`divisibilidad-niveles.html`, pedida por Juan el
+1/12/2026) es una sola página con los niveles: abre con «Elegí tu nivel» (una tarjeta por nivel,
+el 3 «por venir») y cada nivel tiene su portada, su autodiagnóstico, sus ejercicios y su
+autodiagnóstico final. `divisibilidad-nivel1.html` quedó como redirección. Los temas de la
+página llevan el nivel en su nombre corto («N1 · Los 39», «N2 · Llevar a primos»). Para eso el
+motor acepta **un diagnóstico por tema**: `t.diagnostico` (al principio del tema, o justo
+después de la teoría `tras:'<id>'`) y `t.diagnosticoFinal` (al final del tema), con `nombre`,
+`porHoja` y `clave` como el `DIAGNOSTICO` de la unidad; su clave va a las Notas del tema. La
+lámina es `divisibilidad-niveles-lamina.html`: una sección por nivel, cada una en hoja nueva.
+
+**El nivel 1** es un **diagnóstico de prerrequisitos**, no de categorías: 14 ítems propios, **uno
+por idea** de las que hay detrás de los 39 ejercicios del ejercitario del cursillo, con números
+chicos, para saber qué idea se cayó cuando un alumno falla un ejercicio grande. Las ideas salen
+de una matriz (cada ejercicio con todas las ideas que usa): vocabulario; los casos especiales
+(el 0, el 1 y el 2); principios y división entera; criterios; descomposición única; factor
+común en potencias; cantidad de divisores; contar con condición; suma y producto de los
+divisores; MCD y MCM por exponentes; MCD · MCM = A · B; ¿reparto o coincidencia?; mismo resto;
+leer qué se pide. Un ítem no puede necesitar dos ideas (el de reparto o coincidencia pide
+elegir, no calcular; el de leer qué se pide da el MCD hecho). Después del diagnóstico, el mapa:
+cada idea con su ítem y los ejercicios que se traban si falla; y después, **los 39 ejercicios del
+ejercitario, uno por diapositiva** y en su orden (el 26 y el 35 juntos), sacados de
+`divisibilidad-ejercicios.js` (la página lo carga), cada uno con las ideas que usa en el título;
+los conceptuales, sin clave, con su respuesta en las Notas. Todavía no tiene autodiagnóstico
+final: Juan lo dejó para más adelante, y el nivel 1 no se toca hasta que lo pida. El banco
+enlaza la página como «Ejercicios por niveles» de Divisibilidad.
+Verificador: `verificacion/cursillo_divisibilidad_nivel1.py` (cada ítem a fuerza bruta y por la
+regla, cada opción desde su error, la matriz contra la página, y los códigos de la lámina leídos
+de `divisibilidad-ejercicios.js`).
+
+**El nivel 2** son los 45 «Ejercicios de aplicación» de Aritmética y Álgebra, que en el sitio se
+llaman **Ejercicios Extra Nivel 2** (así, en cada `fte`), en `divisibilidad-nivel2.js` (lo leen la
+página y la lámina). **Seis categorías, grupos de problemas parecidos** (no ideas sueltas, a
+pedido de Juan: menos categorías, diagnósticos más cortos): la división entera, llevar a primos,
+contar divisores con parámetro, MCD y MCM entre sí, MCD y MCM en problemas, números y
+expresiones. No se agregan más. **Cada categoría tiene su color** (azul, naranja, verde, violeta, rosa y marrón,
+bien distintos entre sí, a pedido de Juan: con pares del mismo tono se confundían; `color` en el
+archivo de datos). El fondo es el color aclarado con blanco (un color claro iría entero:
+`fondoCat`) y el borde, el color fuerte. Pinta sus tarjetas, su idea, el ítem del autodiagnóstico que la mide y su bloque en la lámina; **no hay
+A, B y C** ni títulos: cada ejercicio se llama por su número («Ejercicio 45»), y dentro de la
+categoría van en el orden de sus números, no por dificultad (lo pidió Juan el 2/12/2026: el sistema anterior le
+parecía cargado). Cada categoría abre con su idea y sigue con sus ejercicios, tal cual y con sus
+opciones; cada uno trae en las Notas sus tres pistas, la letra y la resolución, que empieza por la
+fórmula que usa. Autodiagnóstico inicial de 6 ítems propios (uno
+por categoría, de a 3 por diapositiva) y final de 6 con su par, en otro orden. El 3 es el 8 del
+ejercitario del cursillo: va en los dos niveles, y su fuente lo dice. Claves: la del material
+dice D en el 22 y es la B (la III es falsa); el 24, el 33 y el 39 llevan `dudoso`.
+Verificador: `verificacion/cursillo_divisibilidad_nivel2.py` (cada ejercicio por fuerza bruta y
+por la regla, contra la tabla del material; el archivo de datos contra eso, con las opciones tal
+cual, la letra, las tres pistas, la fuente, los avisos y cada error recalculado; los ítems de la
+página contra los del verificador, cada opción desde su error; que la lámina no lea nada de la
+clave).
+
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
 Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
@@ -1432,7 +1488,8 @@ sus herramientas y su verificador, esperando la lista de alumnos; y el Cursillo,
 con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico y
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
-ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas.
+ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
+divisibilidad por niveles (nivel 1 y 2, con su lámina).
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta
