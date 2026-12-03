@@ -78,6 +78,9 @@ cursillo/clases/divisibilidad-niveles.html    divisibilidad: ejercicios por nive
 cursillo/clases/divisibilidad-nivel2.js       los 45 Ejercicios Extra Nivel 2 por categoría (los lee también la lámina)
 cursillo/clases/divisibilidad-niveles-lamina.html  la lámina de los niveles, para imprimir
 cursillo/clases/divisibilidad-nivel1.html     redirección a divisibilidad-niveles.html
+cursillo/clases/fracciones-niveles.html       fracciones y decimales: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
+cursillo/clases/fracciones-niveles.js         los 40 de Matemáticas esenciales y el nivel 2 (los lee también la lámina)
+cursillo/clases/fracciones-niveles-lamina.html  la lámina de los niveles, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -860,8 +863,9 @@ material del Poli (ejercitarios y cuestionario de la unidad) y el libro del curs
 páginas del capítulo). Se superponen: cada ejercicio va una sola vez, con todas sus
 fuentes en `fte()`, como en la clase de ejercicios de divisibilidad. Si del tema no hay
 capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar la clase.
-Hoy lo cumplen operaciones y divisibilidad; sistema métrico (el ejercitario está en la
-carpeta), vectores y fracciones usan solo el material del Poli.
+Hoy lo cumplen operaciones, divisibilidad y fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
+el capítulo de fracciones escaneado); sistema métrico (el ejercitario está en la carpeta), vectores
+y las otras dos clases de fracciones usan solo el material del Poli.
 
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
 23/11/2026, después de probar el formato de niveles). El recorrido: un
@@ -1161,6 +1165,35 @@ Verificador: `verificacion/cursillo_divisibilidad_nivel2.py` (cada ejercicio por
 por la regla, contra la tabla del material; el archivo de datos contra eso, con las opciones tal
 cual, la letra, las tres pistas, la fuente, los avisos y cada error recalculado; los ítems de la
 página contra los del verificador, cada opción desde su error; que la lámina no lea nada de la
+clave).
+
+**Fracciones y decimales: ejercicios por niveles** (`fracciones-niveles.html`, pedida por Juan el
+2/12/2026) es lo mismo que divisibilidad por niveles, con los ajustes del nivel 2 de divisibilidad
+en los dos niveles: cada ejercicio se llama por su número («Ejercicio 14»), sin A, B y C. **El
+nivel 1 son los 40 ejercicios propuestos de fracciones de *Matemáticas esenciales*** (págs. 80 a
+88, escaneados en `cursillo/Presentaciones…/Ejercitario_Principia_Fracciones.pdf`), uno por
+diapositiva y en su orden, con las ideas que usa en el título; un autodiagnóstico de 14 ítems
+propios, uno por idea (vocabulario; sumar o restar a los dos términos; la generatriz; potencias
+negativas y raíces; el orden de las operaciones; qué decimal da; «de» multiplica; las partes de
+un mismo total; de lo que queda; hacia atrás; una variable; dos incógnitas; traducir las frases;
+leer qué se pide) y el mapa. Sin autodiagnóstico final, como el de divisibilidad. 25 de los 40
+están también en el material del Poli: van una sola vez, con las dos fuentes (`poli:` y
+`fteP(n, …)`). Los conceptuales (3, 6, 9, 15, 21 y 31) van sin clave. **El nivel 2 son solo los 5
+del Poli que no están en el nivel 1** (4.1-1, 4.1-9, 4.2-9, Cu-2 y Cu-7; lo eligió Juan), con sus
+datos de `fracciones-ejercicios.js`, en las 3 categorías de la clase de ejercicios del Poli que
+les tocan (generatriz, azul; leer una fracción, naranja; de lo que queda, verde) y un
+autodiagnóstico de 3 ítems al empezar y 3 al terminar. La clase de ejercicios del Poli
+(`fracciones-ejercicios.html`) sigue publicada aparte, como estaba. Lo raro de *Matemáticas
+esenciales*, en las Notas de la unidad: en el 8 el segundo signo es + (en el Poli, ÷), y da
+164/45, la A, no media docena; el 21 y el 38 tienen dos verdaderas (en el 38 la B dice «de
+millar», en el Poli «de milésima»); el 7 pide la parte entera de −5/3 (−1 como mixto, la B; −2
+con el piso). Las expresiones con raíces anidadas se escriben con `I()` (la raíz de adentro ya
+dibujada) y la cúbica con `cubica()`. Verificador: `verificacion/cursillo_fracciones_niveles.py`
+(cada uno de los 40 con fracciones exactas y con decimales de 80 cifras, o por fuerza bruta; las
+afirmaciones sobre muchas fracciones; las opciones tal cual, la letra, las de la letra del Poli
+en los compartidos, las tres pistas, cada error recalculado, los avisos; los 20 ítems de los
+autodiagnósticos, cada opción desde su error y los pares con los mismos errores; la matriz; que
+el nivel 2 sean justo los del Poli que faltan, en orden y con su color; que la lámina no lea la
 clave).
 
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
@@ -1489,7 +1522,7 @@ con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico 
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
 ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
-divisibilidad por niveles (nivel 1 y 2, con su lámina).
+divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina).
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

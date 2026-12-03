@@ -100,7 +100,7 @@ explicarlo.
 | 8.º | Sistemas de ecuaciones | «Lo eternamente incomprensible del mundo es que sea comprensible.» |
 | 8.º | Circunferencia | «La belleza de la matemática solo se le muestra a quien la sigue con paciencia.» (en uso en el cursillo: buscar otra) |
 | 9.º | Cuadráticas y parábola | «La imaginación es más importante que el conocimiento.» |
-| 9.º | Cuerpos geométricos | «Lo que sabemos es una gota; lo que ignoramos, un océano.» |
+| 9.º | Cuerpos geométricos | «Lo que sabemos es una gota; lo que ignoramos, un océano.» (en uso en el cursillo: buscar otra) |
 | 9.º | Estadística y probabilidad | «Él no juega a los dados.» |
 | Química | Números cuánticos y configuración | «Él no juega a los dados.» — **en uso** (para 9.º Estadística, buscar otra) |
 | Cursillo | Sistema métrico decimal | «Para todos los tiempos, para todos los pueblos.» — **en uso** |
@@ -113,4 +113,5 @@ explicarlo.
 | Cursillo | Divisibilidad: ejercicios | «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» (**en uso**) |
 | Cursillo | Vectores: ejercicios | «La geometría es el arte de razonar bien sobre figuras mal hechas.» (**en uso**) |
 | Cursillo | Divisibilidad: ejercicios, nivel 1 | «En matemática, el arte de plantear una pregunta vale más que el de resolverla.» (**en uso**) |
+| Cursillo | Fraccionarios y decimales: ejercicios por niveles | «Lo que sabemos es una gota; lo que ignoramos, un océano.» (**en uso**) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |

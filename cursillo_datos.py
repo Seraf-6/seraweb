@@ -84,9 +84,12 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 5',
         'clases': [('Teoría', 'cursillo/clases/fracciones.html'),
-                   ('Ejercicios', 'cursillo/clases/fracciones-ejercicios.html')],
+                   ('Ejercicios', 'cursillo/clases/fracciones-ejercicios.html'),
+                   # por niveles (2/12/2026): el nivel 1, los 40 de Matemáticas esenciales; el 2, los 5 del Poli que faltan
+                   ('Ejercicios por niveles', 'cursillo/clases/fracciones-niveles.html')],
         'teoria': [],
         'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/fracciones-lamina.html'),
+                       ('La lámina por niveles', 'para imprimir', 'cursillo/clases/fracciones-niveles-lamina.html'),
                        ('Ejercitario', '4.1 y 4.2', None),
                        ('Cuestionario', 'Unidad 5', None)],
     },
