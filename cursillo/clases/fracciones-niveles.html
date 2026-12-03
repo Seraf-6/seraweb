@@ -13,33 +13,23 @@
 <link rel="stylesheet" href="../../assets/clase.css">
 <style>
 /* ---------- solo de esta página ---------- */
-/* el mapa de las ideas: una tarjeta por idea, con su ítem y los ejercicios que dependen de ella */
-.ideas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45em .55em; margin-top:.45em}
-.idea{padding:.4em .7em .5em; border:1px solid var(--linea-fuerte); border-radius:10px; background:var(--papel)}
-.idea-cab{display:flex; justify-content:space-between; align-items:baseline; gap:.6em}
-.idea-nom{font-family:var(--sans); font-weight:700; font-size:.9em; line-height:1.2}
-.idea-nom b{color:var(--acento); margin-right:.3em}
-.idea-item{flex:none; padding:.05em .45em; border-radius:4px; font-family:var(--mono); font-size:.75em; font-weight:700;
-  color:var(--papel); background:var(--acento)}
-.idea-ejs{display:flex; flex-wrap:wrap; gap:.15em .5em; margin-top:.3em; font-family:var(--mono); font-size:.78em; color:var(--tinta)}
-.idea-ejs span{white-space:nowrap}
-#d-ideas .teoria-pregunta{margin-bottom:.4em}
-body[data-solo="1"] .envoltura:has(#d-ideas.activa){max-width:none}
-body[data-solo="1"] #d-ideas .cajon-chip{display:none}
-body[data-solo="1"] #d-ideas .teoria-tit{font-size:1.5em; margin-bottom:2px}
-body[data-solo="1"] #d-ideas .teoria-pregunta{font-size:1.05em; margin-bottom:.2em}
-body[data-solo="1"] #d-ideas .teoria-enun{font-size:.95em; padding-block:.25em}
-body[data-solo="1"] #d-ideas .ideas{font-size:.9em}
-@media (max-width:1100px){ .ideas{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* el mapa del nivel 1 sale en una tabla de reglas, como las ideas de cada categoría */
+body[data-solo="1"] #d-mapa-n1 .reglas{font-size:.95em}
 /* las opciones del diagnóstico: cortas, en tres columnas; las largas, en una */
 .diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.6em}
-:is(#mc-N1,#mc-N6) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
 body[data-solo="1"] :is(#mc-D2-I2,#mc-D2-F3) .mc-ops{grid-template-columns:repeat(2,max-content); column-gap:1.6em}
 /* las opciones que son una fracción o un número, las cinco en fila: dos columnas de fracciones no entran */
-body[data-solo="1"] :is(#mc-N3,#mc-N4,#mc-N5,#mc-N7,#mc-N9,#mc-N10,#mc-N12,#mc-N13,#mc-D2-I1,#mc-D2-I3,#mc-D2-F2) .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:1.1em}
-body[data-solo="1"] :is(#mc-N11,#mc-N14,#mc-D2-F1) .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.1em}
+body[data-solo="1"] :is(#mc-D1-I3,#mc-D1-I4,#mc-D1-F2,#mc-D1-F5,#mc-D2-I1,#mc-D2-I3,#mc-D2-F2) .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:1.1em}
+body[data-solo="1"] :is(#mc-D1-I2,#mc-D1-F6,#mc-D1-I5,#mc-D1-F1,#mc-D1-I6,#mc-D1-F3,#mc-D2-F1) .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.1em}
+body[data-solo="1"] :is(#mc-D1-I1,#mc-D1-F4) .mc-ops{grid-template-columns:repeat(2,max-content); column-gap:1.1em}
+/* los autodiagnósticos: tres por hoja, las tres en fila */
+@media (min-width:701px){ body[data-solo="1"] .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body[data-solo="1"] .envoltura:has(.diagnostico-diapo.activa){max-width:none}
+/* la entrada, a lo ancho y sin la lista de temas (está en la barra) */
+body[data-solo="1"] .envoltura:has(.intro.activa){max-width:none}
+body[data-solo="1"] #recorrido{display:none}
 .a-lamina{margin:.6em 0 0; font-family:var(--sans)}
-/* los 40 ejercicios: de qué ejercicio salen, sus afirmaciones, sus expresiones y qué ideas usan */
+/* los ejercicios: de qué ejercicio salen, sus afirmaciones y sus expresiones */
 .fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
   letter-spacing:.04em; color:var(--lapiz)}
 body[data-solo="1"] .fuente{font-size:.45em}
@@ -48,13 +38,15 @@ body[data-solo="1"] .fuente{font-size:.45em}
 .expr{display:block; margin:.35em 0; text-align:center; line-height:1.2}
 .expr .fr{font-size:1em}
 .indice{font-size:.6em; margin-right:-.35em; vertical-align:.9em}
-.usa{display:inline-block; margin-left:.6em; padding:.05em .5em; border:1px solid var(--linea-fuerte); border-radius:6px;
-  font-family:var(--sans); font-size:.68em; font-weight:600; color:var(--lapiz); vertical-align:middle}
-.problema-diapo .mc-ops{grid-template-columns:repeat(5,max-content); column-gap:2.2em}
-:is(#mc-P-3,#mc-P-8,#mc-P-16) .mc-ops{grid-template-columns:repeat(2,max-content) !important}
-:is(#mc-P-6,#mc-P-15,#mc-P-18,#mc-P-21,#mc-P-38,#mc-P-40) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+/* las columnas de las opciones de los ejercicios las elige Pizarra.columnas(), por el largo */
 /* los de enunciado más largo, con la letra un poco más chica */
-body[data-solo="1"] :is(#prob-P-14,#prob-P-21,#prob-P-3) .mc-enun{font-size:1.25em; line-height:1.3}
+body[data-solo="1"] :is(#prob-P-14,#prob-P-21,#prob-P-3,#prob-P-8,#prob-P-18,#prob-P-38,#prob-P-40) .mc-enun{font-size:1.25em; line-height:1.3}
+/* los de opciones largas, con las opciones un poco más chicas: con la barra de los dos niveles no entraban */
+body[data-solo="1"] :is(#prob-P-21,#prob-P-18,#prob-P-38,#prob-P-40,#prob-P-8,#prob-P-14,#prob-E41-9) .mc-ops{font-size:1.1em; row-gap:2px}
+body[data-solo="1"] #prob-P-14 .mc-enun{font-size:1.15em}
+/* el 4.1-9: la expresión es alta; sus opciones, en dos columnas, entran en tres renglones */
+body[data-solo="1"] #mc-E41-9 .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.6em}
+body[data-solo="1"] #mc-E41-9 .mc-ops li{white-space:normal}
 body[data-solo="1"] :is(#prob-P-14,#prob-P-3) .afirm{margin:.15em 0 .2em 1em}
 /* la entrada: una tarjeta por nivel, cada una lleva al comienzo del suyo */
 .niveles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; margin:.6em 0}
@@ -93,11 +85,8 @@ body[data-solo="1"] #prob-Cu-2 :is(.expr,.afirm){margin-block:.15em}
   .reglas td{display:block; padding:0 0 .3em}
   .reglas tr + tr td{border-top:0}
   .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
-  .ideas{grid-template-columns:minmax(0,1fr)}
   .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-  :is(#mc-N1,#mc-N6,#mc-D2-I2,#mc-D2-F3) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
-  .problema-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
-  :is(#mc-P-6,#mc-P-15,#mc-P-18,#mc-P-21,#mc-P-38,#mc-P-40) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  :is(#mc-D2-I2,#mc-D2-F3) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
   .expr{max-width:100%; overflow-x:auto}
   .mc-grilla, .mc, .mc-enun{min-width:0; max-width:100%}
 }
@@ -135,8 +124,8 @@ body[data-solo="1"] #prob-Cu-2 :is(.expr,.afirm){margin-block:.15em}
     <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidad 5 · ejercicios por niveles</p>
     <h2>Elegí tu nivel</h2>
     <div class="niveles">
-      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Las ideas de base: un autodiagnóstico de 14 ítems
-        y los 40 ejercicios de Matemáticas esenciales.</span><i>Empezá acá si es la primera vez que ves fracciones.</i></a>
+      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Las ideas de base: los 40 ejercicios de
+        Matemáticas esenciales en 6 categorías, con su autodiagnóstico inicial y final (6 ítems cada uno).</span><i>Empezá acá si es la primera vez que ves fracciones.</i></a>
       <a class="nivel" href="#d-portada-n2"><b>Nivel 2</b><span>Los 5 ejercicios del material del Poli que no están en
         el nivel 1, en 3 categorías, con su autodiagnóstico inicial y final.</span><i>Pasá directo si el nivel 1 ya te sale.</i></a>
       <span class="nivel por-venir"><b>Nivel 3</b><span>Por venir.</span></span>
@@ -185,182 +174,316 @@ const IDEAS = [
   { n:14, nombre:'Leer qué se pide', item:'N14', ejs:[2, 5, 7, 8, 14, 17, 18, 19, 23, 27, 28, 29, 33, 36, 37, 38, 39, 40] },
 ];
 
-/* ── el diagnóstico: un ítem por idea ──
-   Propios y con números chicos; cada opción incorrecta sale de un error típico
-   de esa idea, y el error arma la clave de las Notas. Todo se recalcula en el
-   verificador. */
-const DIAGNOSTICO = {
-  clave:true, porHoja:5,
-  consigna:'Respondan en papel, solos: el código del ítem y la letra. Cada pregunta mide una sola idea.',
-  notas:`<p><b>El diagnóstico de prerrequisitos.</b> No es el de categorías de la clase de
-      ejercicios: cada ítem mide una sola idea, aislada, de las que hay detrás de los 40
-      ejercicios de Matemáticas esenciales. Si un alumno falla un ejercicio grande, el ítem dice
-      qué idea se le cayó. Que lo hagan solos y en papel, y <b>juntar las hojas antes de «Ver
-      clave»</b>.</p>
-    <p><b>Si falla un ítem, estos ejercicios se le van a trabar:</b></p>
-    <ul>${IDEAS.map(i => `<li><b>${i.item}</b>, ${i.nombre}: ${i.ejs.join(', ')}.</li>`).join('')}</ul>
-    <p>Cada incorrecta sale de un error distinto (en la clave de abajo): la letra que eligieron
-      dice qué confundieron.</p>`,
+/* ══════════════ NIVEL 1: los 40 de Matemáticas esenciales ══════════════
+   Las seis categorías, sus colores y sus ejercicios están en fracciones-niveles.js
+   (CATS1; los lee también la lámina). Acá, lo que se proyecta: los dos
+   autodiagnósticos, la portada, el mapa, la idea de cada categoría y las Notas. */
+const CAT1 = CATS1.categorias;
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+const ideasDe = n => IDEAS.filter(i => i.ejs.includes(n)).map(i => i.n);
+/* los ejercicios que se traban si falla una categoría: todos los que usan alguna de sus
+   ideas en la matriz, no solo los de su grupo */
+const trabaDe = c => [...new Set(IDEAS.filter(i => c.ideas.includes(i.n)).flatMap(i => i.ejs))].sort((a, b) => a - b);
+
+/* ── los autodiagnósticos: un ítem por categoría ──
+   Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico,
+   y el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los
+   mismos errores que su par, con otros números, en otro orden. Todo se recalcula en
+   el verificador. */
+const DIAG_N1 = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico inicial', tras:'portada-n1',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Seis ítems, uno por categoría, de dos minutos como máximo cada uno. El que falla uno
+      empieza por esa categoría; el que acierta los seis puede pasar al nivel 2. Que lo hagan
+      solos y en papel, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <ul>${CAT1.map(c => `<li><b>D1-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ejercicios ${c.nums.join(', ')}.</li>`).join('')}</ul>
+    <p>Son seis de los catorce de antes: el I1 es el N2, el I2 el N3, el I3 el N5, el I4 el N8, el
+      I5 el N9 y el I6 el N11. Los catorce están en las Notas de cada categoría.</p>`,
   items:[
-    { cod:'N1', tema:'ideas', enun:'De las afirmaciones siguientes, la verdadera es:', opciones:[
+    { cod:'D1-I1', enun:`A los dos términos de ${Q(3, 5)} se les suma 1. La fracción que resulta es:`, opciones:[
+      { t:`mayor que ${Q(3, 5)}`, ok:true },
+      { t:`menor que ${Q(3, 5)}`, error:'creyó que sumar a los dos términos la achica' },
+      { t:`igual a ${Q(3, 5)}`, error:'creyó que sumar lo mismo no la cambia, como multiplicar' },
+      { t:`${Q(4, 5)}`, error:'le sumó solo al numerador' },
+      { t:`${Q(3, 6)}`, error:'le sumó solo al denominador' } ] },
+    { cod:'D1-I2', enun:'La fracción generatriz de 0,2555… es:', opciones:[
+      { t:`${Q(25, 99)}`, error:'lo tomó como periódico puro de período 25' },
+      { t:`${Q(255, 900)}`, error:'no restó la parte no periódica' },
+      { t:`${Q(23, 90)}`, ok:true },
+      { t:`${Q(23, 99)}`, error:'restó bien y puso 99, como en el puro' },
+      { t:`${Q(5, 9)}`, error:'tomó solo el período' } ] },
+    { cod:'D1-I3', enun:`${Q(2, 3)} ÷ 2 × ${Q(3, 5)} es igual a:`, opciones:[
+      { t:`${Q(5, 9)}`, error:'hizo primero la multiplicación' },
+      { t:`${Q(4, 5)}`, error:'multiplicó por 2 en vez de dividir' },
+      { t:`${Q(9, 5)}`, error:'dividió al revés: 2 entre la fracción' },
+      { t:`${Q(2, 5)}`, error:'dividió por 2 los dos términos' },
+      { t:`${Q(1, 5)}`, ok:true } ] },
+    { cod:'D1-I4', enun:`En un club, ${Q(1, 3)} de los chicos juega al fútbol, ${Q(1, 4)} al vóley y los 10 restantes al básquet. ¿Cuántos chicos tiene el club?`, opciones:[
+      { t:'24', ok:true },
+      { t:'14', error:'sumó 1/3 + 1/4 como 2/7' },
+      { t:'120', error:'tomó los 10 como la doceava parte' },
+      { t:'15', error:'se olvidó del 1/4' },
+      { t:'8', error:'dio los que juegan al fútbol' } ] },
+    { cod:'D1-I5', enun:`Vendí ${Q(1, 6)} de las entradas y después ${Q(2, 5)} de las que quedaban. ¿Qué fracción de las entradas queda?`, opciones:[
+      { t:`${Q(13, 30)}`, error:'tomó el 2/5 del total, no de lo que quedaba' },
+      { t:`${Q(1, 15)}`, error:'multiplicó las fracciones vendidas' },
+      { t:`${Q(1, 2)}`, ok:true },
+      { t:`${Q(17, 30)}`, error:'sumó las fracciones vendidas: dio lo vendido' },
+      { t:`${Q(1, 3)}`, error:'dio lo vendido la segunda vez' } ] },
+    { cod:'D1-I6', enun:`Lo de Beto es los ${Q(2, 7)} de lo de Ana, y entre los dos tienen ₲ 63.000. ¿Cuánto tiene Beto?`, opciones:[
+      { t:'₲ 49.000', error:'dio lo de Ana' },
+      { t:'₲ 14.000', ok:true },
+      { t:'₲ 18.000', error:'tomó los 2/7 del total, no de lo de Ana' },
+      { t:'₲ 9.000', error:'dividió el total por 7' },
+      { t:'₲ 45.000', error:'le restó al total sus 2/7' } ] },
+  ],
+};
+const DIAG_N1_FINAL = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico final',
+  consigna:'Ahora, los seis de salida. Respondan en papel, solos, igual que al empezar.',
+  notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    F1 es el par del I5, F2 del I3, F3 del I6, F4 del I1, F5 del I4 y F6 del I2.</p>`,
+  items:[
+    { cod:'D1-F1', par:'D1-I5', enun:`Vendí ${Q(1, 5)} de las entradas y después ${Q(1, 4)} de las que quedaban. ¿Qué fracción de las entradas queda?`, opciones:[
+      { t:`${Q(11, 20)}`, error:'tomó el 1/4 del total, no de lo que quedaba' },
+      { t:`${Q(1, 20)}`, error:'multiplicó las fracciones vendidas' },
+      { t:`${Q(9, 20)}`, error:'sumó las fracciones vendidas: dio lo vendido' },
+      { t:`${Q(3, 5)}`, ok:true },
+      { t:`${Q(1, 5)}`, error:'dio lo vendido la segunda vez' } ] },
+    { cod:'D1-F2', par:'D1-I3', enun:`${Q(3, 4)} ÷ 3 × ${Q(2, 5)} es igual a:`, opciones:[
+      { t:`${Q(5, 8)}`, error:'hizo primero la multiplicación' },
+      { t:`${Q(1, 10)}`, ok:true },
+      { t:`${Q(9, 10)}`, error:'multiplicó por 3 en vez de dividir' },
+      { t:`${Q(8, 5)}`, error:'dividió al revés: 3 entre la fracción' },
+      { t:`${Q(3, 10)}`, error:'dividió por 3 los dos términos' } ] },
+    { cod:'D1-F3', par:'D1-I6', enun:`Lo de Beto es los ${Q(3, 5)} de lo de Ana, y entre los dos tienen ₲ 40.000. ¿Cuánto tiene Beto?`, opciones:[
+      { t:'₲ 25.000', error:'dio lo de Ana' },
+      { t:'₲ 24.000', error:'tomó los 3/5 del total, no de lo de Ana' },
+      { t:'₲ 8.000', error:'dividió el total por 5' },
+      { t:'₲ 16.000', error:'le restó al total sus 3/5' },
+      { t:'₲ 15.000', ok:true } ] },
+    { cod:'D1-F4', par:'D1-I1', enun:`A los dos términos de ${Q(2, 7)} se les suma 2. La fracción que resulta es:`, opciones:[
+      { t:`${Q(4, 7)}`, error:'le sumó solo al numerador' },
+      { t:`menor que ${Q(2, 7)}`, error:'creyó que sumar a los dos términos la achica' },
+      { t:`${Q(2, 9)}`, error:'le sumó solo al denominador' },
+      { t:`mayor que ${Q(2, 7)}`, ok:true },
+      { t:`igual a ${Q(2, 7)}`, error:'creyó que sumar lo mismo no la cambia, como multiplicar' } ] },
+    { cod:'D1-F5', par:'D1-I4', enun:`En un club, ${Q(1, 2)} de los chicos juega al fútbol, ${Q(1, 5)} al vóley y los 15 restantes al básquet. ¿Cuántos chicos tiene el club?`, opciones:[
+      { t:'21', error:'sumó 1/2 + 1/5 como 2/7' },
+      { t:'150', error:'tomó los 15 como la décima parte' },
+      { t:'50', ok:true },
+      { t:'30', error:'se olvidó del 1/5' },
+      { t:'25', error:'dio los que juegan al fútbol' } ] },
+    { cod:'D1-F6', par:'D1-I2', enun:'La fracción generatriz de 0,3444… es:', opciones:[
+      { t:`${Q(34, 99)}`, error:'lo tomó como periódico puro de período 34' },
+      { t:`${Q(31, 90)}`, ok:true },
+      { t:`${Q(344, 900)}`, error:'no restó la parte no periódica' },
+      { t:`${Q(31, 99)}`, error:'restó bien y puso 99, como en el puro' },
+      { t:`${Q(4, 9)}`, error:'tomó solo el período' } ] },
+  ],
+};
+
+/* ── los catorce ítems de antes, uno por idea ──
+   Ya no se proyectan: van a las Notas de su categoría, con su clave, para usarlos a
+   mano si hace falta saber qué idea exacta se cayó. Los controla el verificador. */
+const ITEMS_IDEAS = [
+    { cod:'N1', enun:'De las afirmaciones siguientes, la verdadera es:', opciones:[
       { t:`${Q(3, 7)} es impropia.`, error:'confundió propia con impropia' },
       { t:`2${Q(1, 3)} es igual a 2 · ${Q(1, 3)}.`, error:'creyó que el número mixto es un producto' },
       { t:`${Q(6, 9)} es irreducible.`, error:'no buscó un divisor común' },
       { t:`${Q(7, 4)} es impropia.`, ok:true },
       { t:`${Q(5, 5)} es propia.`, error:'creyó que propia incluye los términos iguales' },
     ] },
-    { cod:'N2', tema:'ideas', enun:`A los dos términos de ${Q(3, 5)} se les suma 1. La fracción que resulta es:`, opciones:[
+    { cod:'N2', enun:`A los dos términos de ${Q(3, 5)} se les suma 1. La fracción que resulta es:`, opciones:[
       { t:`mayor que ${Q(3, 5)}`, ok:true },
       { t:`menor que ${Q(3, 5)}`, error:'creyó que sumar a los dos términos la achica' },
       { t:`igual a ${Q(3, 5)}`, error:'creyó que sumar lo mismo no la cambia, como multiplicar' },
       { t:`${Q(4, 5)}`, error:'le sumó solo al numerador' },
       { t:`${Q(3, 6)}`, error:'le sumó solo al denominador' },
     ] },
-    { cod:'N3', tema:'ideas', enun:'La fracción generatriz de 0,2555… es:', opciones:[
+    { cod:'N3', enun:'La fracción generatriz de 0,2555… es:', opciones:[
       { t:`${Q(25, 99)}`, error:'lo tomó como periódico puro de período 25' },
       { t:`${Q(255, 900)}`, error:'no restó la parte no periódica' },
       { t:`${Q(23, 90)}`, ok:true },
       { t:`${Q(23, 99)}`, error:'restó bien y puso 99, como en el puro' },
       { t:`${Q(5, 9)}`, error:'tomó solo el período' },
     ] },
-    { cod:'N4', tema:'ideas', enun:`(${Q(4, 9)})<sup>−1/2</sup> es igual a:`, opciones:[
+    { cod:'N4', enun:`(${Q(4, 9)})<sup>−1/2</sup> es igual a:`, opciones:[
       { t:`${Q(2, 3)}`, error:'sacó la raíz y no invirtió' },
       { t:`${Q(3, 2)}`, ok:true },
       { t:`−${Q(2, 3)}`, error:'tomó el exponente negativo como un signo menos' },
       { t:`${Q(9, 4)}`, error:'invirtió y no sacó la raíz' },
       { t:`−${Q(2, 9)}`, error:'multiplicó la base por el exponente' },
     ] },
-    { cod:'N5', tema:'ideas', enun:`${Q(2, 3)} ÷ 2 × ${Q(3, 5)} es igual a:`, opciones:[
+    { cod:'N5', enun:`${Q(2, 3)} ÷ 2 × ${Q(3, 5)} es igual a:`, opciones:[
       { t:`${Q(5, 9)}`, error:'hizo primero la multiplicación' },
       { t:`${Q(4, 5)}`, error:'multiplicó por 2 en vez de dividir' },
       { t:`${Q(9, 5)}`, error:'dividió al revés: 2 entre la fracción' },
       { t:`${Q(2, 5)}`, error:'dividió por 2 los dos términos' },
       { t:`${Q(1, 5)}`, ok:true },
     ] },
-    { cod:'N6', tema:'ideas', enun:`${Q(7, 12)}, escrita como decimal, es:`, opciones:[
+    { cod:'N6', enun:`${Q(7, 12)}, escrita como decimal, es:`, opciones:[
       { t:'exacta', error:'miró solo el 2 del denominador' },
       { t:'periódica pura', error:'miró solo el 3' },
       { t:'mixta, con 1 cifra no periódica', error:'no miró el exponente del 2' },
       { t:'mixta, con 2 cifras no periódicas', ok:true },
       { t:'irracional', error:'creyó que un decimal que no termina no es una fracción' },
     ] },
-    { cod:'N7', tema:'ideas', enun:`Los ${Q(2, 3)} de los ${Q(3, 4)} de 60 son:`, opciones:[
+    { cod:'N7', enun:`Los ${Q(2, 3)} de los ${Q(3, 4)} de 60 son:`, opciones:[
       { t:'85', error:'sumó las fracciones' },
       { t:'30', ok:true },
       { t:'45', error:'hizo solo los 3/4' },
       { t:'40', error:'hizo solo los 2/3' },
       { t:'5', error:'restó las fracciones' },
     ] },
-    { cod:'N8', tema:'ideas', enun:`En un club, ${Q(1, 3)} de los chicos juega al fútbol, ${Q(1, 4)} al vóley y los 10 restantes al básquet. ¿Cuántos chicos tiene el club?`, opciones:[
+    { cod:'N8', enun:`En un club, ${Q(1, 3)} de los chicos juega al fútbol, ${Q(1, 4)} al vóley y los 10 restantes al básquet. ¿Cuántos chicos tiene el club?`, opciones:[
       { t:'24', ok:true },
       { t:'14', error:'sumó 1/3 + 1/4 como 2/7' },
       { t:'120', error:'tomó los 10 como la doceava parte' },
       { t:'15', error:'se olvidó del 1/4' },
       { t:'8', error:'dio los que juegan al fútbol' },
     ] },
-    { cod:'N9', tema:'ideas', enun:`Vendí ${Q(1, 6)} de las entradas y después ${Q(2, 5)} de las que quedaban. ¿Qué fracción de las entradas queda?`, opciones:[
+    { cod:'N9', enun:`Vendí ${Q(1, 6)} de las entradas y después ${Q(2, 5)} de las que quedaban. ¿Qué fracción de las entradas queda?`, opciones:[
       { t:`${Q(13, 30)}`, error:'tomó el 2/5 del total, no de lo que quedaba' },
       { t:`${Q(1, 15)}`, error:'multiplicó las fracciones vendidas' },
       { t:`${Q(1, 2)}`, ok:true },
       { t:`${Q(17, 30)}`, error:'sumó las fracciones vendidas: dio lo vendido' },
       { t:`${Q(1, 3)}`, error:'dio lo vendido la segunda vez' },
     ] },
-    { cod:'N10', tema:'ideas', enun:'Pensé un número, le resté 4, multipliqué el resultado por 2 y obtuve 18. ¿Qué número pensé?', opciones:[
+    { cod:'N10', enun:'Pensé un número, le resté 4, multipliqué el resultado por 2 y obtuve 18. ¿Qué número pensé?', opciones:[
       { t:'5', error:'deshizo la resta restando' },
       { t:'11', error:'deshizo los pasos en el orden de ida' },
       { t:'40', error:'deshizo la multiplicación multiplicando' },
       { t:'9', error:'se olvidó de deshacer la resta' },
       { t:'13', ok:true },
     ] },
-    { cod:'N11', tema:'ideas', enun:`Lo de Beto es los ${Q(2, 7)} de lo de Ana, y entre los dos tienen ₲ 63.000. ¿Cuánto tiene Beto?`, opciones:[
+    { cod:'N11', enun:`Lo de Beto es los ${Q(2, 7)} de lo de Ana, y entre los dos tienen ₲ 63.000. ¿Cuánto tiene Beto?`, opciones:[
       { t:'₲ 49.000', error:'dio lo de Ana' },
       { t:'₲ 14.000', ok:true },
       { t:'₲ 18.000', error:'tomó los 2/7 del total, no de lo de Ana' },
       { t:'₲ 9.000', error:'dividió el total por 7' },
       { t:'₲ 45.000', error:'le restó al total sus 2/7' },
     ] },
-    { cod:'N12', tema:'ideas', enun:'En una caja hay 20 monedas de ₲ 500 y de ₲ 1.000, que suman ₲ 14.000. ¿Cuántas son de ₲ 1.000?', opciones:[
+    { cod:'N12', enun:'En una caja hay 20 monedas de ₲ 500 y de ₲ 1.000, que suman ₲ 14.000. ¿Cuántas son de ₲ 1.000?', opciones:[
       { t:'12', error:'dio las de ₲ 500' },
       { t:'14', error:'dividió el total por 1.000' },
       { t:'28', error:'dividió el total por 500' },
       { t:'8', ok:true },
       { t:'10', error:'repartió las monedas por la mitad' },
     ] },
-    { cod:'N13', tema:'ideas', enun:'«Un tercio más que 60» es:', opciones:[
+    { cod:'N13', enun:'«Un tercio más que 60» es:', opciones:[
       { t:'80', ok:true },
       { t:'20', error:'tomó un tercio de 60' },
       { t:`60${Q(1, 3)}`, error:'le sumó 1/3 al número' },
       { t:'40', error:'restó un tercio' },
       { t:'180', error:'multiplicó por 3' },
     ] },
-    { cod:'N14', tema:'ideas', enun:`Un tanque lleno tiene 120 L. Se sacan los ${Q(3, 5)}. ¿Cuántos litros quedan?`, opciones:[
+    { cod:'N14', enun:`Un tanque lleno tiene 120 L. Se sacan los ${Q(3, 5)}. ¿Cuántos litros quedan?`, opciones:[
       { t:'72 L', error:'dio lo que se sacó' },
       { t:'120 L', error:'dio el total' },
       { t:'48 L', ok:true },
       { t:`${Q(2, 5)}`, error:'dio la fracción que queda, no los litros' },
       { t:'200 L', error:'dividió por 3/5' },
     ] },
-  ],
-};
+];
+const claveVieja = it => `<li><b>${it.cod}</b> (idea ${it.cod.slice(1)}, ${IDEAS[+it.cod.slice(1) - 1].nombre.toLowerCase()}). ${it.enun} ` +
+  it.opciones.map((o, k) => `${'ABCDE'[k]}) ${o.t}${o.ok ? ' <b>(la correcta)</b>' : ` (${o.error})`}`).join('; ') + '.</li>';
 
 const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
   `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const muestra = c => `<span class="pinta" style="--cat:${c.color}"></span>`;
 
-/* después del diagnóstico, el mapa: cada idea con su ítem y sus ejercicios */
-const tarjetas = IDEAS.map(i => `<div class="idea"><div class="idea-cab"><span class="idea-nom"><b>${i.n}</b>${i.nombre}</span>` +
-  `<span class="idea-item">${i.item}</span></div><div class="idea-ejs">${i.ejs.map(n => `<span>${n}</span>`).join('')}</div></div>`).join('');
-
-/* ── los 40 ejercicios, uno por diapositiva, en el orden de Matemáticas esenciales ──
-   Salen de fracciones-niveles.js; el título es el número y las ideas que usa. */
-const ideasDe = n => IDEAS.filter(i => i.ejs.includes(n)).map(i => i.n);
-const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
-const EJERCICIOS = NIVEL1.map(e => {
-  const ids = ideasDe(e.n);
-  return { ...e, titulo:`Ejercicio ${e.n}<span class="usa">${ids.length > 1 ? 'Ideas' : 'Idea'} ${yLista(ids)}</span>` };
-});
-const notaDe = e => {
-  const resp = e.sinClave ? `conceptual, sin clave en pantalla: la <b>${e.conceptual}</b>. ${e.res}`
-    : `la <b>${e.letra}</b>. ${e.res}`;
-  return `<li><b>${e.n}</b> · ${e.titulo}${e.poli ? ` (en el Poli, ${FRAC_POR_COD[e.poli].ref})` : ''}; ideas ${yLista(ideasDe(e.n))}: ${resp}` +
-    `${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol></li>`;
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta */
+const IDEAS_N1 = {
+  leer:{ pregunta:`Si a ${Q(1, 2)} se le suma 1 arriba y abajo, ¿queda igual?`,
+    html:reglas(['Propia', 'el numerador es menor que el denominador: es menor que 1'],
+                ['Impropia', 'el numerador es mayor o igual: es 1 o más'],
+                ['Irreducible', 'sin divisores comunes: se divide por el MCD'],
+                ['Multiplicar los dos términos', 'no la cambia: da una equivalente'],
+                ['Sumar a los dos términos', 'la acerca a 1: una propia sube, una impropia baja']),
+    revela:`No: queda ${Q(2, 3)}, que es mayor. Sumar lo mismo a los dos términos la acerca a 1; multiplicar no la cambia.` },
+  generatriz:{ pregunta:'¿Qué fracción es 0,1666…?',
+    html:reglas(['Periódico puro', `0,1515… = ${Q(15, 99)}`], ['Periódico mixto', `0,2555… = ${Q('25 − 2', 90)}`],
+                ['Solo 2 y 5 abajo', 'decimal exacto'], ['Ni 2 ni 5', 'periódico puro'],
+                ['Las dos cosas', 'periódico mixto: tantas cifras no periódicas como el mayor exponente del 2 o del 5']),
+    revela:`${Q('16 − 1', 90)} = ${Q(15, 90)} = ${Q(1, 6)}.` },
+  operar:{ pregunta:`¿Cuánto es ${Q(1, 2)} ÷ 2 × 4?`,
+    html:reglas(['El orden', 'potencias y raíces; después × y ÷ de izquierda a derecha; al final + y −'],
+                ['Exponente negativo', `invierte: (${Q(2, 3)})<sup>−1</sup> = ${Q(3, 2)}`],
+                ['Exponente fraccionario', 'es una raíz: 9<sup>1/2</sup> = √9 = 3'],
+                ['Un decimal periódico', 'primero se pasa a fracción']),
+    revela:`De izquierda a derecha: ${Q(1, 2)} ÷ 2 = ${Q(1, 4)}, y ${Q(1, 4)} × 4 = 1. No es ${Q(1, 16)}.` },
+  total:{ pregunta:`${Q(1, 2)} de una clase viene en colectivo y ${Q(1, 3)} a pie. ¿Qué fracción viene de otra forma?`,
+    html:reglas(['«De»', `los ${Q(2, 3)} de 60 = ${Q(2, 3)} · 60 = 40`], ['Fracción de una fracción', 'se multiplican'],
+                ['Partes de un mismo total', 'se suman, y lo que falta para 1 es el resto'],
+                ['Del resto al total', `si el resto es ${Q(1, 6)} y son 5, el total es 30`]),
+    revela:`1 − (${Q(1, 2)} + ${Q(1, 3)}) = 1 − ${Q(5, 6)} = ${Q(1, 6)}.` },
+  queda:{ pregunta:`Gasto ${Q(1, 4)} de mi plata y después ${Q(1, 3)} de lo que me queda. ¿Qué fracción me queda?`,
+    html:reglas(['Lo que queda', `1 − ${Q(1, 4)} = ${Q(3, 4)}`],
+                ['Una fracción de lo que queda', 'se multiplica lo que queda por lo que queda'],
+                ['Hacia atrás', 'desde el final, cada paso al revés: + con −, × con ÷'],
+                ['El total', `si queda ${Q(1, 2)} y son 10, eran 20`]),
+    revela:`${Q(3, 4)} · ${Q(2, 3)} = ${Q(1, 2)}: me queda la mitad.` },
+  plantear:{ pregunta:'«Un tercio más que un número es 40.» ¿Cómo se escribe?',
+    html:reglas(['Una variable', 'x es lo que no se sabe; todo lo demás, a partir de x'],
+                ['Traducir', `«los ${Q(2, 7)} de lo de Ana» es ${Q(2, 7)} x`],
+                ['Dos incógnitas', 'dos frases, dos ecuaciones'],
+                ['Leer qué se pide', 'x puede no ser la respuesta: ¿lo de Ana o lo de Beto?']),
+    revela:`x + ${Q(1, 3)} x = 40, así que ${Q(4, 3)} x = 40 y x = 30.` },
 };
 
+/* las Notas de cada categoría: sus ideas de la matriz, los ítems de antes que las miden
+   y, por ejercicio, sus ideas, las tres pistas, la letra y la resolución */
+const notaDe = e => {
+  const resp = e.sinClave ? `conceptual, sin clave en pantalla: la <b>${e.conceptual}</b>. ${e.res}`
+    : `<b>${e.letra}</b>. ${e.res}`;
+  return `<h4>Ejercicio ${e.n} · ${e.titulo}</h4><p>${e.poli ? `En el Poli, ${FRAC_POR_COD[e.poli].ref}. ` : ''}Ideas de la matriz: ` +
+    `${yLista(ideasDe(e.n).map(i => `${i} (${IDEAS[i - 1].nombre.toLowerCase()})`))}.</p>` +
+    `<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol><p>Respuesta: ${resp}${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}</p>`;
+};
+const notasN1 = c => `<p>${c.idea}</p>
+    <p><b>Las ideas de la matriz</b> que junta esta categoría: ${yLista(c.ideas.map(i => `${i}, ${IDEAS[i - 1].nombre.toLowerCase()}`))}.
+      Si falla el D1-I${c.n}, se traban estos ejercicios: ${trabaDe(c).join(', ')}.</p>
+    <p><b>Los ítems de antes</b>, uno por idea, para saber cuál se cayó:</p>
+    <ul>${ITEMS_IDEAS.filter(it => c.ideas.includes(+it.cod.slice(1))).map(claveVieja).join('')}</ul>` +
+  c.ejercicios.map(notaDe).join('');
+
 const TEMAS = [{
-  id:'ideas', n:1, corto:'N1 · Las ideas', titulo:'¿Qué idea se cayó?', pag:'las ideas de fracciones y decimales',
-  diagnostico:{ ...DIAGNOSTICO, nombre:'Nivel 1 · Autodiagnóstico', tras:'portada-n1' },
-  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: las ideas de base',
-    pregunta:'¿Por dónde empiezo?',
-    enun:'<b>14 ideas</b> que hay debajo de los 40 ejercicios de fracciones de Matemáticas esenciales.',
-    figura:reglas(['Autodiagnóstico', '14 ítems cortos, uno por idea'], ['El mapa', 'cada idea, con los ejercicios que se traban si falla'],
-                  ['Los 40', 'uno por diapositiva, con las ideas que usa']),
-    revela:{ txt:'Por el autodiagnóstico: cada ítem que falla dice qué idea repasar antes de los ejercicios.' } },
-   { id:'ideas', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué idea se cayó?',
-    pregunta:'¿Qué ítems te salieron mal?',
-    html:`<p class="teoria-enun">Cada ítem mide una idea. Si fallaste uno, estos ejercicios se te van a trabar: repasá la idea antes de volver a ellos.</p><div class="ideas">${tarjetas}</div>` }],
+  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Nivel 1', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
+  diagnostico:DIAG_N1,
+  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: Matemáticas esenciales',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>Los 40 ejercicios</b> de fracciones de Matemáticas esenciales, en 6 categorías.',
+      figura:reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: seis ítems, uno por categoría. Cada categoría tiene su color; el que falla un ítem empieza por la categoría de ese color.' } },
+    { id:'mapa-n1', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
+      pregunta:'¿Qué ítems te salieron mal?',
+      html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría: estos ejercicios se te van a trabar.</p>` +
+        reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `<b>D1-I${c.n}</b> · ${trabaDe(c).join(', ')}`])) }],
   problemas:[],
   preguntas:[
-    { p:'Si fallé el N3, ¿tengo que dejar todos esos ejercicios?',
-      r:'No: repasá la generatriz del periódico mixto, que es la que más se traba. Después esos ejercicios salen.' },
-    { p:'¿Por qué el N14 es tan fácil?',
-      r:'Porque mide solo si leés qué se pide: el error es dar lo que se sacó, el total o la fracción.' } ],
+    { p:'Si fallé el D1-I2, ¿tengo que dejar todos esos ejercicios?',
+      r:'No: repasá la idea de la generatriz (la diapositiva azul), sobre todo la del periódico mixto. Después esos ejercicios salen.' },
+    { p:'¿Por qué los colores son los mismos que en el nivel 2?',
+      r:'Porque son las mismas ideas: leer una fracción, la generatriz y de lo que queda. El violeta, el rosa y el marrón son solo del nivel 1.' } ],
   notas:`<p>El mapa sale de la matriz de las 14 ideas: cada ejercicio de Matemáticas esenciales
-      con todas las ideas que usa, no solo la principal. La que más ejercicios traba es leer qué
-      se pide (18), y después plantear con una variable (9) y las potencias negativas y raíces (8).</p>`,
-}, {
-  id:'ejercitario', n:2, corto:'N1 · Los 40', titulo:'Los ejercicios de Matemáticas esenciales', pag:'los ejercicios de Matemáticas esenciales',
-  teoria:[],
-  problemas:EJERCICIOS,
-  preguntas:[
-    { p:'¿Por qué cada ejercicio dice qué ideas usa?',
-      r:'Para que, si se traba, sepas qué ítem del diagnóstico repasar: cada idea tiene el suyo.' },
-    { p:'¿0,24999… no es menos que 0,25?',
-      r:'No: es igual, como 0,999… es 1. Con la regla, (2499 − 24)/9900 = 1/4.' } ],
-  notas:`<p>Los 40 ejercicios propuestos de fracciones de Matemáticas esenciales, uno por diapositiva
-      y en su orden. Cada uno dice arriba qué ideas usa: si un alumno se traba, el ítem de esa idea
-      dice qué repasar. Los conceptuales (3, 6, 9, 15, 21 y 31) van sin clave, para resolverlos
-      entre todos. Los que también están en el material del Poli lo dicen en su fuente.</p>
-    <ul>${NIVEL1.map(notaDe).join('')}</ul>`,
-}];
+      con todas las ideas que usa. Por eso un ejercicio aparece en el mapa en varias categorías,
+      aunque en el recorrido vaya en una sola: la de la idea más avanzada que usa, sin contar las
+      de plantear, que van solo si no hay otra. Entre la generatriz y operar decide dónde se traba
+      el alumno: el 2, el 4, el 8, el 14 y el 16 giran alrededor del decimal y van a la generatriz;
+      el 1, el 5, el 7 y el 18, a operar. La que más ejercicios traba es Plantear, porque leer qué se
+      pide está en 18.</p>`,
+}, ...CAT1.map((c, i) => ({
+  id:'n1-' + c.id, n:2 + i, corto:'N1 · ' + c.corto, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined,
+  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`Nivel 1 · Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS_N1[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS_N1[c.id].html,
+    revela:{ txt:IDEAS_N1[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, num:String(e.n), titulo:`Ejercicio ${e.n}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' },
+    ...(c.id === 'generatriz' ? [{ p:'¿0,24999… no es menos que 0,25?', r:'No: es igual, como 0,999… es 1. Con la regla, (2499 − 24)/9900 = 1/4.' }] : [])],
+  notas:notasN1(c),
+}))];
 
 /* ══════════════ NIVEL 2: los del Poli que no están en el nivel 1 ══════════════
    Los 5 ejercicios en 3 categorías (fracciones-niveles.js), cada una con su color y
@@ -448,7 +571,8 @@ const notasN2 = c => `<p>${c.idea}</p>` + c.ejercicios.map(e => `<h4>${e.ref} ·
     <p>Respuesta: <b>${e.letra}</b>. ${e.res}</p>`).join('');
 
 TEMAS.push(...CAT2.map((c, i) => ({
-  id:'n2-' + c.id, n:3 + i, corto:'N2 · ' + c.corto, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  id:'n2-' + c.id, n:2 + CAT1.length + i, corto:'N2 · ' + c.corto, cortoNav:c.corto, color:c.color,
+  fila:i === 0 ? 'Nivel 2' : undefined, titulo:c.nombre, pag:c.nombre.toLowerCase(),
   diagnostico:i === 0 ? DIAG_N2 : undefined,
   diagnosticoFinal:i === CAT2.length - 1 ? DIAG_N2_FINAL : undefined,
   teoria:[...(i === 0 ? [{ id:'portada-n2', cajon:'estrategia', chip:'Nivel 2', titulo:'Nivel 2: lo que agrega el Poli',
@@ -473,9 +597,18 @@ const UNIDAD = {
       sigue con sus ejercicios; la entrada («Elegí tu nivel») lleva a cada uno, así que el que
       domina el nivel 1 entra directo al 2. El nivel 3 está por venir.</p>
     <p><b>Nivel 1</b>: los 40 ejercicios propuestos de fracciones de Matemáticas esenciales (págs. 80
-      a 88), con un autodiagnóstico de 14 ítems, uno por idea. 25 de los 40 están también en el
-      material del Poli (los ejercitarios 4.1 y 4.2 y el Cuestionario): van una sola vez, con las dos
-      fuentes. Todavía no tiene autodiagnóstico final.</p>
+      a 88), en 6 categorías con su color, como el nivel 2: Leer una fracción (naranja), La
+      generatriz (azul), Operar (violeta), Fracción de un total (rosa), De lo que queda (verde) y
+      Plantear (marrón). Las tres que están también en el nivel 2 llevan su color, para que el
+      alumno las reconozca al pasar de nivel. Autodiagnóstico inicial y final de 6 ítems, de dos
+      minutos cada uno; cada ejercicio se llama por su número. 25 de los 40 están también en el
+      material del Poli (los ejercitarios 4.1 y 4.2 y el Cuestionario): van una sola vez, con las
+      dos fuentes.</p>
+    <p><b>Las categorías salen de la matriz de 14 ideas</b> (cada ejercicio con todas las ideas
+      que usa). Cada ejercicio va a la categoría de la idea más avanzada que usa, sin contar las de
+      plantear, que van solo si no hay otra; entre la generatriz y operar, el 2, el 4, el 8, el 14
+      y el 16 van a la generatriz. Las 14 ideas, con los ítems de antes (uno por idea), siguen en
+      las Notas de cada categoría y de cada ejercicio.</p>
     <p><b>Nivel 2</b>: los 5 del material del Poli que no están en Matemáticas esenciales (4.1-1,
       4.1-9, 4.2-9, Cu-2 y Cu-7), en las categorías de la clase de ejercicios del Poli, cada una
       con su color y sus ejercicios en el orden de sus números. Autodiagnóstico de 3 ítems al
@@ -496,9 +629,10 @@ const UNIDAD = {
 };
 
 Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+Pizarra.columnas();
 
-/* el color de cada categoría del nivel 2: sus ejercicios, su idea y el ítem del
-   autodiagnóstico que la mide (el Ik es de la categoría k; el F, la de su par) */
+/* el color de cada categoría (de fracciones-niveles.js): sus ejercicios, su idea y el
+   ítem del autodiagnóstico que la mide (el Ik es de la categoría k; el F, la de su par) */
 const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
 CAT2.forEach(c => {
   c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
@@ -506,6 +640,12 @@ CAT2.forEach(c => {
 });
 [...DIAG_N2.items, ...DIAG_N2_FINAL.items].forEach(it =>
   pinta(document.getElementById('mc-' + it.cod), CAT2[+(it.par || it.cod).slice(-1) - 1]));
+CAT1.forEach(c => {
+  c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+  pinta(document.getElementById('d-idea-n1-' + c.id), c);
+});
+[...DIAG_N1.items, ...DIAG_N1_FINAL.items].forEach(it =>
+  pinta(document.getElementById('mc-' + it.cod), CAT1[+(it.par || it.cod).slice(-1) - 1]));
 </script>
 <script src="../../assets/proyeccion.js" defer></script>
 <script src="../../assets/timer.js" defer></script>

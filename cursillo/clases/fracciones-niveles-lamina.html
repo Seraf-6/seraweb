@@ -82,14 +82,14 @@
   <header class="lam-cab">
     <p>Cursillo de ingreso · Aritmética y Álgebra · unidad 5</p>
     <h1>Fracciones y decimales por niveles: la lámina</h1>
-    <p class="lam-como">Cada nivel empieza en una hoja nueva. En el nivel 1 van los 40 ejercicios de
-      Matemáticas esenciales, en su orden. En el nivel 2, los ejercicios van por categoría: empezá por la
-      categoría del color del ítem que fallaste en el autodiagnóstico.</p>
+    <p class="lam-como">Cada nivel empieza en una hoja nueva. En los dos niveles los ejercicios van
+      por categoría: empezá por la categoría del color del ítem que fallaste en el autodiagnóstico.
+      Dentro de cada categoría, los ejercicios van en el orden de sus números.</p>
     <p><button class="lam-imprimir" type="button" onclick="print()">Imprimir la lámina</button></p>
   </header>
   <section class="lam-seccion">
     <h2 class="lam-nivel">Nivel 1 · Matemáticas esenciales</h2>
-    <p>Los 40 ejercicios propuestos de fracciones. Los que también están en el material del Poli lo dicen en su fuente.</p>
+    <p>Los 40 ejercicios propuestos de fracciones, en seis categorías. Los que también están en el material del Poli lo dicen en su fuente.</p>
     <div class="lam-cuerpo" id="nivel1"></div>
   </section>
   <section class="lam-seccion">
@@ -104,24 +104,26 @@
 <script src="fracciones-niveles.js"></script>
 <script>
 Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
-/* las de opciones largas, una por renglón */
-const LARGAS = ['P-6', 'P-15', 'P-18', 'P-21', 'P-38', 'P-40', 'E41-9'];
+/* las opciones largas (más de 45 letras, la misma regla que la clase) van una por renglón */
+const larga = e => e.opciones.some(o => o.t.replace(/<[^>]+>/g, '').length > 45);
 const tarjeta = (e, titulo) => `
     <article class="lam-ej">
       <h3>${titulo}</h3>
       <p class="lam-enun">${sombrero(e.enun)}</p>
-      <ol class="lam-ops${LARGAS.includes(e.cod) ? ' largas' : ''}">${e.opciones.map((o, k) =>
+      <ol class="lam-ops${larga(e) ? ' largas' : ''}">${e.opciones.map((o, k) =>
         `<li><b>${'ABCDE'[k]})</b> ${sombrero(o.t)}</li>`).join('')}</ol>
     </article>`;
-document.getElementById('nivel1').innerHTML = NIVEL1.map(e => tarjeta(e, `Ejercicio ${e.n}`)).join('');
-document.getElementById('nivel2').innerHTML = NIVEL2.categorias.map(c => `
+/* cada nivel por categoría, con su color y su idea; dentro, en el orden de los números */
+const bloqueCat = (c, titulo) => `
   <section class="lam-cat-bloque" style="--cat:${c.color}; --cat-fondo:${fondoCat(c.color)}">
     <div class="lam-cat">
       <h2>${c.n}. ${c.nombre}</h2>
       <p>${c.idea}</p>
     </div>
-    ${c.ejercicios.map(e => tarjeta(e, `Ejercicio ${e.ref}`)).join('')}
-  </section>`).join('');
+    ${c.ejercicios.map(e => tarjeta(e, titulo(e))).join('')}
+  </section>`;
+document.getElementById('nivel1').innerHTML = CATS1.categorias.map(c => bloqueCat(c, e => `Ejercicio ${e.n}`)).join('');
+document.getElementById('nivel2').innerHTML = NIVEL2.categorias.map(c => bloqueCat(c, e => `Ejercicio ${e.ref}`)).join('');
 </script>
 <script src="../../assets/timer.js" defer></script>
 </body>

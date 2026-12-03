@@ -60,7 +60,7 @@ h1{
   letter-spacing:.04em; text-transform:uppercase; font-variant-numeric:lining-nums; color:var(--lapiz)}
 body[data-solo="1"] .nav-fila-rot{font-size:.62em}
 /* la franja del color de la categoría, a la izquierda del botón */
-.chip-color{border-left:5px solid var(--chip-color)}
+.chip.chip-color{border-left:5px solid var(--chip-color)}
 /* los botones de arriba a la derecha no tapan los últimos temas (clase.js
    mide cuánto se pisan) */
 .nav{padding-right:calc(20px + var(--dock-tapa, 0px))}

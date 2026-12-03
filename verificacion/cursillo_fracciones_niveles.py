@@ -724,6 +724,127 @@ def _():
     return v, {'72 L': F(3, 5) * 120, '120 L': 120, '2/5': 1 - F(3, 5), '200 L': 120 / F(3, 5)}, (1 - F(3, 5)) * 120
 
 
+# ══════════════ los autodiagnósticos del nivel 1: un ítem por categoría ══════════════
+# Los iniciales son seis de los catorce de antes (N2, N3, N5, N8, N9 y N11); cada final
+# tiene los mismos errores que su par, con otros números.
+@item('D1-I1', 'leer', 'A los dos términos de 3/5 se les suma 1. La fracción que resulta es:', [
+    ('mayor que 3/5', None),
+    ('menor que 3/5', 'creyó que sumar a los dos términos la achica'),
+    ('igual a 3/5', 'creyó que sumar lo mismo no la cambia, como multiplicar'),
+    ('4/5', 'le sumó solo al numerador'),
+    ('3/6', 'le sumó solo al denominador')])
+def _():
+    g = F(3 + 1, 5 + 1)
+    d = Decimal(4) / 6 - Decimal(3) / 5
+    return [g > F(3, 5), g < F(3, 5), g == F(3, 5), g == F(4, 5), g == F(3, 6)], [d > 0, d < 0, d == 0, False, False]
+
+
+@item('D1-F4', 'leer', 'A los dos términos de 2/7 se les suma 2. La fracción que resulta es:', [
+    ('4/7', 'le sumó solo al numerador'),
+    ('menor que 2/7', 'creyó que sumar a los dos términos la achica'),
+    ('2/9', 'le sumó solo al denominador'),
+    ('mayor que 2/7', None),
+    ('igual a 2/7', 'creyó que sumar lo mismo no la cambia, como multiplicar')])
+def _():
+    g = F(2 + 2, 7 + 2)
+    d = Decimal(4) / 9 - Decimal(2) / 7
+    return [g == F(4, 7), g < F(2, 7), g == F(2, 9), g > F(2, 7), g == F(2, 7)], [False, d < 0, False, d > 0, d == 0]
+
+
+@item('D1-I2', 'generatriz', 'La fracción generatriz de 0,2555… es:', [
+    ('25/99', 'lo tomó como periódico puro de período 25'), ('255/900', 'no restó la parte no periódica'), ('23/90', None),
+    ('23/99', 'restó bien y puso 99, como en el puro'), ('5/9', 'tomó solo el período')])
+def _():
+    v = gen('0', '2', '5')
+    assert cerca(v, dec('0', '2', '5'))
+    return v, {'25/99': gen('0', '', '25'), '255/900': F(255, 900), '23/99': F(25 - 2, 99), '5/9': gen('0', '', '5')}
+
+
+@item('D1-F6', 'generatriz', 'La fracción generatriz de 0,3444… es:', [
+    ('34/99', 'lo tomó como periódico puro de período 34'), ('31/90', None), ('344/900', 'no restó la parte no periódica'),
+    ('31/99', 'restó bien y puso 99, como en el puro'), ('4/9', 'tomó solo el período')])
+def _():
+    v = gen('0', '3', '4')
+    assert cerca(v, dec('0', '3', '4'))
+    return v, {'34/99': gen('0', '', '34'), '344/900': F(344, 900), '31/99': F(34 - 3, 99), '4/9': gen('0', '', '4')}
+
+
+@item('D1-I3', 'operar', '2/3 ÷ 2 × 3/5 es igual a:', [
+    ('5/9', 'hizo primero la multiplicación'), ('4/5', 'multiplicó por 2 en vez de dividir'),
+    ('9/5', 'dividió al revés: 2 entre la fracción'), ('2/5', 'dividió por 2 los dos términos'), ('1/5', None)])
+def _():
+    v = F(2, 3) / 2 * F(3, 5)
+    assert cerca(v, Decimal(2) / 3 / 2 * Decimal(3) / 5)
+    return v, {'5/9': F(2, 3) / (2 * F(3, 5)), '4/5': F(2, 3) * 2 * F(3, 5), '9/5': 2 / F(2, 3) * F(3, 5), '2/5': F(2 // 2) / F(3, 2) * F(3, 5)}
+
+
+@item('D1-F2', 'operar', '3/4 ÷ 3 × 2/5 es igual a:', [
+    ('5/8', 'hizo primero la multiplicación'), ('1/10', None), ('9/10', 'multiplicó por 3 en vez de dividir'),
+    ('8/5', 'dividió al revés: 3 entre la fracción'), ('3/10', 'dividió por 3 los dos términos')])
+def _():
+    v = F(3, 4) / 3 * F(2, 5)
+    assert cerca(v, Decimal(3) / 4 / 3 * Decimal(2) / 5)
+    return v, {'5/8': F(3, 4) / (3 * F(2, 5)), '9/10': F(3, 4) * 3 * F(2, 5), '8/5': 3 / F(3, 4) * F(2, 5), '3/10': F(3 // 3) / F(4, 3) * F(2, 5)}
+
+
+@item('D1-I4', 'total', 'En un club, 1/3 de los chicos juega al fútbol, 1/4 al vóley y los 10 restantes al básquet. ¿Cuántos chicos tiene el club?', [
+    ('24', None), ('14', 'sumó 1/3 + 1/4 como 2/7'), ('120', 'tomó los 10 como la doceava parte'), ('15', 'se olvidó del 1/4'),
+    ('8', 'dio los que juegan al fútbol')])
+def _():
+    v = 10 / (1 - F(1, 3) - F(1, 4))
+    bruta = [k for k in range(1, 500) if k % 12 == 0 and k - k // 3 - k // 4 == 10]
+    return v, {'14': 10 / (1 - F(2, 7)), '120': 10 * 12, '15': 10 / (1 - F(1, 3)), '8': v / 3}, bruta[0]
+
+
+@item('D1-F5', 'total', 'En un club, 1/2 de los chicos juega al fútbol, 1/5 al vóley y los 15 restantes al básquet. ¿Cuántos chicos tiene el club?', [
+    ('21', 'sumó 1/2 + 1/5 como 2/7'), ('150', 'tomó los 15 como la décima parte'), ('50', None), ('30', 'se olvidó del 1/5'),
+    ('25', 'dio los que juegan al fútbol')])
+def _():
+    v = 15 / (1 - F(1, 2) - F(1, 5))
+    bruta = [k for k in range(1, 500) if k % 10 == 0 and k - k // 2 - k // 5 == 15]
+    return v, {'21': 15 / (1 - F(2, 7)), '150': 15 * 10, '30': 15 / (1 - F(1, 2)), '25': v / 2}, bruta[0]
+
+
+@item('D1-I5', 'queda', 'Vendí 1/6 de las entradas y después 2/5 de las que quedaban. ¿Qué fracción de las entradas queda?', [
+    ('13/30', 'tomó el 2/5 del total, no de lo que quedaba'), ('1/15', 'multiplicó las fracciones vendidas'), ('1/2', None),
+    ('17/30', 'sumó las fracciones vendidas: dio lo vendido'), ('1/3', 'dio lo vendido la segunda vez')])
+def _():
+    v = (1 - F(1, 6)) * (1 - F(2, 5))
+    quedan = 30 - 30 // 6
+    quedan -= quedan * 2 // 5
+    return v, {'13/30': 1 - F(1, 6) - F(2, 5), '1/15': F(1, 6) * F(2, 5), '17/30': F(1, 6) + F(2, 5), '1/3': (1 - F(1, 6)) * F(2, 5)}, F(quedan, 30)
+
+
+@item('D1-F1', 'queda', 'Vendí 1/5 de las entradas y después 1/4 de las que quedaban. ¿Qué fracción de las entradas queda?', [
+    ('11/20', 'tomó el 1/4 del total, no de lo que quedaba'), ('1/20', 'multiplicó las fracciones vendidas'),
+    ('9/20', 'sumó las fracciones vendidas: dio lo vendido'), ('3/5', None), ('1/5', 'dio lo vendido la segunda vez')])
+def _():
+    v = (1 - F(1, 5)) * (1 - F(1, 4))
+    quedan = 20 - 20 // 5                                            # con 20 entradas
+    quedan -= quedan // 4
+    return v, {'11/20': 1 - F(1, 5) - F(1, 4), '1/20': F(1, 5) * F(1, 4), '9/20': F(1, 5) + F(1, 4), '1/5': (1 - F(1, 5)) * F(1, 4)}, F(quedan, 20)
+
+
+@item('D1-I6', 'plantear', 'Lo de Beto es los 2/7 de lo de Ana, y entre los dos tienen ₲ 63.000. ¿Cuánto tiene Beto?', [
+    ('₲ 49.000', 'dio lo de Ana'), ('₲ 14.000', None), ('₲ 18.000', 'tomó los 2/7 del total, no de lo de Ana'),
+    ('₲ 9.000', 'dividió el total por 7'), ('₲ 45.000', 'le restó al total sus 2/7')])
+def _():
+    ana = 63000 / (1 + F(2, 7))
+    v = F(2, 7) * ana
+    bruta = [b for b in range(0, 63001, 1000) if b == F(2, 7) * (63000 - b)]
+    return v, {'₲ 49.000': ana, '₲ 18.000': F(2, 7) * 63000, '₲ 9.000': F(63000, 7), '₲ 45.000': 63000 - F(2, 7) * 63000}, bruta[0]
+
+
+@item('D1-F3', 'plantear', 'Lo de Beto es los 3/5 de lo de Ana, y entre los dos tienen ₲ 40.000. ¿Cuánto tiene Beto?', [
+    ('₲ 25.000', 'dio lo de Ana'), ('₲ 24.000', 'tomó los 3/5 del total, no de lo de Ana'), ('₲ 8.000', 'dividió el total por 5'),
+    ('₲ 16.000', 'le restó al total sus 3/5'), ('₲ 15.000', None)])
+def _():
+    ana = 40000 / (1 + F(3, 5))
+    v = F(3, 5) * ana
+    bruta = [b for b in range(0, 40001, 1000) if b == F(3, 5) * (40000 - b)]
+    return v, {'₲ 25.000': ana, '₲ 24.000': F(3, 5) * 40000, '₲ 8.000': F(40000, 5), '₲ 16.000': 40000 - F(3, 5) * 40000}, bruta[0]
+
+
 # ══════════════ el autodiagnóstico del nivel 2 ══════════════
 @item('D2-I1', 'generatriz', '0,2777… × 1,2 es igual a:', [
     ('18/55', 'tomó 0,2777… como periódico puro de período 27'), ('1/3', None), ('277/750', 'no restó la parte no periódica'),
@@ -783,13 +904,16 @@ def _():
 
 
 # los pares del final: mismos errores que su ítem del inicial
-PARES = {'D2-F1': 'D2-I3', 'D2-F2': 'D2-I1', 'D2-F3': 'D2-I2'}
+PARES = {'D2-F1': 'D2-I3', 'D2-F2': 'D2-I1', 'D2-F3': 'D2-I2',
+         'D1-F1': 'D1-I5', 'D1-F2': 'D1-I3', 'D1-F3': 'D1-I6', 'D1-F4': 'D1-I1', 'D1-F5': 'D1-I4', 'D1-F6': 'D1-I2'}
+COMPARA = {'N2', 'D1-I1', 'D1-F4'}        # las que comparan dos fracciones
 
 
 def molde(error):
     """el error sin sus números ni lo que cambia de un contexto al otro (naranjas o sueldo)"""
     x = re.sub(r'0,\d+…|[\d²³⁴]+(?:/\d+)?', '#', error)
-    for a, b in (('vendidas', 'gastadas'), ('las que vendió', 'lo que gastó'), ('los #', 'el #'), ('quedan', 'queda')):
+    for a, b in (('vendidas', 'gastadas'), ('las que vendió', 'lo que gastó'), ('los #', 'el #'), ('quedan', 'queda'),
+                 ('la décima parte', 'la doceava parte')):
         x = x.replace(a, b)
     return x
 
@@ -805,8 +929,8 @@ def controla_items():
         if cod == 'N1':
             if r[0] != r[1] or sum(r[0]) != 1 or textos[r[0].index(True)] != correcta:
                 mal(f'{cod}: la verdadera no es la de la clave')
-        elif cod == 'N2':
-            if r[0][:3] != r[1][:3] or sum(r[0]) != 1 or textos[r[0].index(True)] != correcta:
+        elif cod in COMPARA:
+            if r[0] != r[1] or sum(r[0]) != 1 or textos[r[0].index(True)] != correcta:
                 mal(f'{cod}: la verdadera no es la de la clave')
         elif cod in ('N6', 'D2-I2', 'D2-F3'):
             t1, t2, err = r
@@ -831,14 +955,16 @@ def controla_items():
         if cod in PARES:
             a = sorted(e for _, e in it['opciones'] if e)
             b = sorted(e for _, e in ITEMS[PARES[cod]]['opciones'] if e)
-            if [molde(x) for x in a] != [molde(x) for x in b]:
+            if sorted(molde(x) for x in a) != sorted(molde(x) for x in b):
                 mal(f'{cod}: sus errores no son los de su par {PARES[cod]}')
     n1 = [c for c in ITEMS if c.startswith('N')]
     if sorted(ITEMS[c]['idea'] for c in n1) != sorted(IDEAS):
         mal('no hay un ítem por idea')
     if sorted(MATRIZ) != list(range(1, 41)) or any(not ejercicios_de(i) for i in IDEAS):
         mal('la matriz no tiene los 40 ejercicios, o hay una idea sin ejercicios')
-    print(f'  {len(n1)} ítems del nivel 1 y {len(ITEMS) - len(n1)} del nivel 2, cada uno con sus cinco opciones rehechas')
+    d1 = [c for c in ITEMS if c.startswith('D1-')]
+    print(f'  {len(d1)} de los autodiagnósticos del nivel 1, {len(n1)} de antes (en las Notas) y '
+          f'{len(ITEMS) - len(n1) - len(d1)} del nivel 2, cada uno con sus cinco opciones rehechas')
 
 
 # ══════════════ el archivo de datos ══════════════
@@ -989,6 +1115,81 @@ def controla_datos():
     print(f'  {", ".join(f"{c[0]} ({c[2]}): {c[4]}" for c in cats)}')
 
 
+# ══════════════ las categorías del nivel 1 ══════════════
+CATEGORIA_DE_IDEA = {1: 'leer', 2: 'leer', 3: 'generatriz', 6: 'generatriz', 4: 'operar', 5: 'operar', 7: 'total', 8: 'total',
+                     9: 'queda', 10: 'queda', 11: 'plantear', 12: 'plantear', 13: 'plantear', 14: 'plantear'}
+ORDEN_CAT = ['leer', 'generatriz', 'operar', 'total', 'queda', 'plantear']
+# entre la generatriz y operar decide dónde se traba el alumno: estos giran alrededor del
+# decimal (lo decidió Juan, 3/12/2026)
+A_GENERATRIZ = {2: 'generatriz', 4: 'generatriz', 8: 'generatriz', 14: 'generatriz', 16: 'generatriz'}
+DEL_NIVEL2 = {'leer': 'leer', 'generatriz': 'generatriz', 'queda': 'queda'}
+
+
+def categoria_de(n):
+    """la de la idea más avanzada que usa; las de plantear, solo si no hay otra"""
+    if n in A_GENERATRIZ:
+        return A_GENERATRIZ[n]
+    cs = [CATEGORIA_DE_IDEA[i] for i in MATRIZ[n] if CATEGORIA_DE_IDEA[i] != 'plantear'] or ['plantear']
+    return max(cs, key=ORDEN_CAT.index)
+
+
+def lab(c):
+    """el color en CIELAB (D65)"""
+    lin = lambda x: x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(c[i:i + 2], 16) / 255) for i in (1, 3, 5))
+    X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    Y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 216 / 24389 else (24389 / 27 * t + 16) / 116
+    return 116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))
+
+
+def delta_e(c1, c2):
+    return sum((a - b) ** 2 for a, b in zip(lab(c1), lab(c2))) ** .5
+
+
+def controla_categorias():
+    print('\nLas categorías del nivel 1')
+    js = DATOS.read_text(encoding='utf-8')
+    n2 = dict(re.findall(r"\{ id:'(\w+)', color:'(#[0-9A-F]{6})'", js[js.index('const NIVEL2'):js.index('const colorN2f')]))
+    cats = re.findall(r"\{ id:'(\w+)', nav:'[^']*', n:(\d), color:(?:'(#[0-9A-Fa-f]{6})'|colorN2f\('(\w+)'\)), "
+                      r".*?ideas:\[([\d, ]+)\], nums:\[([\d, ]+)\]", js[js.index('const CATS1'):], re.S)
+    if [c[0] for c in cats] != ORDEN_CAT or [int(c[1]) for c in cats] != list(range(1, 7)):
+        mal(f'las categorías no son las seis, en orden: {[c[0] for c in cats]}')
+    todos, colores = [], {}
+    for cid, n, propio, de2, ids, nums in cats:
+        ids, nums = [int(x) for x in ids.split(',')], [int(x) for x in nums.split(',')]
+        if ids != sorted(i for i, c in CATEGORIA_DE_IDEA.items() if c == cid):
+            mal(f'{cid}: sus ideas son {ids}')
+        if nums != sorted(nums):
+            mal(f'{cid}: los ejercicios no van en el orden de sus números')
+        for x in nums:
+            if categoria_de(x) != cid:
+                mal(f'el {x} está en {cid} y por la matriz va en {categoria_de(x)}')
+            if x in CONCEPTUALES and cid != 'leer':
+                mal(f'el {x} es conceptual y no está en Leer una fracción')
+        todos += nums
+        if cid in DEL_NIVEL2:
+            if de2 != DEL_NIVEL2[cid]:
+                mal(f'{cid}: tiene que llevar el color de «{DEL_NIVEL2[cid]}» del nivel 2')
+            colores[cid] = n2.get(de2)
+        else:
+            if not propio or propio.upper() in {c.upper() for c in n2.values()}:
+                mal(f'{cid}: su color tiene que ser nuevo, distinto de los del nivel 2')
+            colores[cid] = propio
+        print(f'  {n}. {cid} ({colores[cid]}): {", ".join(map(str, nums))}')
+    if sorted(todos) != list(range(1, 41)):
+        mal(f'los 40 no están una sola vez cada uno: {sorted(todos)}')
+    # los colores se ven distintos: diferencia perceptual (ΔE en CIELAB) de 25 o más entre todos
+    for a in colores:
+        for b in colores:
+            if a < b and colores[a] and colores[b] and delta_e(colores[a], colores[b]) < 25:
+                mal(f'{a} ({colores[a]}) y {b} ({colores[b]}) se parecen demasiado: ΔE {delta_e(colores[a], colores[b]):.0f}')
+    nuevos = [c for c in colores if c not in DEL_NIVEL2]
+    print('  ΔE mínimo de los nuevos contra los demás: ' + ', '.join(
+        f'{c} {min(delta_e(colores[c], colores[o]) for o in colores if o != c):.0f}' for c in nuevos))
+
+
 # ══════════════ la página ══════════════
 def items_de(html, desde, hasta):
     g = html[html.index(desde):html.index(hasta)]
@@ -1010,7 +1211,8 @@ def controla_pagina():
         mal('la página no tiene la CSP o la pantalla de acceso')
     if not re.search(r'data-diapos="[^"]*\.diagnostico-diapo[^"]*\.problema-diapo', html):
         mal('los diagnósticos o los ejercicios no están en el recorrido')
-    pag = items_de(html, 'const DIAGNOSTICO', 'const reglas')
+    pag = items_de(html, 'const DIAG_N1 =', 'const ITEMS_IDEAS')
+    pag.update(items_de(html, 'const ITEMS_IDEAS', 'const claveVieja'))
     pag.update(items_de(html, 'const DIAG_N2 =', 'const IDEAS_N2'))
     for cod, it in ITEMS.items():
         if cod not in pag:
@@ -1029,7 +1231,14 @@ def controla_pagina():
         mal(f'la página tiene ítems que el verificador no: {sorted(set(pag) - set(ITEMS))}')
     letras = ''.join(LETRAS[[e for _, e in pag[c]['opciones']].index(None)] for c in sorted((c for c in pag if c.startswith('N')), key=lambda c: int(c[1:])))
     if any(a == b == c for a, b, c in zip(letras, letras[1:], letras[2:])):
-        mal(f'la correcta del nivel 1 queda en la misma letra tres ítems seguidos: {letras}')
+        mal(f'la correcta de los ítems de antes queda en la misma letra tres seguidos: {letras}')
+    for serie in ('I', 'F'):
+        ls = ''.join(LETRAS[[e for _, e in pag[c]['opciones']].index(None)] for c in sorted(c for c in pag if c.startswith('D1-' + serie)))
+        if len(ls) != 6 or any(a == b == c for a, b, c in zip(ls, ls[1:], ls[2:])):
+            mal(f'los ítems D1-{serie}: no son seis, o la correcta queda tres seguidos en la misma letra: {ls}')
+    finales = sorted(c for c in pag if c.startswith('D1-F'))
+    if [PARES[c] for c in finales] == [f'D1-I{k}' for k in range(1, 7)]:
+        mal('el autodiagnóstico final va en el mismo orden que el inicial')
     # las ideas de la página son las de la matriz
     vistas = 0
     for m in re.finditer(r"\{ n:(\d+), nombre:'([^']*)', item:'(N\d+)', ejs:\[([\d, ]*)\] \}", html):
@@ -1040,10 +1249,17 @@ def controla_pagina():
     if vistas != len(IDEAS):
         mal(f'la página tiene {vistas} ideas')
     # el título de cada ejercicio es su número; los colores se pintan
-    if 'titulo:`Ejercicio ${e.n}' not in html or 'titulo:`Ejercicio ${e.ref}`' not in html:
-        mal('el título de los ejercicios no es su número')
+    if ("problemas:c.ejercicios.map(e => ({ ...e, num:String(e.n), titulo:`Ejercicio ${e.n}` }))" not in html
+            or 'titulo:`Ejercicio ${e.ref}`' not in html or 'class="usa"' in html):
+        mal('el título de los ejercicios no es solo su número')
     if "pinta(document.getElementById('prob-' + e.cod), c)" not in html or "pinta(document.getElementById('mc-' + it.cod)" not in html:
         mal('la página no pinta las categorías del nivel 2')
+    for frase in ('diagnostico:DIAG_N1,', 'diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined',
+                  "pinta(document.getElementById('mc-' + it.cod), CAT1[", 'cortoNav:c.nav, color:c.color', 'Pizarra.columnas();'):
+        if frase not in html:
+            mal(f'la página no tiene «{frase}»')
+    if 'autodiagnóstico inicial y final (6 ítems cada uno)' not in html:
+        mal('la tarjeta del nivel 1 no dice los ítems')
     # lo raro, en las Notas de la unidad
     un = html[html.index('const UNIDAD'):]
     for k in ('<li>1:', '<li>7:', '<li>8:', '<li>14:', '<li>21:', '<li>38:', '<li>39:'):
@@ -1061,14 +1277,15 @@ def controla_lamina():
             mal(f'la lámina lee {prohibido}: no puede mostrar nada de la clave')
     if '—' in s:
         mal('la lámina tiene una raya (—)')
-    if 'NIVEL1.map(e => tarjeta(e, `Ejercicio ${e.n}`))' not in s or 'fondoCat(c.color)' not in s:
-        mal('la lámina no tiene los 40 por número o los colores del nivel 2')
-    print('  sin la clave; los 40 por número y el nivel 2 con sus colores')
+    if 'CATS1.categorias.map(c => bloqueCat(c, e => `Ejercicio ${e.n}`))' not in s or 'fondoCat(c.color)' not in s:
+        mal('la lámina no tiene los 40 por categoría, con su número y su color')
+    print('  sin la clave; los dos niveles por categoría, con sus colores')
 
 
 def main():
     controla_items()
     controla_datos()
+    controla_categorias()
     controla_pagina()
     controla_lamina()
     for f in (RAIZ / 'cursillo').rglob('*'):

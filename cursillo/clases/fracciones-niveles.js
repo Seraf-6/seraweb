@@ -354,3 +354,35 @@ const NIVEL2 = { categorias:[
   const de = FRAC.categorias.find(k => k.id === c.id);
   return { ...c, corto:de.corto, nombre:de.nombre, idea:de.idea, ejercicios:c.cods.map(cod => FRAC_POR_COD[cod]) };
 }) };
+
+/* ══════════════ el nivel 1 en seis categorías (3/12/2026) ══════════════
+   Los 40 de NIVEL1, agrupados como el nivel 2: cada categoría con su color, su idea y
+   sus ejercicios en el orden de sus números. Las que también están en el nivel 2
+   (leer una fracción, generatriz, de lo que queda) llevan su color; las otras tres,
+   uno nuevo. Cada ejercicio va en la categoría de la idea más avanzada que usa de la
+   matriz, sin contar las de plantear (una variable, dos incógnitas, traducir, leer qué
+   se pide), que van solo si no hay otra; entre la generatriz y operar decide dónde se
+   traba el alumno: el 2, el 4, el 8, el 14 y el 16 giran alrededor del decimal y van a
+   la generatriz (lo decidió Juan). Lo controla verificacion/cursillo_fracciones_niveles.py. */
+const colorN2f = id => NIVEL2.categorias.find(c => c.id === id).color;
+const N1_POR_N = Object.fromEntries(NIVEL1.map(e => [e.n, e]));
+const CATS1 = { categorias:[
+  { id:'leer', nav:'Leer', n:1, color:colorN2f('leer'), nombreColor:'naranja', corto:'Leer una fracción', nombre:'Leer una fracción',
+    ideas:[1, 2], nums:[3, 6, 9, 15, 17, 21, 31],
+    idea:'Antes de operar, leer qué dice la fracción: propia o impropia, irreducible o no. Sumar lo mismo a los dos términos no la deja igual: la acerca a 1.' },
+  { id:'generatriz', nav:'Generatriz', n:2, color:colorN2f('generatriz'), nombreColor:'azul', corto:'Generatriz', nombre:'La generatriz',
+    ideas:[3, 6], nums:[2, 4, 8, 14, 16],
+    idea:'Un decimal periódico es una fracción: el número sin la coma menos lo que no se repite, sobre tantos 9 como cifras tiene el período y tantos 0 como cifras no periódicas. Y el denominador irreducible dice qué decimal da.' },
+  { id:'operar', nav:'Operar', n:3, color:'#7B3FB5', nombreColor:'violeta', corto:'Operar', nombre:'Operar con fracciones',
+    ideas:[4, 5], nums:[1, 5, 7, 18],
+    idea:'Una cuenta larga se ordena: primero potencias y raíces, después multiplicaciones y divisiones de izquierda a derecha, al final sumas y restas. Un exponente negativo invierte; uno fraccionario es una raíz.' },
+  { id:'total', nav:'De un total', n:4, color:'#E0408A', nombreColor:'rosa', corto:'Fracción de un total', nombre:'Fracción de un total',
+    ideas:[7, 8], nums:[12, 24, 33, 34, 37, 38, 40],
+    idea:'«De» multiplica: los 2/3 de 60 son 2/3 · 60. Si las partes son de un mismo total, las fracciones se suman, y lo que falta para 1 es lo que queda.' },
+  { id:'queda', nav:'Lo que queda', n:5, color:colorN2f('queda'), nombreColor:'verde', corto:'De lo que queda', nombre:'De lo que queda',
+    ideas:[9, 10], nums:[13, 20, 22, 25, 27, 29, 32, 36, 39],
+    idea:'Cuando se saca una fracción de lo que queda, se multiplica por lo que queda: 1 − fracción. Y si se sabe cómo termina, se vuelve hacia atrás deshaciendo cada paso al revés.' },
+  { id:'plantear', nav:'Plantear', n:6, color:'#8D5524', nombreColor:'marrón', corto:'Plantear', nombre:'Plantear',
+    ideas:[11, 12, 13, 14], nums:[10, 11, 19, 23, 26, 28, 30, 35],
+    idea:'Cuando la cuenta no sale directa, se llama x a lo que no se sabe, se traduce cada frase a una igualdad y se resuelve. Al final, se lee otra vez qué se pide.' },
+].map(c => ({ ...c, ejercicios:c.nums.map(n => N1_POR_N[n]) })) };
