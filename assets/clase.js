@@ -114,6 +114,12 @@
   window.addEventListener('resize', haceLugar);
   window.addEventListener('load', haceLugar);
   haceLugar();
+  // los botones cambian de tamaño sin que cambie la ventana (el tamaño de
+  // Proyección, las fuentes que terminan de cargar, «una a la vez»): se vuelve
+  // a medir cada vez
+  if (window.ResizeObserver) new ResizeObserver(function () { haceLugar(); }).observe(dock);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(haceLugar);
+  new MutationObserver(function () { haceLugar(); }).observe(document.body, { attributes:true, attributeFilter:['data-solo', 'style', 'class'] });
 
   // ── los paneles ──
   function cabecera(rotulo, idTit) {

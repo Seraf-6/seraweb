@@ -1025,6 +1025,18 @@ function claveDe(items){
 /* una hoja de ítems; con clave, lleva el botón «Ver clave», que marca las
    letras correctas en pantalla para que cada grupo se corrija. El control
    remoto no la muestra: se pide con el botón. */
+/* Las columnas de las opciones de un ejercicio salen del largo de su opción
+   más larga (las letras, sin «A)»): hasta 16, las cinco en fila; hasta 26, en
+   tres columnas; hasta 45, en dos; más, una por renglón. La página lo pide con
+   Pizarra.columnas() después de Pizarra.unidad(). */
+Pizarra.columnas = (raiz = document) => raiz.querySelectorAll('.problema-diapo .mc-ops').forEach(ops => {
+  const largo = Math.max(...[...ops.children].map(li =>
+    li.textContent.replace(/^\s*[A-E]\)\s*/, '').replace(/\s+/g, ' ').trim().length));
+  ops.classList.remove('ops-5', 'ops-3', 'ops-2', 'ops-1');
+  ops.classList.add(largo <= 16 ? 'ops-5' : largo <= 26 ? 'ops-3' : largo <= 45 ? 'ops-2' : 'ops-1');
+  ops.dataset.largo = largo;
+});
+
 function hojaMC(o){
   return `
   <section class="${o.clase} mc-hoja" id="${o.id}"${o.attrs || ''}>
@@ -1127,7 +1139,11 @@ Pizarra.unidad = cfg => {
      Con sinClave:true no lleva «Ver clave»: es para resolverlo en clase. */
   const problemasDe = (t, tras = null) => (t.problemas || []).map((it, i, todos) => (it.tras || null) !== tras ? '' : hojaMC({
     clase:'problema-diapo', id:'prob-' + it.cod, clave:!it.sinClave, sinCod:true, items:[it],
-    cinta:`<b>${etiqueta(t)}</b> · ${t.corto} · ejercicio${todos.length > 1 ? ` ${i + 1} de ${todos.length}` : ''}`,
+    /* con num (el número del ejercicio en su ejercitario), la cinta dice ese
+       número y no el lugar en el tema: «ejercicio 36», «ejercicios 26 y 35» */
+    cinta:`<b>${etiqueta(t)}</b> · ${t.corto} · ` + (it.num !== undefined
+      ? `ejercicio${/ y /.test(it.num) ? 's' : ''} ${it.num}`
+      : `ejercicio${todos.length > 1 ? ` ${i + 1} de ${todos.length}` : ''}`),
     titulo:it.titulo || 'Ejercicio',
     despues:ayudaAparte && t.ejemplos && t.ejemplos.length ?
       `<p class="a-ayuda"><a href="#ayuda-${idT(t)}">Ejemplos resueltos del tema →</a></p>` : '' })).join('');
@@ -1305,9 +1321,20 @@ Pizarra.unidad = cfg => {
   /* el recorrido de la unidad y el navegador */
   recorrido.innerHTML = TEMAS.map(t =>
     `<a href="#${ancla(t)}"><span class="n">${etiqueta(t)}</span><span class="t">${t.corto}</span></a>`).join('');
-  document.getElementById('nav').innerHTML =
-    TEMAS.map(t => `<a class="chip" href="#${ancla(t)}">${t.puente ? String(t.n).replace('→', ' → ') : t.n + '.'} ${t.corto}</a>`).join('') +
-    (DESAFIO ? '<a class="chip" href="#desafio">Desafío</a>' : '');
+  /* Un tema con fila:'Nivel 1' abre un renglón propio en la barra (una página
+     con niveles lleva un renglón por nivel); con color:'#…' el botón lleva la
+     franja del color de su categoría, y con cortoNav, un nombre más corto que
+     el de la cinta (el renglón ya dice el nivel). */
+  const chip = t => `<a class="chip${t.color ? ' chip-color' : ''}" href="#${ancla(t)}"${t.color ? ` style="--chip-color:${t.color}"` : ''}>` +
+    `${t.puente ? String(t.n).replace('→', ' → ') : t.n + '.'} ${t.cortoNav || t.corto}</a>`;
+  const desafioChip = DESAFIO ? '<a class="chip" href="#desafio">Desafío</a>' : '';
+  const filas = [];
+  TEMAS.forEach(t => { if (t.fila || !filas.length) filas.push({ rot:t.fila || '', temas:[] }); filas[filas.length - 1].temas.push(t); });
+  document.getElementById('nav').innerHTML = TEMAS.some(t => t.fila)
+    ? filas.map((f, k) => `<div class="nav-fila">${f.rot ? `<span class="nav-fila-rot">${f.rot}</span>` : ''}` +
+        f.temas.map(chip).join('') + (k === filas.length - 1 ? desafioChip : '') + '</div>').join('')
+    : TEMAS.map(chip).join('') + desafioChip;
+  document.getElementById('nav').classList.toggle('con-filas', TEMAS.some(t => t.fila));
 
   /* las notas y el observador viven en los botones flotantes de assets/clase.js */
   window.CLASE = { secciones: [

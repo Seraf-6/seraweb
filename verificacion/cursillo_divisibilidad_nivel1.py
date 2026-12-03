@@ -1,15 +1,20 @@
-"""SeraWeb · Cursillo · Divisibilidad, nivel 1: el diagnóstico de prerrequisitos.
+"""SeraWeb · Cursillo · Divisibilidad, nivel 1: los 39 del ejercitario en seis categorías.
 
-Catorce ítems, uno por idea de las que hay detrás de los 39 ejercicios del
-ejercitario del cursillo (Matemáticas esenciales, capítulo de divisibilidad).
-Cada ítem mide una sola idea, aislada, con números chicos: si un alumno falla
-un ejercicio grande, el ítem dice qué idea se le cayó.
+El nivel 1 de divisibilidad-niveles.html son los 39 ejercicios del ejercitario del
+cursillo (Matemáticas esenciales), en seis categorías con su color (los datos, en
+divisibilidad-nivel1.js), con un autodiagnóstico inicial de seis ítems, uno por
+categoría, y uno final con su par.
 
-Cada ítem se resuelve por dos caminos (a fuerza bruta y por la regla), y cada
-opción incorrecta se rehace desde su error: tiene que dar exactamente el texto
-de la opción, y ese texto no puede ser el de la correcta. Las afirmaciones
-generales se prueban sobre muchos números: la correcta vale siempre, y cada
-incorrecta tiene un contraejemplo.
+Controla:
+  · los doce ítems de los autodiagnósticos: cada uno se resuelve por dos caminos
+    (fuerza bruta y la regla), cada opción incorrecta se rehace desde su error, y el
+    final de cada par tiene exactamente los mismos errores que el inicial;
+  · los catorce ítems de antes, uno por idea, que siguen en las Notas;
+  · el reparto: cada ejercicio en una sola categoría, la de la idea más avanzada que
+    usa en la matriz sin contar «leer qué se pide» (el 11 y el 28, a Lenguaje y
+    principios, por decisión de Juan); las ideas de cada categoría y los colores (los
+    compartidos, iguales a los del nivel 2; los nuevos, distintos de todos);
+  · la página y la lámina contra los datos, y que en pantalla no quede ningún título.
 """
 import re
 import sys
@@ -360,10 +365,336 @@ def controla():
         mal('hay una idea sin ejercicios')
 
 
+# ══════════════ los autodiagnósticos: un ítem por categoría ══════════════
+# Cada opción incorrecta lleva una clase de error (la misma en los dos ítems de un
+# par) y el texto que se escribe en la página. Cada opción se rehace desde su clase.
+ERR_TXT = {
+    'suma': 'sumó los divisores', 'producto': 'multiplicó los divisores',
+    'division': 'creyó que el principio vale también para la división', 'mas1': 'creyó que sumar 1 no cambia nada',
+    'no_coprimos': None, 'uno_solo': None, 'par': 'miró solo que es par', 'impar': None,
+    'exp1': 'le puso exponente 1 al 7', 'compuestos': None, 'sin9': 'dejó el 9 sin descomponer', 'nda': None,
+    'mult': 'multiplicó los exponentes sin sumarles 1', 'sumaexp': 'sumó los exponentes',
+    'sumamas1': 'sumó los exponentes más uno, en vez de multiplicarlos', 'sin1n': 'no contó el 1 ni el número',
+    'mayor': 'tomó el mayor exponente de cada primo común', 'nocomunes': 'tomó también los primos que no son comunes',
+    'mcm': 'dio el MCM', 'sumaexpc': 'sumó los exponentes de los primos comunes',
+    't_mcd': 'usó el MCD en vez del MCM', 't_producto': 'multiplicó los tiempos en vez de buscar el MCM',
+    't_mayor': 'tomó el tiempo mayor', 't_suma': 'sumó los tiempos',
+}
+
+
+def factores(n):
+    f, p = {}, 2
+    while n > 1:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1
+            n //= p
+        p += 1
+    return f
+
+
+def hora(minutos):
+    h, m = divmod(8 * 60 + minutos, 60)
+    return f'{h}:{m:02d}'
+
+
+def principio(k, correcta):
+    """si k ∣ A y k ∣ B: la correcta (A − B o A + B) vale siempre; cada error tiene contraejemplo"""
+    textos = {None: f'{k} ∣ (A {correcta} B)', 'suma': f'{2 * k} ∣ (A + B)', 'producto': f'{k * k} ∣ (A + B)',
+              'division': f'{k} ∣ (A : B)', 'mas1': f'{k} ∣ (A + B + 1)'}
+    pares = [(a, b) for a in range(k, 40 * k, k) for b in range(k, 40 * k, k)]
+    vale = {None: all(((a - b) if correcta == '−' else (a + b)) % k == 0 for a, b in pares),
+            'suma': all((a + b) % (2 * k) == 0 for a, b in pares), 'producto': all((a + b) % (k * k) == 0 for a, b in pares),
+            'division': all((a // b) % k == 0 for a, b in pares if a % b == 0),
+            'mas1': all((a + b + 1) % k == 0 for a, b in pares)}
+    # por la regla: A = kx y B = ky, así que A ∓ B = k(x ∓ y); los contraejemplos, con A = B = k o A = 2k, B = k
+    regla = {None: True, 'suma': (k + k * 2) % (2 * k) == 0, 'producto': (k + k) % (k * k) == 0,
+             'division': (2 * k // k) % k == 0, 'mas1': (k + k + 1) % k == 0}
+    return textos, vale, regla
+
+
+def criterio(d, malo, bueno):
+    """divisible por d = f · g (primos entre sí: el criterio bueno); malo, el par que no son primos entre sí"""
+    f, g = bueno
+    def clase(x):
+        if x % d == 0:
+            return None
+        if x % malo[0] == 0 and x % malo[1] == 0:
+            return 'no_coprimos'
+        if x % f == 0 and x % g:
+            return 'uno_solo' if x % 2 == 0 else '?'
+        if x % g == 0 and x % 2:
+            return 'impar'
+        if x % 2 == 0 and x % f and x % g:
+            return 'par'
+        return '?'
+    # por los criterios: la suma de las cifras para el 3 y el 9, las dos últimas para el 4
+    def regla(x):
+        crit = {3: sum(map(int, str(x))) % 3 == 0, 9: sum(map(int, str(x))) % 9 == 0, 4: int(str(x)[-2:]) % 4 == 0}
+        return crit[f] and crit[g]
+    return clase, regla
+
+
+DIAG = {}
+
+
+def diag(cod, enun, opciones, par=None):
+    DIAG[cod] = dict(enun=enun, opciones=opciones, par=par)
+
+
+# I1 y F3: los principios
+for cod, k, sig, orden, par in (('D1-I1', 7, '−', ['suma', None, 'producto', 'division', 'mas1'], None),
+                                ('D1-F3', 5, '+', ['suma', 'producto', 'division', 'mas1', None], 'D1-I1')):
+    txt, vale, regla = principio(k, sig)
+    for c in txt:
+        if vale[c] != regla[c] or vale[c] != (c is None):
+            mal(f'{cod}: «{txt[c]}» {"vale" if vale[c] else "no vale"} siempre y la clave dice lo contrario')
+    diag(cod, f'Si {k} ∣ A y {k} ∣ B, entonces seguro:', [(txt[c], c) for c in orden], par)
+
+# I2 y F6: los criterios
+ERR_CRIT = {
+    'D1-I2': {'no_coprimos': 'lo tomó como divisible por 2 y por 6: hace falta 3 y 4', 'uno_solo': 'miró el 4 y no el 3',
+              'impar': 'miró el 3 y no que es impar'},
+    'D1-F6': {'no_coprimos': 'lo tomó como divisible por 4 y por 6: hace falta 4 y 9', 'uno_solo': 'miró el 4 y no el 9',
+              'impar': 'miró el 9 y no que es impar'},
+}
+for cod, d, malo, bueno, nums, par in (('D1-I2', 12, (2, 6), (4, 3), [126, 128, 134, 132, 135], None),
+                                       ('D1-F6', 36, (4, 6), (4, 9), [132, 252, 256, 254, 243], 'D1-I2')):
+    clase, regla = criterio(d, malo, bueno)
+    ops = []
+    for x in nums:
+        c = clase(x)
+        if c == '?':
+            mal(f'{cod}: {x} no sale de ningún error')
+        if (x % d == 0) != regla(x):
+            mal(f'{cod}: {x} da distinto por la división y por los criterios')
+        ops.append((str(x), c))
+    if sum(c is None for _, c in ops) != 1:
+        mal(f'{cod}: tiene que haber un solo divisible por {d}')
+    diag(cod, f'¿Cuál de estos números es divisible por {d}?', ops, par)
+
+# I3 y F5: llevar a primos
+for cod, N, x, y, orden, par in (('D1-I3', 72, 8, 9, [None, 'exp1', 'compuestos', 'sin9', 'nda'], None),
+                                 ('D1-F5', 144, 16, 9, ['exp1', 'compuestos', None, 'nda', 'sin9'], 'D1-I3')):
+    bruta = [a + b + c for a in range(9) for b in range(9) for c in range(4) if 2 ** a * 3 ** b * 7 ** c == N]
+    f = factores(N)
+    v = f.get(2, 0) + f.get(3, 0) + f.get(7, 0)
+    if bruta != [v]:
+        mal(f'{cod}: la fuerza bruta da {bruta} y la descomposición {v}')
+    if x * y != N or es_primo(x) or es_primo(y):
+        mal(f'{cod}: {N} = {x} · {y} no es un producto de dos compuestos')
+    val = {None: v, 'exp1': v + 1, 'compuestos': 2, 'sin9': factores(N // 9).get(2, 0), 'nda': 'NDA'}
+    if len({str(t) for t in val.values()}) != 5:
+        mal(f'{cod}: dos errores dan la misma opción')
+    ERR_TXT_I = {'compuestos': f'tomó {N} = {x} · {y} como si {x} y {y} fueran primos',
+                 'nda': f'creyó que no se puede porque {N} no es múltiplo de 7'}
+    diag(cod, f'Si 2ᵃ · 3ᵇ · 7ᶜ = {N}, entonces a + b + c es:', [(str(val[c]), c) for c in orden], par)
+    DIAG[cod]['txt'] = ERR_TXT_I
+
+# I4 y F1: contar divisores
+for cod, base, orden, par in (('D1-I4', {2: 3, 5: 2}, ['mult', 'sumaexp', 'sumamas1', 'sin1n', None], None),
+                              ('D1-F1', {3: 4, 7: 1}, ['mult', None, 'sumaexp', 'sin1n', 'sumamas1'], 'D1-I4')):
+    N = 1
+    for p_, e in base.items():
+        N *= p_ ** e
+    es = list(base.values())
+    regla = 1
+    for e in es:
+        regla *= e + 1
+    if len(divisores(N)) != regla:
+        mal(f'{cod}: contando da {len(divisores(N))} y por la regla {regla}')
+    val = {None: regla, 'mult': es[0] * es[1], 'sumaexp': sum(es), 'sumamas1': sum(e + 1 for e in es),
+           'sin1n': len(divisores(N)) - 2}
+    if len(set(val.values())) != 5:
+        mal(f'{cod}: dos errores dan la misma opción')
+    enun = '¿Cuántos divisores tiene ' + ' · '.join(f'{p_}{"" if e == 1 else "²³⁴"[e - 2]}' for p_, e in base.items()) + '?'
+    diag(cod, enun, [(str(val[c]), c) for c in orden], par)
+
+# I5 y F4: el MCD por exponentes
+for cod, fa, fb, orden, par in (('D1-I5', {2: 3, 3: 1, 5: 2}, {2: 1, 3: 2, 7: 1}, [None, 'mayor', 'nocomunes', 'mcm', 'sumaexpc'], None),
+                                ('D1-F4', {2: 2, 3: 3, 5: 1}, {2: 3, 3: 1, 7: 1}, ['mayor', None, 'mcm', 'nocomunes', 'sumaexpc'], 'D1-I5')):
+    A = B = 1
+    for p_, e in fa.items():
+        A *= p_ ** e
+    for p_, e in fb.items():
+        B *= p_ ** e
+    comunes = [p_ for p_ in fa if p_ in fb]
+    regla = 1
+    for p_ in comunes:
+        regla *= p_ ** min(fa[p_], fb[p_])
+    if mcd(A, B) != regla:
+        mal(f'{cod}: buscando da {mcd(A, B)} y por exponentes {regla}')
+    otros = 1
+    for p_ in set(fa) ^ set(fb):
+        otros *= p_
+    val = {None: regla, 'mayor': 1, 'nocomunes': regla * otros, 'mcm': A * B // regla, 'sumaexpc': 1}
+    for p_ in comunes:
+        val['mayor'] *= p_ ** max(fa[p_], fb[p_])
+        val['sumaexpc'] *= p_ ** (fa[p_] + fb[p_])
+    if val['mcm'] != sp.ilcm(A, B) or len(set(val.values())) != 5:
+        mal(f'{cod}: el MCM no da o dos errores dan la misma opción')
+    sup = lambda f: ' · '.join(f'{p_}{"" if e == 1 else "²³⁴"[e - 2]}' for p_, e in f.items())
+    diag(cod, f'Si A = {sup(fa)} y B = {sup(fb)}, el MCD(A, B) es:', [(miles(val[c]), c) for c in orden], par)
+
+# I6 y F2: coincidir, el MCM
+ENUN_T = {
+    'D1-I6': 'Tres luces se encienden juntas. Después, una se enciende cada 4 segundos, otra cada 6 y otra cada 9. '
+             '¿Dentro de cuántos segundos vuelven a encenderse las tres juntas por primera vez?',
+    'D1-F2': 'Dos colectivos salen juntos de la terminal a las 8:00. Uno sale cada 12 minutos y el otro, cada 18. '
+             '¿A qué hora vuelven a salir juntos por primera vez?',
+}
+for cod, ts, fmt, orden, par in (('D1-I6', (4, 6, 9), str, ['t_mcd', 't_producto', None, 't_mayor', 't_suma'], None),
+                                 ('D1-F2', (12, 18), hora, ['t_mcd', 't_suma', 't_producto', None, 't_mayor'], 'D1-I6')):
+    # a fuerza bruta: el primer instante, después del 0, en que todas se encienden
+    t = 1
+    while any(t % x for x in ts):
+        t += 1
+    if t != sp.ilcm(*ts):
+        mal(f'{cod}: recorriendo da {t} y el MCM {sp.ilcm(*ts)}')
+    prod = 1
+    for x in ts:
+        prod *= x
+    val = {None: t, 't_mcd': sp.igcd(*ts), 't_producto': prod, 't_mayor': max(ts), 't_suma': sum(ts)}
+    if len(set(val.values())) != 5:
+        mal(f'{cod}: dos errores dan la misma opción')
+    diag(cod, ENUN_T[cod], [(fmt(val[c]), c) for c in orden], par)
+
+
+def texto_error(cod, c):
+    it = DIAG[cod]
+    if c in it.get('txt', {}):
+        return it['txt'][c]
+    if cod in ERR_CRIT and c in ERR_CRIT[cod]:
+        return ERR_CRIT[cod][c]
+    return ERR_TXT[c]
+
+
+def controla_diag():
+    print('\nLos autodiagnósticos del nivel 1')
+    for cod, it in DIAG.items():
+        textos = [t for t, _ in it['opciones']]
+        if len(set(textos)) != 5:
+            mal(f'{cod}: dos opciones iguales')
+        if [c for _, c in it['opciones']].count(None) != 1:
+            mal(f'{cod}: tiene que haber una sola correcta')
+        if it['par']:
+            a = sorted(str(c) for _, c in it['opciones'])
+            b = sorted(str(c) for _, c in DIAG[it['par']]['opciones'])
+            if a != b:
+                mal(f'{cod}: no tiene los mismos errores que su par {it["par"]}')
+        letra = LETRAS[[c for _, c in it['opciones']].index(None)]
+        print(f'  {cod}{" (par del " + it["par"] + ")" if it["par"] else ""}: la {letra}')
+    for serie in ('I', 'F'):
+        cods = [c for c in DIAG if c[3] == serie]
+        if sorted(int(c[-1]) for c in cods) != list(range(1, 7)):
+            mal(f'los ítems {serie} no son seis')
+    if sorted(DIAG[c]['par'] for c in DIAG if c[3] == 'F') != [f'D1-I{k}' for k in range(1, 7)]:
+        mal('cada ítem inicial tiene que tener un solo par en el final')
+    if [DIAG[c]['par'] for c in sorted(c for c in DIAG if c[3] == 'F')] == [f'D1-I{k}' for k in range(1, 7)]:
+        mal('el final va en el mismo orden que el inicial')
+
+
+# ══════════════ las categorías ══════════════
+CATEGORIA_DE_IDEA = {1: 'lenguaje', 2: 'lenguaje', 3: 'lenguaje', 4: 'criterios', 5: 'primos', 6: 'primos',
+                     7: 'contar', 8: 'contar', 9: 'contar', 10: 'mcd', 11: 'mcd', 12: 'problemas', 13: 'problemas',
+                     14: 'problemas'}
+ORDEN_CAT = ['lenguaje', 'criterios', 'primos', 'contar', 'mcd', 'problemas']
+EXCEPCIONES = {11: 'lenguaje', 28: 'lenguaje'}          # afirmaciones: lo decidió Juan (3/12/2026)
+DEL_NIVEL2 = {'primos': 'primos', 'contar': 'contar', 'mcd': 'entresi', 'problemas': 'problemas'}
+
+
+def categoria_de(n):
+    """la de la idea más avanzada que usa, sin contar «leer qué se pide»"""
+    if n in EXCEPCIONES:
+        return EXCEPCIONES[n]
+    ids = [i for i in MATRIZ[n] if i != 14] or [14]
+    return max((CATEGORIA_DE_IDEA[i] for i in ids), key=ORDEN_CAT.index)
+
+
+DATOS1 = RAIZ / 'cursillo' / 'clases' / 'divisibilidad-nivel1.js'
+DATOS2 = RAIZ / 'cursillo' / 'clases' / 'divisibilidad-nivel2.js'
+LAMINA = RAIZ / 'cursillo' / 'clases' / 'divisibilidad-niveles-lamina.html'
+
+
+def lab(c):
+    """el color en CIELAB (D65)"""
+    lin = lambda x: x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(c[i:i + 2], 16) / 255) for i in (1, 3, 5))
+    X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    Y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 216 / 24389 else (24389 / 27 * t + 16) / 116
+    return 116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))
+
+
+def delta_e(c1, c2):
+    return sum((a - b) ** 2 for a, b in zip(lab(c1), lab(c2))) ** .5
+
+
+def luminancia(c):
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    lin = lambda x: x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def controla_categorias():
+    print('\nLas categorías del nivel 1')
+    s = DATOS1.read_text(encoding='utf-8')
+    if '—' in s:
+        mal('divisibilidad-nivel1.js tiene una raya (—)')
+    # la matriz y las 14 ideas del archivo de datos son las del verificador
+    matriz = {int(a): [int(x) for x in b.split(',')] for a, b in
+              re.findall(r'(\d+):\[([\d, ]+)\]', s[s.index('const MATRIZ'):s.index('const POR_COD_DIVI')])}
+    if matriz != MATRIZ:
+        mal('la matriz de divisibilidad-nivel1.js no es la del verificador')
+    ideas = {int(a): b for a, b in re.findall(r"(\d+):'([^']*)'", s[s.index('const IDEAS14'):s.index('const MATRIZ')])}
+    if ideas != IDEAS:
+        mal('las 14 ideas de divisibilidad-nivel1.js no son las del verificador')
+    colores2 = dict(re.findall(r"id:'(\w+)', color:'(#[0-9A-Fa-f]{6})'", DATOS2.read_text(encoding='utf-8')))
+    cats = re.findall(r"\{ id:'(\w+)', nav:'[^']*', n:(\d), color:(?:'(#[0-9A-Fa-f]{6})'|colorN2\('(\w+)'\)), "
+                      r".*?ideas:\[([\d, ]+)\], nums:\[([\d, ]+)\]", s, re.S)
+    if [c[0] for c in cats] != ORDEN_CAT or [int(c[1]) for c in cats] != list(range(1, 7)):
+        mal(f'las categorías no son las seis, en orden: {[c[0] for c in cats]}')
+    todos, colores = [], {}
+    for cid, n, propio, de2, ids, nums in cats:
+        ids, nums = [int(x) for x in ids.split(',')], [int(x) for x in nums.split(',')]
+        if ids != sorted(i for i, c in CATEGORIA_DE_IDEA.items() if c == cid):
+            mal(f'{cid}: sus ideas son {ids}')
+        if nums != sorted(nums):
+            mal(f'{cid}: los ejercicios no van en el orden de sus números')
+        for x in nums:
+            if categoria_de(x) != cid:
+                mal(f'el {x} está en {cid} y por la matriz va en {categoria_de(x)}')
+        todos += nums
+        # los colores: los compartidos, el del nivel 2; los nuevos, propios
+        if cid in DEL_NIVEL2:
+            if de2 != DEL_NIVEL2[cid]:
+                mal(f'{cid}: tiene que llevar el color de «{DEL_NIVEL2[cid]}» del nivel 2')
+            colores[cid] = colores2.get(de2)
+        else:
+            if not propio or propio.upper() in {c.upper() for c in colores2.values()}:
+                mal(f'{cid}: su color tiene que ser nuevo, distinto de los del nivel 2')
+            colores[cid] = propio
+        print(f'  {n}. {cid} ({colores[cid]}): {", ".join(map(str, nums))}')
+    if sorted(todos) != sorted(MATRIZ):
+        mal(f'los ejercicios no están una sola vez cada uno: {sorted(todos)}')
+    if len({c.upper() for c in colores.values()}) != 6:
+        mal('dos categorías tienen el mismo color')
+    # los nuevos se ven distintos de los seis del nivel 2 y entre sí: diferencia de color
+    # perceptual (ΔE en CIELAB) de 25 o más
+    for cid in ('lenguaje', 'criterios'):
+        for otro in [*colores2.values(), *(colores[c] for c in ('lenguaje', 'criterios') if c != cid)]:
+            if delta_e(colores[cid], otro) < 25:
+                mal(f'{cid} ({colores[cid]}) se parece demasiado a {otro}: ΔE {delta_e(colores[cid], otro):.0f}')
+    print('  ΔE mínimo de los nuevos contra los del nivel 2: ' + ', '.join(
+        f'{cid} {min(delta_e(colores[cid], o) for o in colores2.values()):.0f}' for cid in ('lenguaje', 'criterios')))
+    if [c[0] for c in cats] and colores['criterios'] and luminancia(colores['criterios']) <= .35:
+        print('  (el amarillo va mezclado con blanco de fondo)')
+
+
 # ══════════════ la página ══════════════
 PAGINA = RAIZ / 'cursillo' / 'clases' / 'divisibilidad-niveles.html'   # el nivel 1 vive en la clase por niveles
 DATOS_DIV = RAIZ / 'cursillo' / 'clases' / 'divisibilidad-ejercicios.js'
-SUPER = {'^(n + 3)': 'ⁿ⁺³', '^n': 'ⁿ', '^a': 'ᵃ', '^b': 'ᵇ', '^c': 'ᶜ', '^2': '²', '^3': '³'}
+SUPER = {'^(n + 3)': 'ⁿ⁺³', '^n': 'ⁿ', '^a': 'ᵃ', '^b': 'ᵇ', '^c': 'ᶜ', '^2': '²', '^3': '³', '^4': '⁴'}
 
 
 def plano(t):
@@ -384,6 +715,19 @@ def cod_de(datos, n):
     return None
 
 
+def items_de(bloque, patron):
+    """los ítems de un bloque de la página: código, par, enunciado y opciones (texto, error)"""
+    out = {}
+    for m in re.finditer(r"\{ cod:'(" + patron + r")'(?:, par:'([^']+)')?, enun:(`[^`]*`|'[^']*'), opciones:\[(.*?)\]\s*\}", bloque, re.S):
+        cod, par, enun, ops = m.groups()
+        opciones = []
+        for o in re.finditer(r"\{ t:(M\('[^']*'\)|'[^']*'), (ok:true|error:'([^']*)') \}", ops):
+            t = plano(o.group(1).strip("'") if o.group(1).startswith("'") else o.group(1))
+            opciones.append((t, None if o.group(2) == 'ok:true' else o.group(3)))
+        out[cod] = dict(par=par, enun=plano(enun[1:-1]), opciones=opciones)
+    return out
+
+
 def controla_pagina():
     print('\nLa página')
     html = PAGINA.read_text(encoding='utf-8')
@@ -391,34 +735,41 @@ def controla_pagina():
         mal('la página tiene una raya (—)')
     if 'Content-Security-Policy' not in html or 'assets/acceso.js' not in html:
         mal('la página no tiene la CSP o la pantalla de acceso')
-    g = html[html.index('const DIAGNOSTICO'):html.index('const tarjetas')]
-    vistos, letras = set(), ''
-    for m in re.finditer(r"\{ cod:'(N\d+)', tema:'ideas', enun:(`[^`]*`|'[^']*'), opciones:\[(.*?)\n\s*\] \}", g, re.S):
-        cod, enun, ops = m.groups()
-        vistos.add(cod)
-        if cod not in ITEMS:
-            mal(f'{cod}: está en la página y no en el verificador')
+    if 'divisibilidad-nivel1.js' not in html:
+        mal('la página no carga divisibilidad-nivel1.js')
+    # los autodiagnósticos de la página son los del verificador, con el mismo texto de cada error
+    g = html[html.index('const DIAG_N1 ='):html.index('const ITEMS_IDEAS')]
+    pag = items_de(g, r'D1-[IF]\d')
+    if set(pag) != set(DIAG):
+        mal(f'los ítems de la página no son los del verificador: {sorted(set(pag) ^ set(DIAG))}')
+    letras = {'I': '', 'F': ''}
+    for cod in sorted(pag, key=lambda c: (c[3], c[-1])):
+        if cod not in DIAG:
             continue
-        it = ITEMS[cod]
-        if plano(enun[1:-1]) != plano(it['enun']):
-            mal(f'{cod}: el enunciado no es el del verificador: «{plano(enun[1:-1])}»')
-        opciones = []
-        for o in re.finditer(r"\{ t:(M\('[^']*'\)|'[^']*'), (ok:true|error:'([^']*)') \}", ops):
-            t = plano(o.group(1).strip("'") if o.group(1).startswith("'") else o.group(1))
-            opciones.append((t, None if o.group(2) == 'ok:true' else o.group(3)))
-        if sorted(opciones, key=str) != sorted(((plano(t), e) for t, e in it['opciones']), key=str):
-            mal(f'{cod}: las opciones de la página no son las del verificador: {opciones}')
-        letras += LETRAS[[e for _, e in opciones].index(None)] if any(e is None for _, e in opciones) else '?'
-    if vistos != set(ITEMS):
-        mal(f'faltan en la página: {sorted(set(ITEMS) - vistos)}')
-    if any(a == b == c for a, b, c in zip(letras, letras[1:], letras[2:])):
-        mal(f'la correcta queda en la misma letra tres ítems seguidos: {letras}')
-    # las ideas de la página son las de la matriz
-    for m in re.finditer(r"\{ n:(\d+), nombre:'([^']*)', item:'(N\d+)', ejs:\[([\d, ]*)\] \}", html):
-        n, nombre, cod, ejs = int(m.group(1)), m.group(2), m.group(3), [int(x) for x in m.group(4).split(',')]
-        if nombre != IDEAS[n] or ITEMS[cod]['idea'] != n or ejs != ejercicios_de(n):
-            mal(f'idea {n}: en la página dice «{nombre}», {cod}, {ejs}')
-    # los códigos de la lámina salen de los datos de la clase de ejercicios
+        it, p = DIAG[cod], pag[cod]
+        if p['enun'] != plano(it['enun']):
+            mal(f'{cod}: el enunciado no es el del verificador: «{p["enun"]}»')
+        if p['par'] != it['par']:
+            mal(f'{cod}: su par en la página es {p["par"]}')
+        quiero = [(plano(t), None if c is None else texto_error(cod, c)) for t, c in it['opciones']]
+        if p['opciones'] != quiero:
+            mal(f'{cod}: las opciones de la página no son las del verificador:\n      {p["opciones"]}\n      {quiero}')
+        if any(e is None for _, e in p['opciones']):
+            letras[cod[3]] += LETRAS[[e for _, e in p['opciones']].index(None)]
+    for serie, ls in letras.items():
+        if any(a == b == c for a, b, c in zip(ls, ls[1:], ls[2:])):
+            mal(f'la correcta queda en la misma letra tres ítems seguidos ({serie}): {ls}')
+    # los catorce de antes siguen en las Notas, tal cual
+    g = html[html.index('const ITEMS_IDEAS'):html.index('const claveVieja')]
+    viejos = items_de(g, r'N\d+')
+    if set(viejos) != set(ITEMS):
+        mal(f'faltan en las Notas ítems de antes: {sorted(set(ITEMS) - set(viejos))}')
+    for cod, p in viejos.items():
+        if cod in ITEMS:
+            it = ITEMS[cod]
+            if p['enun'] != plano(it['enun']) or sorted(p['opciones'], key=str) != sorted(((plano(t), e) for t, e in it['opciones']), key=str):
+                mal(f'{cod}: no es el del verificador')
+    # los códigos de la lámina de divisibilidad salen de los datos de la clase de ejercicios
     s = DATOS_DIV.read_text(encoding='utf-8')
     ref = {}
     for b in re.split(r"\n    \{ cod:'", s)[1:]:
@@ -426,7 +777,7 @@ def controla_pagina():
         for grupo in re.findall(r"EC\(([\d, ]+)\)", b):
             for x in grupo.split(','):
                 ref[int(x)] = r
-    pagina = {int(a): b for a, b in re.findall(r"(\d+):'([\w.-]+)'", html[html.index('const EN_LAMINA'):html.index('const ej =')])}
+    pagina = {int(a): b for a, b in re.findall(r"(\d+):'([\w.-]+)'", html[html.index('const EN_LAMINA'):html.index('const yLista')])}
     quiero = {n: r for n, r in ref.items() if not r.startswith('EC-')}
     if pagina != quiero:
         mal(f'los códigos de la lámina no son los de divisibilidad-ejercicios.js: {sorted(set(pagina.items()) ^ set(quiero.items()))}')
@@ -435,28 +786,63 @@ def controla_pagina():
     for clave in ('<li>15:', '<li>18:', '<li>26 y 35:', '<li>39:', '<li>2-III:'):
         if clave not in un:
             mal(f'las Notas de la unidad no dicen lo raro de {clave[4:-1]}')
-    # los 39 del ejercitario, uno por diapositiva: cada número con el código que le da
-    # divisibilidad-ejercicios.js (el 35 es el 26), y la respuesta de los conceptuales
-    orden = {int(a): b for a, b in re.findall(r"(\d+):'([\w-]+)'", html[html.index('const ORDEN'):html.index('const CONCEPTUALES')])}
+    # el orden: cada número con el código que le da divisibilidad-ejercicios.js (el 35 es el 26)
+    d1 = DATOS1.read_text(encoding='utf-8')
+    orden = {int(a): b for a, b in re.findall(r"(\d+):'([\w-]+)'", d1[d1.index('const ORDEN'):d1.index('const CONCEPTUALES')])}
     quiero = {n: c for n, c in ((n, cod_de(s, n)) for n in range(1, 40)) if n != 35}
     if orden != quiero:
         mal(f'el orden de los 39 no es el del ejercitario: {sorted(set(orden.items()) ^ set(quiero.items()))}')
     import cursillo_divisibilidad_ejercicios as otro
-    conc = dict(re.findall(r"'([\w-]+)':'([A-E])'", html[html.index('const CONCEPTUALES'):html.index('const PORCOD')]))
+    conc = dict(re.findall(r"'([\w-]+)':'([A-E])'", d1[d1.index('const CONCEPTUALES'):d1.index('const IDEAS14')]))
     for cod, e in otro.EJ.items():
         if e['conceptual'] and cod in orden.values() and cod != 'EC-12':
             L = ''.join(sorted(e['resuelve']()[0]))
             if conc.get(cod) != L:
                 mal(f'{cod}: las Notas dicen la {conc.get(cod)} y el verificador de la clase de ejercicios da la {L}')
-    if 'problemas:EJERCICIOS' not in html or '.problema-diapo' not in html[html.index('data-diapos'):html.index('data-diapos') + 120]:
-        mal('los 39 ejercicios no están en el recorrido')
-    print(f'  {len(vistos)} ítems, correctas en {letras}; las ideas, los códigos de la lámina y los {len(orden)} ejercicios, controlados')
+    # en pantalla, cada ejercicio por su número: sin títulos ni ideas
+    if 'problemas:c.ejercicios.map(e => ({ ...e, titulo:tituloDe(e) }))' not in html:
+        mal('los ejercicios del nivel 1 no se llaman solo por su número')
+    if "const tituloDe = e => `Ejercicio${e.n === 26 ? 's' : ''} ${e.num}`;" not in html:
+        mal('el título de los ejercicios no es «Ejercicio N»')
+    if 'class="usa"' in html:
+        mal('quedó el rótulo de las ideas en pantalla')
+    for frase in ('diagnostico:DIAG_N1,', 'diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined',
+                  "pinta(document.getElementById('mc-' + it.cod), CAT1[", 'cortoNav:c.nav, color:c.color'):
+        if frase not in html:
+            mal(f'la página no tiene «{frase}»')
+    if not re.search(r'6 ítems cada uno|autodiagnóstico inicial y final \(6 ítems', html):
+        mal('la tarjeta del nivel 1 no dice los ítems')
+    if '.problema-diapo' not in html[html.index('data-diapos'):html.index('data-diapos') + 120]:
+        mal('los ejercicios no están en el recorrido')
+    print(f'  {len(pag)} ítems de los autodiagnósticos (correctas: {letras["I"]} y {letras["F"]}), los {len(viejos)} de antes en las Notas, '
+          f'los códigos de la lámina y los {len(orden)} ejercicios, controlados')
+
+
+def controla_lamina():
+    print('\nLa lámina')
+    s = LAMINA.read_text(encoding='utf-8')
+    if '—' in s:
+        mal('la lámina tiene una raya (—)')
+    if 'divisibilidad-nivel1.js' not in s or 'NIVEL1.categorias.map' not in s:
+        mal('la lámina no arma el nivel 1 por categorías')
+    guion = s[s.index('<script src="divisibilidad-nivel1.js">'):]
+    for campo in ('letra', 'res', 'pistas', 'dudoso', 'error', 'ok', 'conceptual', 'data-ok'):
+        if re.search(r'\.' + re.escape(campo) + r'\b', guion) or 'data-ok' in guion:
+            mal(f'la lámina lee «{campo}», que es de la clave')
+    print('  el nivel 1 por categorías, sin nada de la clave')
 
 
 def main():
-    print('El diagnóstico de prerrequisitos de divisibilidad')
+    print('Divisibilidad, nivel 1')
+    print('\nLos catorce ítems de antes (en las Notas)')
     controla()
+    controla_diag()
+    controla_categorias()
     controla_pagina()
+    controla_lamina()
+    for f in (RAIZ / 'cursillo').rglob('*'):
+        if re.search(r'CLAVE|RESPUESTA', f.name, re.I):
+            mal(f'hay un archivo de claves en cursillo/: {f.name}')
     if fallos:
         print(f'\n{len(fallos)} fallas.')
         sys.exit(1)

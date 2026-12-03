@@ -39,6 +39,28 @@ h1{
   margin-inline:-20px; padding-inline:20px;
 }
 .nav-int{display:flex; gap:6px; overflow-x:auto; padding-block:9px; scrollbar-width:thin}
+/* una página con niveles: un renglón por nivel, con su rótulo; en pantalla
+   ancha no se corre de costado (en el teléfono, sí). Las demás barras se corren
+   de costado, como siempre: bajar a otro renglón le quitaría alto a la clase */
+.nav-int.con-filas{flex-direction:column; gap:5px}
+@media (min-width:701px){ .nav-int.con-filas{overflow-x:visible} }
+/* con renglones, los botones de arriba solo pisan el primero: el margen va ahí */
+.nav:has(.con-filas){padding-right:20px}
+.con-filas .nav-fila:first-child{margin-right:var(--dock-tapa, 0px)}
+.nav-fila{display:flex; gap:6px; align-items:center}
+@media (min-width:701px){ .nav-fila{flex-wrap:wrap} }
+/* en el teléfono los renglones van seguidos y la barra se corre de costado: el
+   margen de los botones vuelve a la barra entera */
+@media (max-width:700px){
+  .nav-int.con-filas{flex-direction:row} .nav-fila{flex:0 0 auto}
+  .nav:has(.con-filas){padding-right:calc(20px + var(--dock-tapa, 0px))}
+  .con-filas .nav-fila:first-child{margin-right:0}
+}
+.nav-fila-rot{flex:0 0 auto; min-width:4.6em; font-family:var(--sans); font-size:12px; font-weight:700;
+  letter-spacing:.04em; text-transform:uppercase; font-variant-numeric:lining-nums; color:var(--lapiz)}
+body[data-solo="1"] .nav-fila-rot{font-size:.62em}
+/* la franja del color de la categoría, a la izquierda del botón */
+.chip-color{border-left:5px solid var(--chip-color)}
 /* los botones de arriba a la derecha no tapan los últimos temas (clase.js
    mide cuánto se pisan) */
 .nav{padding-right:calc(20px + var(--dock-tapa, 0px))}
@@ -991,6 +1013,15 @@ body[data-solo="1"] .problema-diapo{border-bottom:none; padding-block:12px}
 body[data-solo="1"] .problema-diapo .mc-enun{font-size:1.45em}
 body[data-solo="1"] .problema-diapo .mc-ops{font-size:1.3em}
 body[data-solo="1"] .envoltura:has(.problema-diapo.activa){max-width:none}
+/* Pizarra.columnas(): las columnas según el largo de la opción más larga */
+.problema-diapo .mc-ops.ops-5{grid-template-columns:repeat(5,max-content); column-gap:2.2em}
+.problema-diapo .mc-ops.ops-3{grid-template-columns:repeat(3,max-content); column-gap:2.2em}
+.problema-diapo .mc-ops.ops-2{grid-template-columns:repeat(2,minmax(0,max-content)); column-gap:2.2em}
+.problema-diapo .mc-ops.ops-1{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){
+  .problema-diapo .mc-ops:is(.ops-5,.ops-3){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .problema-diapo .mc-ops:is(.ops-2,.ops-1){grid-template-columns:minmax(0,1fr)}
+}
 
 /* ═══ la tabla de unidades (tablaUnidades) ═══
    Una columna por unidad; el salto entre dos vecinas va abajo, en un arco

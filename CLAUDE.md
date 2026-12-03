@@ -77,6 +77,7 @@ cursillo/clases/divisibilidad-lamina.html      la lámina para imprimir y repart
 cursillo/clases/divisibilidad-niveles.html    divisibilidad: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
 cursillo/clases/divisibilidad-nivel2.js       los 45 Ejercicios Extra Nivel 2 por categoría (los lee también la lámina)
 cursillo/clases/divisibilidad-niveles-lamina.html  la lámina de los niveles, para imprimir
+cursillo/clases/divisibilidad-nivel1.js       los 39 del ejercitario en 6 categorías (los lee también la lámina)
 cursillo/clases/divisibilidad-nivel1.html     redirección a divisibilidad-niveles.html
 cursillo/clases/fracciones-niveles.html       fracciones y decimales: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
 cursillo/clases/fracciones-niveles.js         los 40 de Matemáticas esenciales y el nivel 2 (los lee también la lámina)
@@ -1123,26 +1124,47 @@ página llevan el nivel en su nombre corto («N1 · Los 39», «N2 · Llevar a p
 motor acepta **un diagnóstico por tema**: `t.diagnostico` (al principio del tema, o justo
 después de la teoría `tras:'<id>'`) y `t.diagnosticoFinal` (al final del tema), con `nombre`,
 `porHoja` y `clave` como el `DIAGNOSTICO` de la unidad; su clave va a las Notas del tema. La
-lámina es `divisibilidad-niveles-lamina.html`: una sección por nivel, cada una en hoja nueva.
+lámina es `divisibilidad-niveles-lamina.html`: una sección por nivel, cada una en hoja nueva, y en
+las dos los ejercicios por categoría, con su color.
+**La barra de temas va en un renglón por nivel**: un tema con `fila:'Nivel 1'` abre su renglón,
+con `cortoNav` el botón lleva un nombre más corto que la cinta (el renglón ya dice el nivel) y con
+`color` la franja de su categoría. En las demás páginas la barra se corre de costado, como siempre:
+bajar a otro renglón le quitaría alto a la clase. `clase.js` vuelve a medir los botones de arriba
+cada vez que cambian de tamaño (el tamaño de Proyección, las fuentes), y ningún tema visible queda
+debajo de ellos (probado en las 27 páginas de clase, al 100, 150 y 200 %). **Las columnas de las
+opciones de un ejercicio salen de su largo** (`Pizarra.columnas()`, después de `Pizarra.unidad()`):
+hasta 16 letras, las cinco en fila; hasta 26, tres columnas; hasta 45, dos; más, una. Nada de listas
+de códigos a mano. Un ejercicio con `num` lleva ese número en la cinta («ejercicio 36», «ejercicios
+26 y 35») en lugar de su lugar en el tema. El autodiagnóstico del nivel 2 va con las tres tarjetas
+en fila.
 
-**El nivel 1** es un **diagnóstico de prerrequisitos**, no de categorías: 14 ítems propios, **uno
-por idea** de las que hay detrás de los 39 ejercicios del ejercitario del cursillo, con números
-chicos, para saber qué idea se cayó cuando un alumno falla un ejercicio grande. Las ideas salen
-de una matriz (cada ejercicio con todas las ideas que usa): vocabulario; los casos especiales
-(el 0, el 1 y el 2); principios y división entera; criterios; descomposición única; factor
-común en potencias; cantidad de divisores; contar con condición; suma y producto de los
-divisores; MCD y MCM por exponentes; MCD · MCM = A · B; ¿reparto o coincidencia?; mismo resto;
-leer qué se pide. Un ítem no puede necesitar dos ideas (el de reparto o coincidencia pide
-elegir, no calcular; el de leer qué se pide da el MCD hecho). Después del diagnóstico, el mapa:
-cada idea con su ítem y los ejercicios que se traban si falla; y después, **los 39 ejercicios del
-ejercitario, uno por diapositiva** y en su orden (el 26 y el 35 juntos), sacados de
-`divisibilidad-ejercicios.js` (la página lo carga), cada uno con las ideas que usa en el título;
-los conceptuales, sin clave, con su respuesta en las Notas. Todavía no tiene autodiagnóstico
-final: Juan lo dejó para más adelante, y el nivel 1 no se toca hasta que lo pida. El banco
-enlaza la página como «Ejercicios por niveles» de Divisibilidad.
-Verificador: `verificacion/cursillo_divisibilidad_nivel1.py` (cada ítem a fuerza bruta y por la
-regla, cada opción desde su error, la matriz contra la página, y los códigos de la lámina leídos
-de `divisibilidad-ejercicios.js`).
+**El nivel 1** son **los 39 ejercicios del ejercitario del cursillo** (Matemáticas esenciales), con
+el formato del nivel 2 (lo pidió Juan el 3/12/2026): **seis categorías con su color**, cada una con su
+diapositiva de idea y sus ejercicios en el orden de sus números, cada uno llamado por su número
+(«Ejercicio 9», «Ejercicios 26 y 35»), sin títulos (el 9 se llamaba «Todas dicen lo mismo» y la
+respuesta era «todas»). Los datos están en `divisibilidad-nivel1.js` (lo leen la página y la lámina):
+el orden, las respuestas de los conceptuales, las 14 ideas, la matriz y las categorías. Las
+categorías juntan las 14 ideas de la matriz (cada ejercicio con todas las ideas que usa): Lenguaje y
+principios (vocabulario, los casos especiales del 0, el 1 y el 2, principios y división entera;
+gris), Criterios (amarillo), Llevar a primos (descomposición única, factor común en potencias;
+naranja), Contar divisores (la cantidad, con condición, la suma y el producto; verde), MCD y MCM (por
+exponentes, MCD · MCM = A · B; violeta) y MCD y MCM en problemas (reparto o coincidencia, mismo
+resto, leer qué se pide; rosa). **Las cuatro que son la misma idea que una del nivel 2 llevan su
+color** (`colorN2()`), para que el alumno la reconozca al pasar de nivel; el gris y el amarillo son
+solo del nivel 1. Cada ejercicio va a la categoría de **la idea más avanzada que usa, sin contar
+«leer qué se pide»** (que está en ejercicios de todas); el 11 y el 28 son afirmaciones y van a
+Lenguaje y principios (decisión de Juan). **Autodiagnóstico inicial de 6 ítems** (`D1-I1` a `I6`,
+uno por categoría, de a 3 por diapositiva, de dos minutos como máximo; cinco son el N3, N4, N5, N7 y
+N10 de antes) y **final de 6 con su par**, en otro orden, con los mismos errores. Después del
+inicial, el mapa «¿Qué categoría se cayó?»: cada categoría con su ítem y los ejercicios que se
+traban si falla (los que usan alguna de sus ideas en la matriz). **Los 14 ítems de antes, uno por
+idea, siguen en las Notas** de su categoría (`ITEMS_IDEAS`), con su clave, igual que las ideas de
+cada ejercicio, sus pistas y su resolución. En la barra, el nivel 1 usa nombres cortos (`nav`).
+Verificador: `verificacion/cursillo_divisibilidad_nivel1.py` (los 12 ítems por fuerza bruta y por
+la regla, cada opción desde su error y los pares con los mismos errores; los 14 de antes; el reparto
+contra la matriz, las ideas de cada categoría y los colores, con la diferencia de color perceptual,
+ΔE en CIELAB, de 25 o más entre los nuevos y los del nivel 2; la página y la lámina contra los datos,
+sin títulos en pantalla y sin nada de la clave en la lámina).
 
 **El nivel 2** son los 45 «Ejercicios de aplicación» de Aritmética y Álgebra, que en el sitio se
 llaman **Ejercicios Extra Nivel 2** (así, en cada `fte`), en `divisibilidad-nivel2.js` (lo leen la
@@ -1176,7 +1198,7 @@ diapositiva y en su orden, con las ideas que usa en el título; un autodiagnóst
 propios, uno por idea (vocabulario; sumar o restar a los dos términos; la generatriz; potencias
 negativas y raíces; el orden de las operaciones; qué decimal da; «de» multiplica; las partes de
 un mismo total; de lo que queda; hacia atrás; una variable; dos incógnitas; traducir las frases;
-leer qué se pide) y el mapa. Sin autodiagnóstico final, como el de divisibilidad. 25 de los 40
+leer qué se pide) y el mapa. Sin autodiagnóstico final todavía (divisibilidad ya lo tiene: el plan es pasar este nivel 1 al mismo formato). 25 de los 40
 están también en el material del Poli: van una sola vez, con las dos fuentes (`poli:` y
 `fteP(n, …)`). Los conceptuales (3, 6, 9, 15, 21 y 31) van sin clave. **El nivel 2 son solo los 5
 del Poli que no están en el nivel 1** (4.1-1, 4.1-9, 4.2-9, Cu-2 y Cu-7; lo eligió Juan), con sus

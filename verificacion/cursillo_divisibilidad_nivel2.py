@@ -938,7 +938,9 @@ def controla_lamina():
         mal(f'la lámina usa {m.group(0)}: muestra algo de la clave')
     if '—' in s:
         mal('la lámina tiene una raya')
-    if 'dif(' in s or 'style="--cat:${c.color}; --cat-fondo:${fondoCat(c.color)}"' not in s or "tarjeta(e, `Ejercicio ${e.cod.slice(2)}`)" not in s:
+    # las tarjetas las arma bloqueCat(), la misma para los dos niveles: su color y su título
+    if ('dif(' in s or 'style="--cat:${c.color}; --cat-fondo:${fondoCat(c.color)}"' not in s
+            or 'tarjeta(e, titulo(e))' not in s or "bloqueCat(c, e => `Ejercicio ${e.cod.slice(2)}`)" not in s):
         mal('en la lámina, cada categoría va con su color y cada ejercicio con su número, sin dificultad')
 
 
