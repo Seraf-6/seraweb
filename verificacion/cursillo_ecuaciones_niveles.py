@@ -1,8 +1,8 @@
 """SeraWeb · Cursillo · Ecuaciones algebraicas por niveles.
 
 El nivel 1: los 79 ejercicios propuestos de ecuaciones de Matemáticas esenciales
-(Cursillo Principia, págs. 197 a 208), en seis categorías con su color, y un
-autodiagnóstico de 6 ítems al empezar y 6 al terminar.
+(Cursillo Principia, págs. 197 a 208), en siete categorías con su color, y un
+autodiagnóstico de 7 ítems al empezar y 7 al terminar, de a cuatro y tres por hoja.
 
 Cada ejercicio se resuelve por dos caminos: con sympy (solve, sobre la ecuación
 escrita como en el enunciado) y por otro lado, con fracciones exactas: una lineal,
@@ -963,10 +963,13 @@ def controla_ejercicios():
 
 
 # ══════════════ las categorías ══════════════
-ORDEN_CAT = ['despejar', 'abajo', 'segundo', 'vieta', 'sistemas', 'plantear']
-CATEGORIA_DE_IDEA = {1: 'despejar', 2: 'despejar', 4: 'abajo', 5: 'abajo', 6: 'segundo', 7: 'segundo',
-                     8: 'vieta', 9: 'vieta', 10: 'sistemas', 11: 'sistemas', 13: 'sistemas', 12: 'plantear'}
-NUEVOS = {'despejar', 'abajo', 'segundo', 'vieta', 'sistemas', 'plantear'}
+ORDEN_CAT = ['despejar', 'abajo', 'segundo', 'vieta', 'sistemas', 'cuantas', 'plantear']
+CATEGORIA_DE_IDEA = {1: 'despejar', 2: 'despejar', 4: 'abajo', 5: 'abajo', 6: 'segundo', 7: 'cuantas',
+                     8: 'vieta', 9: 'vieta', 10: 'sistemas', 11: 'cuantas', 13: 'sistemas', 12: 'plantear'}
+# las excepciones a la regla, escritas aparte de las del archivo de datos (4/12/2026)
+EXCEPCIONES = {8: 'despejar', 54: 'despejar', 58: 'segundo'}
+# lo que pidió Juan: cuántos en cada categoría
+CUANTOS = {'despejar': 15, 'abajo': 11, 'segundo': 8, 'vieta': 8, 'sistemas': 15, 'cuantas': 7, 'plantear': 15}
 
 
 def lab(hexa):
@@ -983,7 +986,9 @@ def delta_e(c1, c2):
     return sum((u - v) ** 2 for u, v in zip(lab(c1), lab(c2))) ** 0.5
 
 
-def categoria_de(ideas):
+def categoria_de(ideas, nn=None):
+    if nn in EXCEPCIONES:
+        return EXCEPCIONES[nn]
     cats = [CATEGORIA_DE_IDEA[i] for i in ideas if i in CATEGORIA_DE_IDEA]
     return max(cats, key=ORDEN_CAT.index) if cats else 'despejar'
 
@@ -991,12 +996,18 @@ def categoria_de(ideas):
 def controla_categorias(js):
     print('\nLas categorías: la matriz, el reparto y los colores')
     matriz = {int(nn): [int(i) for i in v.split(',')] for nn, v in
-              re.findall(r'(\d+):\[([\d, ]+)\]', js[js.index('const MATRIZ'):js.index('/* ══════════════ el nivel 1 en seis')])}
+              re.findall(r'(\d+):\[([\d, ]+)\]', js[js.index('const MATRIZ'):js.index('const EXCEPCIONES')])}
     if sorted(matriz) != list(range(1, 80)):
         mal('la matriz no tiene los 79')
+    excep = {int(nn): c for nn, c in re.findall(r"(\d+):\['(\w+)', '[^']+'\]", js[js.index('const EXCEPCIONES'):js.index('const CATS1')])}
+    if excep != EXCEPCIONES:
+        mal(f'las excepciones del archivo de datos no son las de la regla: {excep}')
+    for nn, c in EXCEPCIONES.items():
+        if categoria_de(matriz[nn]) == c:
+            mal(f'{nn} no es una excepción: la regla ya lo manda a {c}')
     cats = re.findall(r"\{ id:'(\w+)', nav:'[^']+', n:(\d), color:'(#[0-9A-F]{6})', nombreColor:'([^']+)'.*?ideas:\[([\d, ]+)\], nums:\[([\d, ]+)\]", js, re.S)
-    if [c[0] for c in cats] != ORDEN_CAT or [int(c[1]) for c in cats] != list(range(1, 7)):
-        mal(f'las categorías no son las seis, en orden: {[c[0] for c in cats]}')
+    if [c[0] for c in cats] != ORDEN_CAT or [int(c[1]) for c in cats] != list(range(1, 8)):
+        mal(f'las categorías no son las siete, en orden: {[c[0] for c in cats]}')
     reparto = {c[0]: [int(v) for v in c[5].split(',')] for c in cats}
     todos = sorted(v for vs in reparto.values() for v in vs)
     if todos != list(range(1, 80)):
@@ -1005,8 +1016,10 @@ def controla_categorias(js):
         if nums != sorted(nums):
             mal(f'{cid}: sus ejercicios no van en el orden de sus números')
         for nn in nums:
-            if categoria_de(matriz[nn]) != cid:
-                mal(f'{nn}: por la matriz va a {categoria_de(matriz[nn])}, y está en {cid}')
+            if categoria_de(matriz[nn], nn) != cid:
+                mal(f'{nn}: por la matriz va a {categoria_de(matriz[nn], nn)}, y está en {cid}')
+        if len(nums) != CUANTOS.get(cid):
+            mal(f'{cid}: tiene {len(nums)} ejercicios, y van {CUANTOS.get(cid)}')
     for c in cats:
         ideas = [int(v) for v in c[4].split(',')]
         if sorted(ideas) != sorted(i for i, cc in CATEGORIA_DE_IDEA.items() if cc == c[0]):
@@ -1087,7 +1100,7 @@ def _():
     return cuadrado_err(3)
 
 
-@item('D1-F5', ['solo x = 5', 'x = 0 y x = −5', 'x = √5 y x = −√5', 'x = 0 y x = 5', 'x = 5 y x = −5'])
+@item('D1-F6', ['solo x = 5', 'x = 0 y x = −5', 'x = √5 y x = −√5', 'x = 0 y x = 5', 'x = 5 y x = −5'])
 def _():
     return cuadrado_err(5)
 
@@ -1128,9 +1141,33 @@ def _():
     return sistema_err(2, 10)
 
 
-@item('D1-F6', ['−7', '5', '9', '4', '13'])
+@item('D1-F7', ['−7', '5', '9', '4', '13'])
 def _():
     return sistema_err(3, 17)
+
+
+def cuantas_err(A1, B1, C1, A2, B2, C2):
+    """cuántas soluciones tiene A1 x + B1 y = C1, A2 x + B2 y = C2: por tipo() y por sympy"""
+    t = tipo(A1, B1, C1, A2, B2, C2)
+    s = solve([Eq(A1*x + B1*y, C1), Eq(A2*x + B2*y, C2)], [x, y], dict=True)
+    por_sympy = 'ninguna' if not s else ('una sola' if all(not v.free_symbols for v in s[0].values()) and len(s[0]) == 2 else 'infinitas')
+    bien = {'determinado': 'una sola', 'indeterminado': 'infinitas', 'incompatible': 'ninguna'}[t]
+    assert bien == por_sympy, (bien, por_sympy)
+    assert A1*B2 == A2*B1 and bien != 'una sola'        # x e y proporcionales: el error tiene sentido
+    return {None: bien, 'supuso que todo sistema de dos ecuaciones tiene una': 'una sola',
+            'lo confundió con una de segundo grado': 'dos',
+            'vio x e y proporcionales y no comparó los independientes': 'ninguna' if bien == 'infinitas' else 'infinitas',
+            'despejó y en función de x y se quedó ahí': 'depende del valor de x'}
+
+
+@item('D1-I6', ['una sola', 'dos', 'infinitas', 'ninguna', 'depende del valor de x'])
+def _():
+    return cuantas_err(1, 2, 3, 2, 4, 5)
+
+
+@item('D1-F5', ['una sola', 'dos', 'infinitas', 'ninguna', 'depende del valor de x'])
+def _():
+    return cuantas_err(1, -3, 2, 3, -9, 6)
 
 
 def plantear_err(a1, b1, a2, b2):
@@ -1143,7 +1180,7 @@ def plantear_err(a1, b1, a2, b2):
             'pasó el 4 sin cambiarle el signo': txt(sol(lambda t: (a1 - a2)*t + (b1 + b2) if b2 == -4 else (a1 - a2)*t - (b2 + b1)))}
 
 
-@item('D1-I6', ['9', '14', '17', '1', '22'])
+@item('D1-I7', ['9', '14', '17', '1', '22'])
 def _():
     # 2x + 5 = 3x − 4: pasar el −4 sin cambiar el signo da x = 5 − 4
     d = plantear_err(2, 5, 3, -4)
@@ -1190,11 +1227,16 @@ def controla_diag(pag):
             if not par or errores[par][0] != errs:
                 mal(f'{cod}: no tiene los mismos errores que su par {par}')
     finales = [errores[c][1] for c in sorted(errores) if c.startswith('D1-F')]
-    if sorted(finales) != [f'D1-I{i}' for i in range(1, 7)] or finales == [f'D1-I{i}' for i in range(1, 7)]:
+    if sorted(finales) != [f'D1-I{i}' for i in range(1, 8)] or finales == [f'D1-I{i}' for i in range(1, 8)]:
         mal(f'los finales no son un par de cada inicial, en otro orden: {finales}')
-    letras_i = ''.join(LETRAS[[o for _, o, _ in opciones_de(bloques[f"D1-I{i}"][1])].index(True)] for i in range(1, 7))
-    letras_f = ''.join(LETRAS[[o for _, o, _ in opciones_de(bloques[f"D1-F{i}"][1])].index(True)] for i in range(1, 7))
-    print(f'  12 ítems, cada opción rehecha; las correctas: inicial {letras_i}, final {letras_f}')
+    letras_i = ''.join(LETRAS[[o for _, o, _ in opciones_de(bloques[f"D1-I{i}"][1])].index(True)] for i in range(1, 8))
+    letras_f = ''.join(LETRAS[[o for _, o, _ in opciones_de(bloques[f"D1-F{i}"][1])].index(True)] for i in range(1, 8))
+    # las hojas: de a cuatro, y la última no queda con uno solo
+    for nombre in ('inicial', 'final'):
+        mm = re.search(r"porHoja:(\d+), nombre:'Nivel 1 · Autodiagnóstico " + nombre, pag)
+        if not mm or mm.group(1) != '4':
+            mal(f'el autodiagnóstico {nombre}: las hojas no son de a cuatro y tres')
+    print(f'  14 ítems, cada opción rehecha; las correctas: inicial {letras_i}, final {letras_f}')
 
 
 def controla_pagina(js):

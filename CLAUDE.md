@@ -1234,17 +1234,25 @@ la clase del 4/12, unidad 9 de Aritmética y Álgebra) tiene el formato de fracc
 ahora tiene solo el nivel 1** (el 2 y el 3, «por venir»): **los 79 ejercicios propuestos de ecuaciones
 de *Matemáticas esenciales*** (págs. 197 a 208; el PDF escaneado es
 `cursillo/Presentaciones…/Ejercitario_Principia_Ecuaciones.pdf`): lineales (1 a 30), de segundo grado
-(31 a 59) y sistemas (60 a 79). Se proyectan los 79 (lo decidió Juan). **Seis categorías con su
-color** (`CATS1` en `ecuaciones-niveles.js`): Despejar (el menos reparte, sacar los denominadores;
-azul), La x abajo, letras y raíces (los valores prohibidos, literales y radicales; naranja), Segundo
-grado (resolver, el discriminante; verde), Suma y producto de las raíces (Vieta y las condiciones
-sobre las raíces; violeta), Sistemas (resolver, clasificar y plantear con dos incógnitas; rosa) y
-Plantear (con una incógnita; marrón). Cada ejercicio va a la categoría de la idea más avanzada que
-usa en la matriz de 14 ideas (`IDEAS` y `MATRIZ`), sin contar «leer qué se pide» ni el vocabulario
-de los números; si no le queda ninguna, a Despejar. El 38 va a Suma y producto, y los problemas que
-se plantean con dos incógnitas (22, 50, 51 y 78) a Sistemas (lo decidió Juan). Autodiagnóstico
-inicial de 6 ítems propios y final de 6 con su par, en otro orden, con los mismos errores (escritos
-sin números, para que sirvan a los dos). **El escaneo y las claves tienen muchos problemas**, y cada
+(31 a 59) y sistemas (60 a 79). Se proyectan los 79 (lo decidió Juan). **Siete categorías con su
+color** (`CATS1` en `ecuaciones-niveles.js`; las reordenó Juan el 3/12/2026, la víspera de la clase):
+Despejar (el menos reparte, sacar los denominadores, despejar con letras; azul, 15), Soluciones que
+no sirven (la x en un denominador y las raíces que se elevan al cuadrado: pueden aparecer soluciones
+falsas y se verifica al final; naranja, 11), Segundo grado (resolver; verde, 8), Suma y producto de
+las raíces (Vieta y las condiciones sobre las raíces; violeta, 8), Sistemas (resolver y plantear con
+dos incógnitas; rosa, 15), **¿Cuántas soluciones?** (el discriminante y clasificar un sistema: la
+misma pregunta, decidir cuántas soluciones hay sin resolver; turquesa, 7) y Plantear (con una
+incógnita; marrón, 15). Cada ejercicio va a la categoría de la idea más avanzada que usa en la
+matriz de 14 ideas (`IDEAS` y `MATRIZ`), en ese orden, sin contar «leer qué se pide» ni el
+vocabulario de los números; si no le queda ninguna, a Despejar. El discriminante (7) y clasificar
+(11) son de «¿Cuántas soluciones?». El 38 va a Suma y producto, y los problemas que se plantean con
+dos incógnitas (22, 50, 51 y 78) a Sistemas (lo decidió Juan). **Las excepciones a la regla** están
+en `EXCEPCIONES`, con su motivo, y salen en las Notas del mapa: el 8 y el 54 a Despejar (despejar con
+letras: los valores prohibidos del 54 no salen nunca) y el 58 a Segundo grado (usa el
+discriminante, pero es leer la gráfica). Autodiagnóstico inicial de 7 ítems propios y final de 7 con
+su par, en otro orden, con los mismos errores (escritos sin números, para que sirvan a los dos), de
+a cuatro y tres por hoja (`porHoja:4`; con cuatro en fila, la letra un poco más chica). En la barra,
+Segundo grado se llama «2.º grado»: con ocho botones, si no, bajaba a otro renglón. **El escaneo y las claves tienen muchos problemas**, y cada
 uno va con su `dudoso` (en las Notas del ejercicio y en las de la unidad): el borde cortado (21, 24,
 26, la E del 57, del 72 y del 73), opciones repetidas (31, 42, 59; en el 49, cuatro opciones valen
 80/3), erratas (18, 34, 54, 65), lecturas (3, 28, 29, 37, 55, 77), un sistema que no da lo que
@@ -1255,8 +1263,9 @@ tienen una opción correcta impresa: van sin clave (`sinClave`), con la respuest
 por dos puntos con fracciones; una de segundo grado, por la resolvente; un problema o un sistema, por
 fuerza bruta; las afirmaciones, una por una; las opciones tal cual, leídas con un lector de los
 literales de la página; la letra, los dudosos, las tres pistas; el reparto contra la matriz y los
-colores, con ΔE de 25 o más; los 12 ítems con cada opción desde su error y los pares; que la lámina
-no lea la clave).
+colores, con ΔE de 25 o más; cuántos van en cada categoría y las excepciones, escritas aparte; los 14
+ítems con cada opción desde su error y los pares, y las hojas de a cuatro; que la lámina no lea la
+clave).
 
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de

@@ -2,7 +2,7 @@
 
    El nivel 1 son los 79 ejercicios propuestos de ecuaciones de Matemáticas esenciales
    (Cursillo Principia, págs. 197 a 208): lineales (1 a 30), de segundo grado (31 a 59)
-   y sistemas (60 a 79), en seis categorías con su color. El nivel 2 está por venir.
+   y sistemas (60 a 79), en siete categorías con su color. El nivel 2 está por venir.
 
    Este archivo lo leen dos páginas:
      · ecuaciones-niveles.html, la clase por niveles;
@@ -643,8 +643,10 @@ const fondoCat = color => {
    Cada ejercicio con todas las ideas que usa. Va a la categoría de la idea más avanzada
    que usa, en el orden de las categorías, sin contar «leer qué se pide» (3) ni el
    vocabulario de los números (14), que están en ejercicios de todas; si no le queda
-   ninguna, va a Despejar. Los problemas que se plantean con dos incógnitas van a
-   Sistemas (lo decidió Juan, 3/12/2026). */
+   ninguna, va a Despejar. El discriminante (7) y clasificar un sistema (11) son de
+   «¿Cuántas soluciones?». Los problemas que se plantean con dos incógnitas van a
+   Sistemas (lo decidió Juan, 3/12/2026). Las excepciones a la regla, con su motivo, están
+   en EXCEPCIONES (4/12/2026). */
 const IDEAS = { 1:'El menos reparte', 2:'Sacar los denominadores', 3:'Leer qué se pide',
   4:'La x abajo: los valores prohibidos', 5:'Letras y raíces', 6:'Resolver la de segundo grado',
   7:'El discriminante', 8:'Suma y producto de las raíces', 9:'Una condición sobre las raíces',
@@ -659,25 +661,34 @@ const MATRIZ = { 1:[3], 2:[1, 3], 3:[1, 3], 4:[1, 3], 5:[1, 2, 3], 6:[2, 3], 7:[
   61:[10, 3], 62:[10, 14], 63:[10, 3], 64:[10, 14], 65:[10, 3], 66:[10, 3, 14], 67:[10, 14], 68:[10, 5], 69:[10, 5], 70:[11],
   71:[11], 72:[11], 73:[10], 74:[11], 75:[11], 76:[12, 4, 6], 77:[12, 6], 78:[13, 10], 79:[12, 4, 6] };
 
-/* ══════════════ el nivel 1 en seis categorías ══════════════ */
+/* las excepciones: el ejercicio, la categoría a la que va y por qué */
+const EXCEPCIONES = {
+  8:['despejar', 'despejar con letras: no hay valores prohibidos que importen ni raíces que se elevan'],
+  54:['despejar', 'despejar con letras y racionalizar: los valores prohibidos (0 y a) no salen nunca, y la x no está bajo una raíz'],
+  58:['segundo', 'usa el discriminante, pero es leer la gráfica: los cortes, el vértice y las raíces complejas'] };
+
+/* ══════════════ el nivel 1 en siete categorías ══════════════ */
 const N1_POR_N = Object.fromEntries(NIVEL1.map(e => [e.n, e]));
 const CATS1 = { categorias:[
   { id:'despejar', nav:'Despejar', n:1, color:'#1F6FD1', nombreColor:'azul', corto:'Despejar', nombre:'Despejar',
-    ideas:[1, 2], nums:[1, 2, 3, 4, 5, 6, 12, 14, 15, 16, 18, 19, 20],
+    ideas:[1, 2], nums:[1, 2, 3, 4, 5, 6, 8, 12, 14, 15, 16, 18, 19, 20, 54],
     idea:'Primero se sacan los paréntesis (el menos de adelante cambia todos los signos) y los denominadores (todo por el MCM). Después, las x a un lado y los números al otro. Al final, leer qué se pide: el opuesto, el cuadrado, el doble.' },
-  { id:'abajo', nav:'La x abajo', n:2, color:'#F07C00', nombreColor:'naranja', corto:'La x abajo, letras y raíces', nombre:'La x abajo, letras y raíces',
-    ideas:[4, 5], nums:[7, 8, 9, 10, 11, 13, 17, 44, 45, 48, 53, 54, 55],
-    idea:'Si la x está en un denominador, se factoriza y se multiplica todo por el MCM; los valores que anulan un denominador no pueden ser solución. Las letras se tratan como números, y una raíz se va elevando al cuadrado.' },
-  { id:'segundo', nav:'Segundo grado', n:3, color:'#2E9E44', nombreColor:'verde', corto:'Segundo grado', nombre:'Segundo grado: resolver',
-    ideas:[6, 7], nums:[31, 36, 39, 40, 41, 42, 43, 52, 58],
-    idea:'Todo a un lado e igualado a cero: se factoriza o se usa la resolvente. El discriminante, b² − 4ac, dice cómo son las raíces: dos distintas, una doble o ninguna real.' },
+  { id:'abajo', nav:'No sirven', n:2, color:'#F07C00', nombreColor:'naranja', corto:'Soluciones que no sirven', nombre:'Soluciones que no sirven',
+    ideas:[4, 5], nums:[7, 9, 10, 11, 13, 17, 44, 45, 48, 53, 55],
+    idea:'Al multiplicar por algo que tiene x, o al elevar al cuadrado, pueden aparecer soluciones que no sirven. Antes de empezar se anotan los valores que anulan un denominador; al final, cada solución se reemplaza en la ecuación original.' },
+  { id:'segundo', nav:'2.º grado', n:3, color:'#2E9E44', nombreColor:'verde', corto:'Segundo grado', nombre:'Segundo grado: resolver',
+    ideas:[6], nums:[31, 36, 39, 40, 41, 42, 43, 58],
+    idea:'Todo a un lado e igualado a cero: se factoriza o se usa la resolvente. Nunca se divide por x: se perdería la raíz 0.' },
   { id:'vieta', nav:'Suma y producto', n:4, color:'#7B3FB5', nombreColor:'violeta', corto:'Suma y producto', nombre:'Suma y producto de las raíces',
-    ideas:[8, 9], nums:[32, 33, 34, 35, 37, 38, 56, 57, 59],
+    ideas:[8, 9], nums:[32, 34, 35, 37, 38, 56, 57, 59],
     idea:'Sin resolver: las raíces de ax² + bx + c = 0 suman −b/a y su producto es c/a. Una condición sobre las raíces (una el doble de la otra, la suma de los cubos) se escribe con la suma y el producto.' },
   { id:'sistemas', nav:'Sistemas', n:5, color:'#E0408A', nombreColor:'rosa', corto:'Sistemas', nombre:'Sistemas',
-    ideas:[10, 11, 13], nums:[22, 50, 51, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 78],
-    idea:'Se despeja una letra y se reemplaza, o se suman las ecuaciones para que una se vaya. Si los coeficientes de x e y son proporcionales, no hay una sola solución: infinitas si los independientes también lo son, ninguna si no.' },
-  { id:'plantear', nav:'Plantear', n:6, color:'#8D5524', nombreColor:'marrón', corto:'Plantear', nombre:'Plantear',
+    ideas:[10, 13], nums:[22, 50, 51, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 73, 78],
+    idea:'Se despeja una letra y se reemplaza, o se suman las ecuaciones para que una se vaya. En un problema con dos cosas que no se saben, se llama x a una e y a la otra, y cada dato da una ecuación.' },
+  { id:'cuantas', nav:'¿Cuántas?', n:6, color:'#0097A7', nombreColor:'turquesa', corto:'¿Cuántas soluciones?', nombre:'¿Cuántas soluciones?',
+    ideas:[7, 11], nums:[33, 52, 70, 71, 72, 74, 75],
+    idea:'Se sabe sin resolver: en segundo grado, por el signo de b² − 4ac; en un sistema, comparando los coeficientes. Es la misma pregunta en los dos temas.' },
+  { id:'plantear', nav:'Plantear', n:7, color:'#8D5524', nombreColor:'marrón', corto:'Plantear', nombre:'Plantear',
     ideas:[12], nums:[21, 23, 24, 25, 26, 27, 28, 29, 30, 46, 47, 49, 76, 77, 79],
     idea:'Se llama x a lo que no se sabe, se traduce cada frase a una igualdad y se resuelve. Al final, se lee otra vez qué se pide.' },
 ].map(c => ({ ...c, ejercicios:c.nums.map(n => N1_POR_N[n]) })) };
