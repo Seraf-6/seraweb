@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numeración y operaciones: ejercicios por niveles · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: los ejercicios de sistema de numeración y de operaciones fundamentales por niveles, con su autodiagnóstico y sus ejercicios por categoría.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* el mapa: una tabla por unidad, lado a lado */
+.mapa2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4em; align-items:start}
+.mapa2 .reglas{width:100%; font-size:.85em}
+@media (max-width:700px){ .mapa2{grid-template-columns:minmax(0,1fr)} }
+/* las opciones del autodiagnóstico: cortas, en tres columnas */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.6em}
+/* con cuatro tarjetas en fila: las opciones en dos columnas, y las que son una frase en una */
+body[data-solo="1"] .diagnostico-diapo .mc-grilla:has(> :nth-child(4)) .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-solo="1"] :is(#mc-D1-I4,#mc-D1-F2,#mc-D1-I6,#mc-D1-F5,#mc-D1-I9,#mc-D1-F11,#mc-D1-I11,#mc-D1-F10,#mc-D1-I8,#mc-D1-F7) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+/* los autodiagnósticos: cuatro y tres por hoja, todas en fila */
+@media (min-width:701px){ body[data-solo="1"] .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-solo="1"] .diagnostico-diapo .mc-grilla:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))} }
+/* con cuatro en fila, la letra un poco más chica y las opciones más juntas */
+body[data-solo="1"] .diagnostico-diapo .mc-grilla:has(> :nth-child(4)) .mc{font-size:.9em}
+body[data-solo="1"] .diagnostico-diapo .mc-grilla:has(> :nth-child(4)) .mc-ops{row-gap:.2em}
+body[data-solo="1"] .envoltura:has(.diagnostico-diapo.activa){max-width:none}
+/* la entrada, a lo ancho y sin la lista de temas (está en la barra) */
+body[data-solo="1"] .envoltura:has(.intro.activa){max-width:none}
+body[data-solo="1"] #recorrido{display:none}
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+/* los ejercicios: de qué ejercicio salen y sus afirmaciones */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* los de enunciado más largo, con la letra un poco más chica */
+body[data-solo="1"] :is(#prob-N-1,#prob-N-6,#prob-N-9,#prob-N-10,#prob-N-14,#prob-N-17,#prob-N-20,#prob-N-21,#prob-N-22,#prob-N-24,#prob-N-25,#prob-N-26,#prob-O-1,#prob-O-5,#prob-O-14,#prob-O-19,#prob-O-22,#prob-O-29,#prob-O-37,#prob-O-40) .mc-enun{font-size:1.15em; line-height:1.3}
+body[data-solo="1"] :is(#prob-N-25,#prob-N-26,#prob-O-5) .mc-enun{font-size:1em}
+body[data-solo="1"] :is(#prob-N-1,#prob-N-6,#prob-N-9,#prob-N-10,#prob-N-14,#prob-N-20,#prob-N-21,#prob-N-24,#prob-N-25,#prob-N-26,#prob-O-1,#prob-O-5,#prob-O-14,#prob-O-19,#prob-O-22) .afirm{margin:.1em 0 .15em 1em}
+/* la entrada: una tarjeta por nivel */
+.niveles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; margin:.6em 0}
+.nivel{display:block; padding:.8em 1em; border:2px solid var(--acento); border-radius:12px; background:var(--papel);
+  color:var(--tinta); text-decoration:none}
+a.nivel:hover{background:var(--papel-2)}
+.nivel b{display:block; font-family:var(--sans); font-size:1.15em; color:var(--acento)}
+.nivel span{display:block; margin-top:.3em; font-size:.92em; line-height:1.35}
+.nivel i{display:block; margin-top:.45em; font-family:var(--sans); font-style:normal; font-size:.82em; color:var(--lapiz)}
+.nivel.por-venir{border-style:dashed; border-color:var(--linea-fuerte)}
+.nivel.por-venir b{color:var(--lapiz)}
+/* cada categoría con su color (el de numeracion-niveles.js) */
+.cat2 .mc, .mc.cat2{border:4px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.cat2.teoria-diapo{--cajon:var(--cat); --cajon-suave:var(--cat-fondo)}
+.cat2.teoria-diapo .teoria-enun{color:#1B1B1B}
+.cat2.teoria-diapo .cajon-chip{color:var(--tinta)}
+.pinta{display:inline-block; width:.9em; height:.9em; margin-right:.45em; border-radius:3px; vertical-align:-.08em;
+  background:var(--cat); print-color-adjust:exact; -webkit-print-color-adjust:exact}
+/* las reglas de la idea de cada categoría */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.05em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+.reglas .unidad th{padding-top:.5em; color:var(--tinta); font-size:.75em; letter-spacing:.06em; text-transform:uppercase}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+@media (max-width:700px){
+  .niveles{grid-template-columns:minmax(0,1fr)}
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .mc-grilla, .mc, .mc-enun{min-width:0; max-width:100%}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Numeración y operaciones: ejercicios por niveles</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Numeración y operaciones: ejercicios por niveles</h1>
+    <p class="bajada">«Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.»<span class="firma">George Pólya, How to Solve It, 1945</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidades 1 y 2</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una parte">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidades 1 y 2 · ejercicios por niveles</p>
+    <h2>Elegí tu nivel</h2>
+    <div class="niveles">
+      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Los ejercicios de numeración y de operaciones
+        fundamentales de Matemáticas esenciales en 11 categorías, con su autodiagnóstico inicial y final (11 ítems cada uno).</span><i>Empezá acá.</i></a>
+      <span class="nivel por-venir"><b>Nivel 2</b><span>Por venir.</span></span>
+      <span class="nivel por-venir"><b>Nivel 3</b><span>Por venir.</span></span>
+    </div>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="numeracion-niveles-lamina.html">La lámina de los niveles, para imprimir →</a></p>
+  </section>
+
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Sistema de numeración y números reales, y
+    operaciones fundamentales (unidades 1 y 2 de Aritmética y Álgebra). El nivel 1 sale de los
+    ejercicios propuestos de Matemáticas esenciales. Los autodiagnósticos son propios. Cada
+    respuesta y cada opción están verificadas en
+    <span class="ec">verificacion/cursillo_numeracion_niveles.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="numeracion-niveles.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+/* ══════════════ NIVEL 1: Matemáticas esenciales, numeración y operaciones ══════════════
+   Las once categorías, sus colores y sus ejercicios están en numeracion-niveles.js (los lee
+   también la lámina). Acá, lo que se proyecta: los dos autodiagnósticos, la portada, el
+   mapa, la idea de cada categoría y las Notas. */
+const CAT1 = CATS1.categorias;
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+const nombreDe = e => e.num || e.cod;
+
+/* ── los autodiagnósticos: un ítem por categoría ──
+   Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico, y
+   el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los mismos
+   errores que su par, con otros números, en otro orden: primero los de la unidad 1 y
+   después los de la unidad 2. Todo se recalcula en el verificador. */
+const DIAG_N1 = {
+  porHoja:4, nombre:'Nivel 1 · Autodiagnóstico inicial', tras:'portada-n1',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Once ítems, uno por categoría, de dos minutos como máximo cada uno: los seis primeros
+      son de numeración y los otros cinco, de operaciones. El que falla uno empieza por esa
+      categoría. Que lo hagan solos y en papel, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <ul>${CAT1.map(c => `<li><b>D1-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ejercicios ${c.nums.join(', ')}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D1-I1', enun:'Una centena de decena de millar equivale a:', opciones:[
+      { t:'100.000', error:'se saltó la palabra del medio' },
+      { t:'1.110', error:'sumó las palabras en lugar de multiplicarlas' },
+      { t:'1.000.000', ok:true },
+      { t:'10.000.000', error:'tomó la centena como 10³: contó sus cifras' },
+      { t:'1.000', error:'leyó solo la última palabra' } ] },
+    { cod:'D1-I2', enun:'(25 centésimas + 750 milésimas) por 4 decenas es igual a:', opciones:[
+      { t:'4', error:'tomó el multiplicador como unidades' },
+      { t:'40', ok:true },
+      { t:'310', error:'leyó el segundo sumando un orden más arriba' },
+      { t:'130', error:'leyó el primer sumando un orden más arriba' },
+      { t:'3.100', error:'operó con los números sin pasarlos a unidades' } ] },
+    { cod:'D1-I3', enun:'En 835.172, la suma de las cifras de orden par es:', opciones:[
+      { t:'6', error:'contó los órdenes desde la izquierda' },
+      { t:'10', error:'sumó las cifras pares en valor' },
+      { t:'26', error:'sumó todas las cifras' },
+      { t:'20', ok:true },
+      { t:'805.070', error:'sumó los valores relativos' } ] },
+    { cod:'D1-I4', enun:'En 46.285 se cambia el 6 por 9 y el 8 por 3. El número:', opciones:[
+      { t:'disminuye 2', error:'cambió las cifras sin su valor posicional' },
+      { t:'aumenta 3.050', error:'sumó los cambios sin mirar el signo' },
+      { t:'disminuye 2.950', error:'restó al revés: cifra vieja menos cifra nueva' },
+      { t:'aumenta 2.500', error:'contó la segunda cifra un orden más arriba' },
+      { t:'aumenta 2.950', ok:true } ] },
+    { cod:'D1-I5', enun:`Si ${M('a')} y ${M('b')} son enteros, no es necesariamente entero:`, opciones:[
+      { t:`${M('a − b')}`, error:'confundió los enteros con los naturales' },
+      { t:`${M('−a')}`, error:'creyó que un negativo no es entero' },
+      { t:`${M('a/b')}`, ok:true },
+      { t:`${M('a · b')}`, error:'creyó que con b = 0 el producto no es entero' },
+      { t:'todos son enteros', error:'probó con un solo ejemplo que da bien' } ] },
+    { cod:'D1-I6', enun:'La afirmación falsa es:', opciones:[
+      { t:'√2 es irracional', error:'creyó que toda raíz es racional' },
+      { t:'−3 es racional', error:'creyó que los negativos no son racionales' },
+      { t:'√4 es irracional', ok:true },
+      { t:'0,5 es racional', error:'creyó que un decimal no es racional' },
+      { t:'π es real', error:'creyó que los irracionales no son reales' } ] },
+    { cod:'D1-I7', enun:`${M('10 − [4 − (6 − 9)]')} es igual a:`, opciones:[
+      { t:'21', error:'sacó el paréntesis sin cambiar los signos' },
+      { t:'3', ok:true },
+      { t:'9', error:'restó al revés adentro del paréntesis' },
+      { t:'−9', error:'restó de izquierda a derecha sin mirar los agrupamientos' },
+      { t:'17', error:'sumó el corchete en lugar de restarlo' } ] },
+    { cod:'D1-I8', enun:'En una resta, la suma del minuendo, el sustraendo y la diferencia es 300. El minuendo es:', opciones:[
+      { t:'100', error:'repartió la suma en tres partes iguales' },
+      { t:'300', error:'tomó la suma como el minuendo' },
+      { t:'150', ok:true },
+      { t:'600', error:'multiplicó por 2 en lugar de dividir' },
+      { t:'no se puede saber', error:'creyó que faltan datos' } ] },
+    { cod:'D1-I9', enun:'Se suma 7 al minuendo y se resta 5 al sustraendo. La diferencia:', opciones:[
+      { t:'aumenta 2', error:'trató el cambio del sustraendo como el del minuendo' },
+      { t:'no varía', error:'creyó que los cambios se compensan' },
+      { t:'aumenta 7', error:'miró solo el minuendo' },
+      { t:'disminuye 12', error:'le cambió el signo al resultado' },
+      { t:'aumenta 12', ok:true } ] },
+    { cod:'D1-I10', enun:'En una división, el divisor es 6, el cociente 8 y el resto 5. El dividendo es:', opciones:[
+      { t:'48', error:'se olvidó del resto' },
+      { t:'88', error:'sumó el resto al divisor antes de multiplicar' },
+      { t:'43', error:'restó el resto' },
+      { t:'19', error:'sumó los tres números' },
+      { t:'53', ok:true } ] },
+    { cod:'D1-I11', enun:`Al dividir 47 entre 6, el resto por exceso ${M('r′')} y el cociente por exceso ${M('q′')} son:`, opciones:[
+      { t:`${M('r′ = 5, q′ = 7')}`, error:'dio la división por defecto' },
+      { t:`${M('r′ = 1, q′ = 8')}`, ok:true },
+      { t:`${M('r′ = 7, q′ = 8')}`, error:'tomó el resto por exceso como el cociente por defecto' },
+      { t:`${M('r′ = 1, q′ = 7')}`, error:'no le sumó 1 al cociente' },
+      { t:`${M('r′ = 5, q′ = 8')}`, error:'dejó el resto por defecto' } ] },
+  ],
+};
+const DIAG_N1_FINAL = {
+  porHoja:4, nombre:'Nivel 1 · Autodiagnóstico final',
+  consigna:'Ahora, los de salida: cada uno hace solo los ítems de las categorías en las que trabajó. En papel, solos.',
+  notas:`<p>Once ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    primero los de numeración (F1 a F6) y después los de operaciones (F7 a F11). <b>Cada uno hace
+    solo los de las categorías en las que trabajó</b>: el color del ítem dice la categoría.</p>
+    <p>F1 es el par del I2, F2 del I4, F3 del I1, F4 del I3, F5 del I6, F6 del I5, F7 del I8,
+    F8 del I10, F9 del I7, F10 del I11 y F11 del I9.</p>`,
+  items:[
+    { cod:'D1-F1', par:'D1-I2', enun:'(35 décimas + 1.500 milésimas) por 3 centenas es igual a:', opciones:[
+      { t:'5.550', error:'leyó el segundo sumando un orden más arriba' },
+      { t:'15', error:'tomó el multiplicador como unidades' },
+      { t:'4.605', error:'operó con los números sin pasarlos a unidades' },
+      { t:'10.950', error:'leyó el primer sumando un orden más arriba' },
+      { t:'1.500', ok:true } ] },
+    { cod:'D1-F2', par:'D1-I4', enun:'En 73.518 se cambia el 3 por 1 y el 1 por 6. El número:', opciones:[
+      { t:'aumenta 1.950', error:'restó al revés: cifra vieja menos cifra nueva' },
+      { t:'disminuye 1.950', ok:true },
+      { t:'aumenta 3', error:'cambió las cifras sin su valor posicional' },
+      { t:'disminuye 2.050', error:'sumó los cambios sin mirar el signo' },
+      { t:'disminuye 1.500', error:'contó la segunda cifra un orden más arriba' } ] },
+    { cod:'D1-F3', par:'D1-I1', enun:'Una centena de decena de millón equivale a:', opciones:[
+      { t:'1.000.000', error:'leyó solo la última palabra' },
+      { t:'100.000.000', error:'se saltó la palabra del medio' },
+      { t:'10.000.000.000', error:'tomó la centena como 10³: contó sus cifras' },
+      { t:'1.000.000.000', ok:true },
+      { t:'1.000.110', error:'sumó las palabras en lugar de multiplicarlas' } ] },
+    { cod:'D1-F4', par:'D1-I3', enun:'En 728.364, la suma de las cifras de orden par es:', opciones:[
+      { t:'21', ok:true },
+      { t:'20', error:'sumó las cifras pares en valor' },
+      { t:'9', error:'contó los órdenes desde la izquierda' },
+      { t:'708.060', error:'sumó los valores relativos' },
+      { t:'30', error:'sumó todas las cifras' } ] },
+    { cod:'D1-F5', par:'D1-I6', enun:'La afirmación falsa es:', opciones:[
+      { t:'−7 es racional', error:'creyó que los negativos no son racionales' },
+      { t:'1,5 es racional', error:'creyó que un decimal no es racional' },
+      { t:'√3 es irracional', error:'creyó que toda raíz es racional' },
+      { t:'√2 es real', error:'creyó que los irracionales no son reales' },
+      { t:'√25 es irracional', ok:true } ] },
+    { cod:'D1-F6', par:'D1-I5', enun:`Si ${M('a')} y ${M('b')} son enteros, no es necesariamente entero:`, opciones:[
+      { t:'todos son enteros', error:'probó con un solo ejemplo que da bien' },
+      { t:`${M('a · b')}`, error:'creyó que con b = 0 el producto no es entero' },
+      { t:`${M('a − b')}`, error:'confundió los enteros con los naturales' },
+      { t:`${M(`${Q('a + b', 2)}`)}`, ok:true },
+      { t:`${M('−a')}`, error:'creyó que un negativo no es entero' } ] },
+    { cod:'D1-F7', par:'D1-I8', enun:'En una resta, la suma del minuendo, el sustraendo y la diferencia es 480. El minuendo es:', opciones:[
+      { t:'no se puede saber', error:'creyó que faltan datos' },
+      { t:'960', error:'multiplicó por 2 en lugar de dividir' },
+      { t:'160', error:'repartió la suma en tres partes iguales' },
+      { t:'240', ok:true },
+      { t:'480', error:'tomó la suma como el minuendo' } ] },
+    { cod:'D1-F8', par:'D1-I10', enun:'En una división, el divisor es 9, el cociente 7 y el resto 4. El dividendo es:', opciones:[
+      { t:'91', error:'sumó el resto al divisor antes de multiplicar' },
+      { t:'67', ok:true },
+      { t:'20', error:'sumó los tres números' },
+      { t:'63', error:'se olvidó del resto' },
+      { t:'59', error:'restó el resto' } ] },
+    { cod:'D1-F9', par:'D1-I7', enun:`${M('12 − [5 − (3 − 8)]')} es igual a:`, opciones:[
+      { t:'18', error:'sacó el paréntesis sin cambiar los signos' },
+      { t:'12', error:'restó al revés adentro del paréntesis' },
+      { t:'22', error:'sumó el corchete en lugar de restarlo' },
+      { t:'2', ok:true },
+      { t:'−4', error:'restó de izquierda a derecha sin mirar los agrupamientos' } ] },
+    { cod:'D1-F10', par:'D1-I11', enun:`Al dividir 59 entre 8, el resto por exceso ${M('r′')} y el cociente por exceso ${M('q′')} son:`, opciones:[
+      { t:`${M('r′ = 3, q′ = 8')}`, error:'dejó el resto por defecto' },
+      { t:`${M('r′ = 5, q′ = 7')}`, error:'no le sumó 1 al cociente' },
+      { t:`${M('r′ = 3, q′ = 7')}`, error:'dio la división por defecto' },
+      { t:`${M('r′ = 7, q′ = 8')}`, error:'tomó el resto por exceso como el cociente por defecto' },
+      { t:`${M('r′ = 5, q′ = 8')}`, ok:true } ] },
+    { cod:'D1-F11', par:'D1-I9', enun:'Se resta 4 al minuendo y se suma 6 al sustraendo. La diferencia:', opciones:[
+      { t:'disminuye 10', ok:true },
+      { t:'aumenta 10', error:'le cambió el signo al resultado' },
+      { t:'aumenta 2', error:'trató el cambio del sustraendo como el del minuendo' },
+      { t:'disminuye 4', error:'miró solo el minuendo' },
+      { t:'no varía', error:'creyó que los cambios se compensan' } ] },
+  ],
+};
+
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a, cl]) =>
+  `<tr${cl ? ` class="${cl}"` : ''}><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const muestra = c => `<span class="pinta" style="--cat:${c.color}"></span>`;
+
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta */
+const IDEAS_N1 = {
+  compuestas:{ pregunta:'¿Cuántas unidades son una decena de centena de millar?',
+    html:reglas(['Decena', '10'], ['Centena', '10²'], ['Millar', '10³'], ['Millón', '10⁶'],
+                ['Décima, centésima, milésima', '10⁻¹, 10⁻², 10⁻³'],
+                ['Se multiplican', 'decena de centena de millar = 10 · 10² · 10³ = 10⁶']),
+    revela:'10 · 10² · 10³ = 10⁶: un millón. Los exponentes se suman.' },
+  operar:{ pregunta:'¿Cuánto es 250 centésimas más 1.500 milésimas?',
+    html:reglas(['1. A número', '250 centésimas = 2,5; 1.500 milésimas = 1,5'],
+                ['2. Se opera', '2,5 + 1,5 = 4'],
+                ['3. Se vuelve a nombrar', '4 = 40 décimas = 4.000 milésimas']),
+    revela:'2,5 + 1,5 = 4. Recién al final se compara con lo que dicen las opciones.' },
+  orden:{ pregunta:'En 52.736, ¿de qué orden es el 2?',
+    html:reglas(['Orden', 'se cuenta desde la derecha: las unidades son el 1.°'],
+                ['Suborden', 'después de la coma: las décimas son el 1.°'],
+                ['Valor absoluto', 'la cifra sola: el 7'],
+                ['Valor relativo', 'la cifra por su lugar: 700'],
+                ['Clase y período', 'una clase son 3 órdenes; un período, 6']),
+    revela:'Desde la derecha: 6 (1.°), 3 (2.°), 7 (3.°), 2 (4.°). El 2 es de 4.° orden.' },
+  cambiar:{ pregunta:'En 5.381, si el 3 pasa a ser un 7, ¿cuánto cambia el número?',
+    html:reglas(['El cambio', '(cifra nueva − cifra vieja) · su valor posicional'],
+                ['Positivo', 'aumenta'], ['Negativo', 'disminuye'],
+                ['Varias cifras', 'se suman los cambios, cada uno con su signo']),
+    revela:'(7 − 3) · 100 = 400: aumenta 400 (5.781 − 5.381).' },
+  siempre:{ pregunta:'¿La resta de dos naturales es siempre natural?',
+    html:reglas(['«Siempre»', 'alcanza un contraejemplo para decir que no'],
+                ['Contraejemplos', 'b = 0; a menor que b; un negativo; 1 : 2'],
+                ['«Puede ser»', 'alcanza un ejemplo para decir que sí']),
+    revela:'No: 2 − 5 = −3. Un solo contraejemplo alcanza.' },
+  conjuntos:{ pregunta:'¿El 5 es racional?',
+    html:reglas(['N ⊂ Z ⊂ Q ⊂ R', 'todo natural es entero, racional y real'],
+                ['Q ∩ I = ∅', 'ningún número es racional e irracional'],
+                ['R = Q ∪ I', 'todo real es una de las dos cosas'],
+                ['Racional', 'se escribe a/b, con a y b enteros y b ≠ 0']),
+    revela:'Sí: 5 = 5/1. Todo entero es racional.' },
+  leyes:{ pregunta:'¿Es lo mismo 8 − 3 que 3 − 8?',
+    html:reglas(['Conmutativa', `${M('a + b = b + a')}; ${M('a · b = b · a')} (la resta y la división no)`],
+                ['Asociativa', M('(a + b) + c = a + (b + c)')],
+                ['Uniforme', `si ${M('a = b')}, entonces ${M('a + c = b + c')}`],
+                ['Cancelativa', `si ${M('a + c = b + c')}, entonces ${M('a = b')}`],
+                ['Monotonía', `si ${M('a < b')}, entonces ${M('a + c < b + c')}`],
+                ['Llaves', 'de adentro hacia afuera; un menos adelante cambia los signos']),
+    revela:'No: 8 − 3 = 5 y 3 − 8 = −5. La resta no es conmutativa.' },
+  smd:{ pregunta:'En 50 − 20 = 30, ¿cuánto es M + S + D?',
+    html:reglas(['La resta al revés', M('S + D = M')],
+                ['Los tres términos', M('M + S + D = M + M = 2M')],
+                [M('M − S'), M('D')], [M('M − D'), M('S')]),
+    revela:'50 + 20 + 30 = 100 = 2 · 50: el doble del minuendo.' },
+  cambia:{ pregunta:'Si al minuendo le sumo 5, ¿qué le pasa a la diferencia?',
+    html:reglas(['Suma', 'cambia lo mismo que el sumando'],
+                ['Diferencia', 'el cambio del minuendo menos el cambio del sustraendo'],
+                ['Producto', 'si un factor se multiplica por k, el producto también'],
+                ['Se compensan', 'uno sube y otro baja lo mismo (en la suma), o uno por k y otro entre k (en el producto)']),
+    revela:'Aumenta 5: (M + 5) − S = (M − S) + 5.' },
+  division:{ pregunta:'Si 47 = 6 · 7 + 5, ¿cuál es el dividendo, el divisor, el cociente y el resto?',
+    html:reglas(['La igualdad', M('D = d · q + r')],
+                ['El resto', M('0 ≤ r < d')],
+                ['Exacta', `${M('r = 0')}: ${M('D')} es múltiplo de ${M('d')}`],
+                ['Plantear', `cada dato del problema es una igualdad con ${M('D, d, q')} y ${M('r')}`]),
+    revela:`${M('D = 47, d = 6, q = 7')} y ${M('r = 5')}, que es menor que 6.` },
+  exceso:{ pregunta:'47 entre 6: por defecto, 6 · 7 + 5. ¿Y por exceso?',
+    html:reglas(['Por exceso', M('D = d · q′ − r′')],
+                ['Los cocientes', M('q′ = q + 1')],
+                ['Los restos', M('r + r′ = d')],
+                ['Resto máximo', M('r = d − 1')]),
+    revela:`${M('47 = 6 · 8 − 1')}: ${M('q′ = 8')} y ${M('r′ = 1')}. Y 5 + 1 = 6, el divisor.` },
+};
+
+/* las Notas de cada categoría: por ejercicio, las tres pistas, la letra y la resolución */
+const notaDe = e => `<h4>Ejercicio ${nombreDe(e)} · ${e.titulo}${e.visto ? ' · ya visto en la teoría' : ''}</h4>` +
+  `<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol><p>Respuesta: <b>${e.letra}</b>. ${e.res}${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}</p>`;
+const notasN1 = c => `<p>${c.idea}</p>
+    <p>Si falla el D1-I${c.n}, empezar por estos ejercicios: ${c.nums.join(', ')}.</p>` +
+  (c.repetidos ? `<p><b>Repetidos en el libro:</b> ${c.repetidos} Que los tachen: se proyecta uno solo.</p>` : '') +
+  c.ejercicios.map(notaDe).join('');
+
+const VISTOS = NIVEL1.filter(e => e.visto).map(e => e.cod);
+const TEMAS = [{
+  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Unidad 1', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
+  diagnostico:DIAG_N1,
+  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: Matemáticas esenciales',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>Los ejercicios</b> de numeración (unidad 1) y de operaciones fundamentales (unidad 2) de Matemáticas esenciales, en 11 categorías.',
+      figura:reglas(['Unidad 1 · Numeración', '', 'unidad'], ...CAT1.filter(c => c.u === 1).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`]),
+                    ['Unidad 2 · Operaciones', '', 'unidad'], ...CAT1.filter(c => c.u === 2).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: once ítems, uno por categoría. El que falla un ítem empieza por la categoría de ese color. Al final, cada uno hace solo los ítems de las categorías en las que trabajó.' } },
+    { id:'mapa-n1', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
+      pregunta:'¿Qué ítems te salieron mal?',
+      html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría y por sus ejercicios.</p>` +
+        `<div class="mapa2">${[1, 2].map(u => reglas([u === 1 ? 'Unidad 1 · Numeración' : 'Unidad 2 · Operaciones', '', 'unidad'],
+          ...CAT1.filter(c => c.u === u).map(c => [`${muestra(c)}<b>D1-I${c.n}</b> ${c.nombre}`, c.ejercicios.map(nombreDe).join(', ')]))).join('')}</div>` }],
+  problemas:[],
+  preguntas:[
+    { p:'Si fallé el D1-I3, ¿tengo que dejar todos esos ejercicios?',
+      r:'No: repasá la idea de la categoría naranja (el orden de cada cifra). Después esos ejercicios salen.' },
+    { p:'¿Por qué hay ejercicios que dicen «ya visto en la teoría»?',
+      r:'Porque se resolvieron en la clase de operaciones fundamentales. Si estuviste, pasá a los otros.' } ],
+  notas:`<p>Las once categorías las armó Juan: seis de numeración y cinco de operaciones. Cada
+      ejercicio va en una sola, en el orden de sus números.</p>
+    <p><b>Ya vistos en la teoría</b> (los proyecta operaciones.html; el 39 es su desafío):
+      ${yLista(VISTOS)}.</p>
+    <p><b>Repetidos en el libro:</b> ${Object.entries(REPETIDOS).map(([a, b]) => `el ${a} es el ${b}`).join('; ')}. No se proyectan.</p>`,
+}, ...CAT1.map((c, i) => ({
+  id:'n1-' + c.id, n:2 + i, corto:'N1 · ' + c.nombre, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  fila:i === 6 ? 'Unidad 2' : undefined,
+  diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined,
+  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`Unidad ${c.u} · Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS_N1[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS_N1[c.id].html,
+    revela:{ txt:IDEAS_N1[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, num:nombreDe(e) + (e.visto ? ' · ya visto en la teoría' : ''),
+    titulo:`Ejercicio${e.num ? 's' : ''} ${nombreDe(e)}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' },
+    ...(c.id === 'orden' ? [{ p:'¿Desde dónde se cuenta el orden?', r:'Desde la derecha: las unidades son el 1.er orden, las decenas el 2.°, y así.' }] : []),
+    ...(c.id === 'exceso' ? [{ p:'¿Por qué r + r′ da el divisor?', r:'Porque el dividendo queda entre dos múltiplos del divisor: r por encima del de abajo y r′ por debajo del de arriba, y entre esos dos múltiplos hay justo d.' }] : [])],
+  notas:notasN1(c),
+}))];
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Esto cuenta para la nota?',
+      r:'No: sirve para saber qué idea repasar antes de los ejercicios grandes.' } ],
+  notas:`<p><b>Una clase, dos unidades.</b> Numeración (los 38 del 1.2.1, págs. 21 a 30) y
+      operaciones fundamentales (los 40 del 1.3.1, págs. 39 a 46) de Matemáticas esenciales, en
+      once categorías con su color. Se proyectan ${NIVEL1.length}: el 14 y el 15 de numeración
+      van juntos (el 15 es la pregunta del 14), y los repetidos del libro no se proyectan.</p>
+    <p><b>Autodiagnóstico</b> inicial y final de 11 ítems, de a cuatro, cuatro y tres por hoja,
+      de dos minutos cada uno. En el final, cada uno hace solo los ítems de las categorías en
+      las que trabajó.</p>
+    <p><b>Lo raro del libro</b> (las claves y los enunciados):</p>
+    <ul>${NIVEL1.filter(e => e.dudoso).map(e => `<li>${e.cod}: ${e.dudoso}</li>`).join('')}</ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+Pizarra.columnas();
+
+/* el color de cada categoría: sus ejercicios, su idea y el ítem del autodiagnóstico que la
+   mide (el Ik es de la categoría k; el F, la de su par) */
+const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
+CAT1.forEach(c => {
+  c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+  pinta(document.getElementById('d-idea-n1-' + c.id), c);
+});
+[...DIAG_N1.items, ...DIAG_N1_FINAL.items].forEach(it =>
+  pinta(document.getElementById('mc-' + it.cod), CAT1[+(it.par || it.cod).match(/\d+$/)[0] - 1]));
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

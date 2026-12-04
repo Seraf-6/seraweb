@@ -85,6 +85,9 @@ cursillo/clases/fracciones-niveles-lamina.html  la lámina de los niveles, para 
 cursillo/clases/ecuaciones-niveles.html       ecuaciones: ejercicios por niveles (por ahora, el nivel 1) ← escrita a mano
 cursillo/clases/ecuaciones-niveles.js         los 79 de Matemáticas esenciales en 6 categorías, las 14 ideas y la matriz (los lee también la lámina)
 cursillo/clases/ecuaciones-niveles-lamina.html  la lámina, para imprimir
+cursillo/clases/numeracion-niveles.html       numeración y operaciones: ejercicios por niveles (por ahora, el nivel 1) ← escrita a mano
+cursillo/clases/numeracion-niveles.js         los 74 de Matemáticas esenciales (unidades 1 y 2) en 11 categorías (los lee también la lámina)
+cursillo/clases/numeracion-niveles-lamina.html  la lámina, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -868,7 +871,8 @@ páginas del capítulo). Se superponen: cada ejercicio va una sola vez, con toda
 fuentes en `fte()`, como en la clase de ejercicios de divisibilidad. Si del tema no hay
 capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar la clase.
 Hoy lo cumplen operaciones, divisibilidad, fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
-el capítulo de fracciones escaneado) y ecuaciones por niveles (`Ejercitario_Principia_Ecuaciones.pdf`); sistema métrico (el ejercitario está en la carpeta), vectores
+el capítulo de fracciones escaneado) y ecuaciones por niveles (`Ejercitario_Principia_Ecuaciones.pdf`) y numeración y operaciones por niveles
+(`Ejercitario_matematicas_esenciales_Sistema_de_Numeración.pdf` y `Ejercitario_Matematicas_Esenciales_Operaciones_Fundamentales.pdf`); sistema métrico (el ejercitario está en la carpeta), vectores
 y las otras dos clases de fracciones usan solo el material del Poli.
 
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
@@ -1267,6 +1271,39 @@ colores, con ΔE de 25 o más; cuántos van en cada categoría y las excepciones
 ítems con cada opción desde su error y los pares, y las hojas de a cuatro; que la lámina no lea la
 clave).
 
+**Numeración y operaciones: ejercicios por niveles** (`numeracion-niveles.html`, pedida por Juan el
+3/12/2026 para el viernes 4/12, POLI INT 9) junta en una sola clase la unidad 1 (sistema de
+numeración y números reales) y la de operaciones fundamentales, con el formato de ecuaciones por
+niveles; está registrada como la clase de Ejercicios de los dos temas. **Por ahora tiene solo el
+nivel 1**: los ejercicios propuestos de *Matemáticas esenciales*, los 38 del 1.2.1 (págs. 21 a 30)
+y los 40 del 1.3.1 (págs. 39 a 46), escaneados con las marcas en birome de Juan (no son la clave).
+Los códigos dicen la unidad: N-5 es el 5 de numeración; O-5, el 5 de operaciones. **El 14 y el 15
+de numeración van en una diapositiva** (el 15 es la pregunta del 14), y **los repetidos del libro
+no se proyectan** (`REPETIDOS`: el 29 y el 37 son el 20; el 38 es el 12; las Notas y la lámina
+dicen que se tachen): se proyectan 74. **Once categorías, las de Juan**, cada una con su color (el
+par más parecido, ΔE 35) y el chip «Unidad 1 · Categoría 3»: unidades compuestas (azul), operar con
+unidades (verde), el orden de cada cifra (naranja), cambiar una cifra (amarillo), ¿siempre? (gris)
+y los conjuntos (violeta); leyes y orden (turquesa), S + D = M (rosa), si un término cambia (lima),
+D = dq + r (rojo) y exceso y resto máximo (marrón). La barra de temas va en un renglón por unidad.
+El fondo de las tarjetas es siempre el color aclarado (`fondoCat`; con el amarillo entero no se
+leía). **Los 21 que ya proyecta operaciones.html** (los 20 de sus temas y el 39, su desafío) llevan
+`visto:true` y «ya visto en la teoría» en la cinta: es el mismo ejercitario. Autodiagnóstico
+inicial de 11 ítems propios, uno por categoría, de a 4, 4 y 3 por hoja, y final de 11 con su par:
+primero los de numeración y después los de operaciones, mezclados, y **cada uno hace solo los de
+las categorías en las que trabajó** (lo dicen la portada, la consigna y las Notas). El mapa son
+dos tablas lado a lado, una por unidad. Dudosos (en las Notas del ejercicio y en las de la unidad):
+N-1 (suma y adición), N-6 y N-10 («tres clases»), N-9 (la marca dice C; son dos falsas), N-17 (el 0),
+N-20 (cifras pares de orden o de valor), N-21 (qué es una fracción), N-25 (cifra auxiliar y «forma
+una clase»), N-35 («aumenta mil veces»), N-36 (la C y la E repetidas); O-2 (la C se puede
+defender), O-5 (la V supone el 0 natural), O-14, O-15 (con a = 0), O-17 (la B también es verdadera),
+O-18 (la B es un caso) y O-37 (2.228 no se divide entre 3). Verificador:
+`verificacion/cursillo_numeracion_niveles.py` (las unidades compuestas leídas de la frase palabra
+por palabra y por los exponentes; las cuentas con fracciones; los problemas de división por fuerza
+bruta y despejando; las afirmaciones «siempre» sobre muchos números; las verbales, con su tabla de
+verdad escrita; las opciones tal cual, la letra, las tres pistas, los dudosos; las categorías y sus
+colores; los repetidos; los ya vistos contra operaciones.html; los 22 ítems con cada opción desde su
+error, los pares, el orden del final y las hojas; que la lámina no lea la clave).
+
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
 Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
@@ -1593,8 +1630,9 @@ con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico 
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
 ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
-divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina), y la de
-ecuaciones por niveles (por ahora el nivel 1, con su lámina).
+divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina), la de
+ecuaciones por niveles (por ahora el nivel 1, con su lámina), y la de numeración y operaciones por
+niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina).
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

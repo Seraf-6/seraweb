@@ -47,11 +47,12 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         # en el material son una sola carpeta, «Unidad 1 y 2»
         'fuente': 'Aritmética y Álgebra · Unidad 1 y 2',
+        # ejercicios por niveles (3/12/2026): una sola clase con la unidad 1 y la de operaciones
         'clases': [('Teoría', None),
-                   ('Ejercicios', None),
-                   ('Lámina', None)],
+                   ('Ejercicios', 'cursillo/clases/numeracion-niveles.html')],
         'teoria': [],
-        'ejercicios': [('Ejercitario', '1.1, 1.2, 2.1 y 2.2', None),
+        'ejercicios': [('La lámina por niveles', 'para imprimir', 'cursillo/clases/numeracion-niveles-lamina.html'),
+                       ('Ejercitario', '1.1, 1.2, 2.1 y 2.2', None),
                        ('Cuestionario', 'Unidades I y II', None)],
     },
     'operaciones': {
@@ -59,9 +60,11 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 3',
         'clases': [('Teoría', 'cursillo/clases/operaciones.html'),
-                   ('Ejercicios', None)],
+                   # la misma clase por niveles que numeración: sus categorías 7 a 11
+                   ('Ejercicios', 'cursillo/clases/numeracion-niveles.html')],
         'teoria': [],
-        'ejercicios': [('Ejercitario', '2.1 y 2.2', None),
+        'ejercicios': [('La lámina por niveles', 'para imprimir', 'cursillo/clases/numeracion-niveles-lamina.html'),
+                       ('Ejercitario', '2.1 y 2.2', None),
                        ('Matemáticas esenciales', 'Capítulo 1', None)],
     },
     'divisibilidad': {
