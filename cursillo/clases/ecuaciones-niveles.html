@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecuaciones: ejercicios por niveles · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: los ejercicios de ecuaciones algebraicas por niveles. Cada nivel con su autodiagnóstico y sus ejercicios.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+body[data-solo="1"] #d-mapa-n1 .reglas{font-size:.95em}
+/* las opciones del autodiagnóstico: cortas, en tres columnas */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.6em}
+/* las que son una frase, en una sola */
+body[data-solo="1"] :is(#mc-D1-I2,#mc-D1-F4,#mc-D1-I3,#mc-D1-F5,#mc-D1-I4,#mc-D1-F1) .mc-ops{grid-template-columns:minmax(0,1fr)}
+/* los autodiagnósticos: tres por hoja, las tres en fila */
+@media (min-width:701px){ body[data-solo="1"] .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body[data-solo="1"] .envoltura:has(.diagnostico-diapo.activa){max-width:none}
+/* la entrada, a lo ancho y sin la lista de temas (está en la barra) */
+body[data-solo="1"] .envoltura:has(.intro.activa){max-width:none}
+body[data-solo="1"] #recorrido{display:none}
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+/* los ejercicios: de qué ejercicio salen, sus afirmaciones y sus ecuaciones */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+.expr{display:block; margin:.35em 0; text-align:center; line-height:1.2}
+.expr .fr{font-size:1em}
+/* el 58: el texto a la izquierda y la gráfica a la derecha */
+.con-graf{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1em; align-items:start}
+.graf58{width:11em; height:auto; color:var(--tinta)}
+/* los de enunciado más largo, con la letra un poco más chica */
+body[data-solo="1"] :is(#prob-E-7,#prob-E-10,#prob-E-21,#prob-E-25,#prob-E-29,#prob-E-35,#prob-E-53,#prob-E-58,#prob-E-62,#prob-E-64,#prob-E-67,#prob-E-76,#prob-E-77,#prob-E-79) .mc-enun{font-size:1.2em; line-height:1.3}
+body[data-solo="1"] :is(#prob-E-35,#prob-E-53,#prob-E-58,#prob-E-62) .mc-enun{font-size:1.05em}
+body[data-solo="1"] :is(#prob-E-7,#prob-E-10,#prob-E-35,#prob-E-53,#prob-E-58,#prob-E-62,#prob-E-64,#prob-E-67) .afirm{margin:.15em 0 .2em 1em}
+/* la entrada: una tarjeta por nivel */
+.niveles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; margin:.6em 0}
+.nivel{display:block; padding:.8em 1em; border:2px solid var(--acento); border-radius:12px; background:var(--papel);
+  color:var(--tinta); text-decoration:none}
+a.nivel:hover{background:var(--papel-2)}
+.nivel b{display:block; font-family:var(--sans); font-size:1.15em; color:var(--acento)}
+.nivel span{display:block; margin-top:.3em; font-size:.92em; line-height:1.35}
+.nivel i{display:block; margin-top:.45em; font-family:var(--sans); font-style:normal; font-size:.82em; color:var(--lapiz)}
+.nivel.por-venir{border-style:dashed; border-color:var(--linea-fuerte)}
+.nivel.por-venir b{color:var(--lapiz)}
+/* cada categoría con su color (el de ecuaciones-niveles.js) */
+.cat2 .mc, .mc.cat2{border:4px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.cat2.teoria-diapo{--cajon:var(--cat); --cajon-suave:var(--cat-fondo)}
+.cat2.teoria-diapo .teoria-enun{color:#1B1B1B}
+.cat2.teoria-diapo .cajon-chip{color:var(--tinta)}
+.cat2 .graf58{color:#1B1B1B}
+.pinta{display:inline-block; width:.9em; height:.9em; margin-right:.45em; border-radius:3px; vertical-align:-.08em;
+  background:var(--cat); print-color-adjust:exact; -webkit-print-color-adjust:exact}
+/* las reglas de la idea de cada categoría */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.05em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+@media (max-width:700px){
+  .niveles{grid-template-columns:minmax(0,1fr)}
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .con-graf{grid-template-columns:minmax(0,1fr)}
+  .expr{max-width:100%; overflow-x:auto}
+  .mc-grilla, .mc, .mc-enun{min-width:0; max-width:100%}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Ecuaciones: ejercicios por niveles</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Ecuaciones: ejercicios por niveles</h1>
+    <p class="bajada">«Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.»<span class="firma">George Pólya, How to Solve It, 1945</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidad 9</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una parte">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidad 9 · ejercicios por niveles</p>
+    <h2>Elegí tu nivel</h2>
+    <div class="niveles">
+      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Los 79 ejercicios de ecuaciones de
+        Matemáticas esenciales en 6 categorías, con su autodiagnóstico inicial y final (6 ítems cada uno).</span><i>Empezá acá.</i></a>
+      <span class="nivel por-venir"><b>Nivel 2</b><span>Por venir.</span></span>
+      <span class="nivel por-venir"><b>Nivel 3</b><span>Por venir.</span></span>
+    </div>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="ecuaciones-niveles-lamina.html">La lámina de los niveles, para imprimir →</a></p>
+  </section>
+
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Ecuaciones algebraicas (unidad 9 de Aritmética y
+    Álgebra). El nivel 1 sale de los 79 ejercicios propuestos de ecuaciones de Matemáticas
+    esenciales. Los autodiagnósticos son propios. Cada respuesta y cada opción están verificadas en
+    <span class="ec">verificacion/cursillo_ecuaciones_niveles.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="ecuaciones-niveles.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+/* ══════════════ NIVEL 1: los 79 de Matemáticas esenciales ══════════════
+   Las seis categorías, sus colores, sus ejercicios, las 14 ideas y la matriz están en
+   ecuaciones-niveles.js (los lee también la lámina). Acá, lo que se proyecta: los dos
+   autodiagnósticos, la portada, el mapa, la idea de cada categoría y las Notas. */
+const CAT1 = CATS1.categorias;
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+const ideasDe = n => MATRIZ[n];
+/* los ejercicios que se traban si falla una categoría: todos los que usan alguna de sus
+   ideas en la matriz, no solo los de su grupo */
+const trabaDe = c => Object.keys(MATRIZ).map(Number).filter(n => MATRIZ[n].some(i => c.ideas.includes(i)));
+
+/* ── los autodiagnósticos: un ítem por categoría ──
+   Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico,
+   y el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los
+   mismos errores que su par, con otros números, en otro orden. Todo se recalcula en
+   el verificador. */
+const DIAG_N1 = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico inicial', tras:'portada-n1',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Seis ítems, uno por categoría, de dos minutos como máximo cada uno. El que falla uno
+      empieza por esa categoría. Que lo hagan solos y en papel, y <b>juntar las hojas antes de
+      «Ver clave»</b>.</p>
+    <ul>${CAT1.map(c => `<li><b>D1-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ejercicios ${c.nums.join(', ')}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D1-I1', enun:`${M('3 − 2(x − 4) = 5')}. El valor de ${M('x')} es:`, opciones:[
+      { t:'−5', error:'no le repartió el menos al segundo término' },
+      { t:'9', error:'restó antes de multiplicar' },
+      { t:'3', ok:true },
+      { t:'−3', error:'repartió solo a la x' },
+      { t:'0', error:'pasó el primer número sin cambiarle el signo' } ] },
+    { cod:'D1-I2', enun:`${M(`${Q('2x', 'x − 3')} = ${Q(6, 'x − 3')}`)}. La solución es:`, opciones:[
+      { t:`${M('x = 3')}`, error:'no controló el valor prohibido' },
+      { t:`${M('x = 6')}`, error:'tachó los denominadores y se olvidó del coeficiente' },
+      { t:`${M(`x = ${Q(1, 3)}`)}`, error:'despejó al revés' },
+      { t:'no tiene solución', ok:true },
+      { t:`cualquier ${M('x')}, menos 3`, error:'creyó que con los denominadores iguales vale siempre' } ] },
+    { cod:'D1-I3', enun:`Las soluciones de ${M('x^2 = 3x')} son:`, opciones:[
+      { t:`solo ${M('x = 3')}`, error:'dividió por x y perdió el 0' },
+      { t:`${M('x = 0 y x = 3')}`, ok:true },
+      { t:`${M('x = 0 y x = −3')}`, error:'pasó el término sin cambiarle el signo' },
+      { t:`${M('x = √3')} y ${M('x = −√3')}`, error:'se olvidó de la x del segundo miembro' },
+      { t:`${M('x = 3 y x = −3')}`, error:'dividió por x y le puso ± al resultado' } ] },
+    { cod:'D1-I4', enun:`En ${M('2x^2 − 6x + 4 = 0')}, la suma ${M('S')} y el producto ${M('P')} de las raíces son:`, opciones:[
+      { t:`${M('S = −3, P = 2')}`, error:'usó b/a, sin el menos' },
+      { t:`${M('S = 6, P = 4')}`, error:'no dividió por a' },
+      { t:`${M('S = 2, P = 3')}`, error:'cambió la suma por el producto' },
+      { t:`${M('S = 3, P = −2')}`, error:'le puso el menos al producto' },
+      { t:`${M('S = 3, P = 2')}`, ok:true } ] },
+    { cod:'D1-I5', enun:`Si ${S('x + 2y = 10', 'x − y = 1')} entonces ${M('x')} vale:`, opciones:[
+      { t:'3', error:'dio y, no x' },
+      { t:'10', error:'al restar, le restó la y en lugar de sumarla' },
+      { t:'7', error:'reemplazó y sin su coeficiente' },
+      { t:'4', ok:true },
+      { t:'−8', error:'despejó mal: x = 1 − y' } ] },
+    { cod:'D1-I6', enun:'El doble de un número, aumentado en 5, es igual al triple del número, disminuido en 4. El número es:', opciones:[
+      { t:'9', ok:true },
+      { t:'14', error:'puso entre paréntesis el primer miembro' },
+      { t:'17', error:'puso entre paréntesis el segundo miembro' },
+      { t:'1', error:'pasó el 4 sin cambiarle el signo' },
+      { t:'22', error:'puso los dos miembros entre paréntesis' } ] },
+  ],
+};
+const DIAG_N1_FINAL = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico final',
+  consigna:'Ahora, los seis de salida. Respondan en papel, solos, igual que al empezar.',
+  notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    F1 es el par del I4, F2 del I1, F3 del I6, F4 del I2, F5 del I3 y F6 del I5.</p>`,
+  items:[
+    { cod:'D1-F1', par:'D1-I4', enun:`En ${M('3x^2 − 12x + 9 = 0')}, la suma ${M('S')} y el producto ${M('P')} de las raíces son:`, opciones:[
+      { t:`${M('S = 12, P = 9')}`, error:'no dividió por a' },
+      { t:`${M('S = 4, P = 3')}`, ok:true },
+      { t:`${M('S = −4, P = 3')}`, error:'usó b/a, sin el menos' },
+      { t:`${M('S = 4, P = −3')}`, error:'le puso el menos al producto' },
+      { t:`${M('S = 3, P = 4')}`, error:'cambió la suma por el producto' } ] },
+    { cod:'D1-F2', par:'D1-I1', enun:`${M('6 − 4(x − 4) = 6')}. El valor de ${M('x')} es:`, opciones:[
+      { t:'−4', error:'no le repartió el menos al segundo término' },
+      { t:'7', error:'restó antes de multiplicar' },
+      { t:'−1', error:'repartió solo a la x' },
+      { t:'1', error:'pasó el primer número sin cambiarle el signo' },
+      { t:'4', ok:true } ] },
+    { cod:'D1-F3', par:'D1-I6', enun:'El triple de un número, disminuido en 4, es igual al doble del número, aumentado en 6. El número es:', opciones:[
+      { t:'18', error:'puso entre paréntesis el primer miembro' },
+      { t:'2', error:'pasó el 4 sin cambiarle el signo' },
+      { t:'10', ok:true },
+      { t:'24', error:'puso los dos miembros entre paréntesis' },
+      { t:'16', error:'puso entre paréntesis el segundo miembro' } ] },
+    { cod:'D1-F4', par:'D1-I2', enun:`${M(`${Q('3x', 'x + 2')} = ${Q('−6', 'x + 2')}`)}. La solución es:`, opciones:[
+      { t:'no tiene solución', ok:true },
+      { t:`${M('x = −2')}`, error:'no controló el valor prohibido' },
+      { t:`${M('x = −6')}`, error:'tachó los denominadores y se olvidó del coeficiente' },
+      { t:`${M(`x = −${Q(1, 2)}`)}`, error:'despejó al revés' },
+      { t:`cualquier ${M('x')}, menos −2`, error:'creyó que con los denominadores iguales vale siempre' } ] },
+    { cod:'D1-F5', par:'D1-I3', enun:`Las soluciones de ${M('x^2 = 5x')} son:`, opciones:[
+      { t:`solo ${M('x = 5')}`, error:'dividió por x y perdió el 0' },
+      { t:`${M('x = 0 y x = −5')}`, error:'pasó el término sin cambiarle el signo' },
+      { t:`${M('x = √5')} y ${M('x = −√5')}`, error:'se olvidó de la x del segundo miembro' },
+      { t:`${M('x = 0 y x = 5')}`, ok:true },
+      { t:`${M('x = 5 y x = −5')}`, error:'dividió por x y le puso ± al resultado' } ] },
+    { cod:'D1-F6', par:'D1-I5', enun:`Si ${S('x + 3y = 17', 'x − y = 1')} entonces ${M('x')} vale:`, opciones:[
+      { t:'−7', error:'despejó mal: x = 1 − y' },
+      { t:'5', ok:true },
+      { t:'9', error:'al restar, le restó la y en lugar de sumarla' },
+      { t:'4', error:'dio y, no x' },
+      { t:'13', error:'reemplazó y sin su coeficiente' } ] },
+  ],
+};
+
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const muestra = c => `<span class="pinta" style="--cat:${c.color}"></span>`;
+
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta */
+const IDEAS_N1 = {
+  despejar:{ pregunta:`¿Cuánto es ${M('−(x − 3)')}?`,
+    html:reglas(['El menos de adelante', `${M('−(x − 3) = −x + 3')}: cambia todos los signos`],
+                ['Un número adelante', `${M('2(x − 3) = 2x − 6')}: multiplica a todos`],
+                ['Denominadores', 'todo por el MCM; la raya de fracción es un paréntesis'],
+                ['Pasar de lado', 'lo que suma pasa restando; lo que multiplica, dividiendo'],
+                ['Leer qué se pide', 'el opuesto, el cuadrado, el doble de la solución']),
+    revela:`${M('−x + 3')}: el menos reparte a los dos términos, no solo al primero.` },
+  abajo:{ pregunta:`¿Puede ser ${M('x = 2')} la solución de una ecuación con ${M(Q(1, 'x − 2'))}?`,
+    html:reglas(['Valores prohibidos', 'los que anulan un denominador: nunca son solución'],
+                ['Factorizar', `${M('x^2 − 49 = (x − 7)(x + 7)')}: el MCM sale de los factores`],
+                ['Letras', 'se despeja x como si las otras letras fueran números'],
+                ['Raíces', 'se aísla la raíz y se eleva al cuadrado; al final, se controla']),
+    revela:'No: con x = 2 el denominador vale 0, y no se puede dividir por 0. Si la cuenta da 2, la ecuación no tiene solución.' },
+  segundo:{ pregunta:`¿Por qué en ${M('x^2 = 3x')} no se puede dividir por ${M('x')}?`,
+    html:reglas(['Igualar a cero', M('ax^2 + bx + c = 0')],
+                ['Factorizar', M('x^2 − 5x + 6 = (x − 2)(x − 3)')],
+                ['La resolvente', M(`x = ${Q('−b ± √(b^2 − 4ac)', '2a')}`)],
+                ['El discriminante', `${M('Δ = b^2 − 4ac')}: positivo, dos raíces; cero, una doble; negativo, ninguna real`]),
+    revela:`Porque ${M('x')} puede ser 0: dividiendo se pierde esa raíz. ${M('x^2 − 3x = x(x − 3) = 0')} da x = 0 o x = 3.` },
+  vieta:{ pregunta:`¿Cuánto suman las raíces de ${M('x^2 − 7x + 10 = 0')}, sin resolverla?`,
+    html:reglas(['La suma', M(`x₁ + x₂ = −${Q('b', 'a')}`)],
+                ['El producto', M(`x₁ · x₂ = ${Q('c', 'a')}`)],
+                ['Los cuadrados', M('x₁^2 + x₂^2 = S^2 − 2P')],
+                ['Una el doble de la otra', 'las raíces son r y 2r: se escriben la suma y el producto con r']),
+    revela:`7: las raíces son 2 y 5, y 2 + 5 = 7 = −(−7)/1. Su producto, 10 = 10/1.` },
+  sistemas:{ pregunta:`¿Cuántas soluciones tiene ${S('x + y = 3', '2x + 2y = 6')}?`,
+    html:reglas(['Sustitución', 'se despeja una letra y se reemplaza en la otra ecuación'],
+                ['Reducción', 'se suman o se restan las ecuaciones para que una letra se vaya'],
+                ['Una sola solución', 'los coeficientes de x e y no son proporcionales'],
+                ['Infinitas', 'todo es proporcional: es la misma ecuación'],
+                ['Ninguna', 'x e y proporcionales, el término independiente no']),
+    revela:'Infinitas: la segunda es la primera por 2. Es compatible indeterminado.' },
+  plantear:{ pregunta:'«El exceso de 50 sobre un número es 20.» ¿Cómo se escribe?',
+    html:reglas(['Una incógnita', 'x es lo que no se sabe; todo lo demás, a partir de x'],
+                ['El exceso de a sobre b', M('a − b')],
+                ['Dos veces más que x', M('x + 2x = 3x')],
+                ['Leer qué se pide', 'x puede no ser la respuesta']),
+    revela:`${M('50 − x = 20')}, así que x = 30.` },
+};
+
+/* las Notas de cada categoría: por ejercicio, sus ideas, las tres pistas, la letra y la resolución */
+const notaDe = e => {
+  const resp = e.sinClave ? `sin clave en pantalla: ${e.conceptual}. ${e.res}` : `<b>${e.letra}</b>. ${e.res}`;
+  return `<h4>Ejercicio ${e.n} · ${e.titulo}</h4><p>Ideas de la matriz: ` +
+    `${yLista(ideasDe(e.n).map(i => `${i} (${IDEAS[i].toLowerCase()})`))}.</p>` +
+    `<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol><p>Respuesta: ${resp}${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}</p>`;
+};
+const notasN1 = c => `<p>${c.idea}</p>
+    <p><b>Las ideas de la matriz</b> que junta esta categoría: ${yLista(c.ideas.map(i => `${i}, ${IDEAS[i].toLowerCase()}`))}.
+      Si falla el D1-I${c.n}, se traban estos ejercicios: ${trabaDe(c).join(', ')}.</p>` +
+  c.ejercicios.map(notaDe).join('');
+
+const TEMAS = [{
+  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Nivel 1', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
+  diagnostico:DIAG_N1,
+  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: Matemáticas esenciales',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>Los 79 ejercicios</b> de ecuaciones de Matemáticas esenciales, en 6 categorías.',
+      figura:reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: seis ítems, uno por categoría. Cada categoría tiene su color; el que falla un ítem empieza por la categoría de ese color.' } },
+    { id:'mapa-n1', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
+      pregunta:'¿Qué ítems te salieron mal?',
+      html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría y por sus ejercicios.</p>` +
+        reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `<b>D1-I${c.n}</b> · ${c.nums.join(', ')}`])) }],
+  problemas:[],
+  preguntas:[
+    { p:'Si fallé el D1-I2, ¿tengo que dejar todos esos ejercicios?',
+      r:'No: repasá la idea de la categoría naranja (los valores prohibidos). Después esos ejercicios salen.' },
+    { p:'¿Por qué Plantear es la última?',
+      r:'Porque junta todo: un problema se traduce a una ecuación, y esa ecuación puede ser de cualquiera de las otras categorías.' } ],
+  notas:`<p>El mapa sale de la matriz de las 14 ideas: cada ejercicio con todas las ideas que usa.
+      Cada ejercicio va a la categoría de la idea más avanzada que usa, sin contar «leer qué se
+      pide» ni el vocabulario de los números, que están en ejercicios de todas. Los problemas que
+      se plantean con dos incógnitas (22, 50, 51 y 78) van a Sistemas; los que terminan en una de
+      segundo grado (29, 30, 76, 77 y 79) siguen en Plantear.</p>`,
+}, ...CAT1.map((c, i) => ({
+  id:'n1-' + c.id, n:2 + i, corto:'N1 · ' + c.corto, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined,
+  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`Nivel 1 · Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS_N1[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS_N1[c.id].html,
+    revela:{ txt:IDEAS_N1[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, num:String(e.n), titulo:`Ejercicio ${e.n}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' },
+    ...(c.id === 'abajo' ? [{ p:'¿Por qué hay que controlar al final?', r:'Porque al multiplicar por el denominador se puede colar un valor que lo anula: en la ecuación de antes no se podía.' }] : []),
+    ...(c.id === 'sistemas' ? [{ p:'¿Compatible y consistente son lo mismo?', r:'Sí: los dos quieren decir que el sistema tiene solución. Incompatible, inconsistente e imposible quieren decir que no tiene.' }] : [])],
+  notas:notasN1(c),
+}))];
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Esto cuenta para la nota?',
+      r:'No: sirve para saber qué idea repasar antes de los ejercicios grandes.' } ],
+  notas:`<p><b>Una clase, tres niveles.</b> Cada nivel abre con su portada y su autodiagnóstico y
+      sigue con sus ejercicios; la entrada («Elegí tu nivel») lleva a cada uno. Por ahora está el
+      nivel 1; el 2 y el 3 están por venir.</p>
+    <p><b>Nivel 1</b>: los 79 ejercicios propuestos de ecuaciones de Matemáticas esenciales (págs.
+      197 a 208), en 6 categorías con su color: Despejar (azul), La x abajo, letras y raíces
+      (naranja), Segundo grado (verde), Suma y producto de las raíces (violeta), Sistemas (rosa) y
+      Plantear (marrón). Autodiagnóstico inicial y final de 6 ítems, de dos minutos cada uno; cada
+      ejercicio se llama por su número.</p>
+    <p><b>Las categorías salen de la matriz de 14 ideas</b> (cada ejercicio con todas las ideas
+      que usa). Cada ejercicio va a la categoría de la idea más avanzada que usa, sin contar «leer
+      qué se pide» ni el vocabulario de los números; los problemas con dos incógnitas van a Sistemas.</p>
+    <p><b>Lo raro de Matemáticas esenciales</b> (el escaneo y las claves):</p>
+    <ul>${NIVEL1.filter(e => e.dudoso).map(e => `<li>${e.n}: ${e.dudoso}</li>`).join('')}</ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+Pizarra.columnas();
+
+/* el color de cada categoría: sus ejercicios, su idea y el ítem del autodiagnóstico que la
+   mide (el Ik es de la categoría k; el F, la de su par) */
+const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
+CAT1.forEach(c => {
+  c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+  pinta(document.getElementById('d-idea-n1-' + c.id), c);
+});
+[...DIAG_N1.items, ...DIAG_N1_FINAL.items].forEach(it =>
+  pinta(document.getElementById('mc-' + it.cod), CAT1[+(it.par || it.cod).slice(-1) - 1]));
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

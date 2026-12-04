@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecuaciones por niveles: la lámina · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: la lámina de los ejercicios de ecuaciones por niveles, para imprimir y repartir.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* La lámina de la clase por niveles: una sección por nivel, para imprimir en A4
+   (Ctrl+P, al 100 %, sin encabezados) y repartir. El nivel 1 son los 79 de
+   Matemáticas esenciales, por categoría (de ecuaciones-niveles.js).
+   Sin la clave: ni la letra, ni las pistas, ni la resolución. */
+.lam-cab{margin:28px 0 8px}
+.lam-cab h1{margin:0 0 .2em; font-size:2rem}
+.lam-cab p{margin:.2em 0; color:var(--lapiz)}
+.lam-como{margin:.6em 0 1em; padding:.5em .8em; border-left:3px solid var(--acento); background:var(--papel-2)}
+.lam-imprimir{font:inherit; font-weight:700; padding:7px 14px; border:1px solid var(--linea-fuerte); border-radius:6px;
+  background:var(--papel-2); color:var(--tinta); cursor:pointer}
+.lam-cat{margin:1.4em 0 .4em; break-after:avoid}
+.lam-cat h2{margin:0; font-size:1.35rem}
+.lam-cat p{margin:.15em 0 0; font-size:.95em; color:var(--lapiz)}
+.lam-cat .mide{font-family:var(--mono); font-size:.8em; color:var(--acento)}
+.lam-ej{margin:.5em 0; padding:.5em .7em; border:1px solid var(--linea); border-radius:6px; break-inside:avoid; background:var(--papel)}
+.lam-ej h3{margin:0 0 .25em; font-size:1rem; font-family:var(--sans)}
+.lam-enun{margin:0; line-height:1.45}
+.lam-ops{display:flex; flex-wrap:wrap; gap:.15em 1.6em; margin:.4em 0 0; padding:0; list-style:none}
+.lam-ops b{color:var(--acento); margin-right:.25em}
+.lam-ops.largas{display:block}
+.lam-ops.largas li{margin:.1em 0}
+.lam-cat-bloque[style] .lam-ej{border:2.5px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.lam-cat-bloque[style] .lam-cat h2{padding-left:.4em; border-left:.4em solid var(--cat)}
+.fuente{display:block; margin-top:4px; font-family:var(--mono); font-size:11px; color:var(--lapiz)}
+.afirm{display:block; margin:.25em 0 .3em 1em}
+.afirm > span{display:block}
+.expr{display:block; margin:.3em 0; text-align:center; line-height:1.2}
+.con-graf{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8em; align-items:start}
+.graf58{width:9em; height:auto; color:#1B1B1B}
+@media print{
+  @page{size:A4; margin:12mm 12mm 14mm}
+  body{background:#fff; font-size:10.5pt}
+  .lam-imprimir{display:none !important}
+  .envoltura{max-width:none; padding:0}
+  .lam-cab{margin:0 0 4mm}
+  .lam-cab h1{font-size:17pt}
+  .lam-como{background:none}
+  .lam-cuerpo{columns:2; column-gap:7mm}
+  .lam-cat{break-inside:avoid-column; margin:3mm 0 1mm}
+  .lam-cat h2{font-size:12.5pt}
+  .lam-ej{margin:0 0 2.5mm; padding:2mm 2.5mm; background:none; border-color:#999}
+  .lam-ej h3{font-size:10pt}
+  .lam-cat-bloque[style] .lam-ej, .lam-cat h2{print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  .fuente{font-size:7.5pt}
+}
+.lam-nivel{margin:2em 0 .4em; padding-bottom:.2em; border-bottom:2px solid var(--acento); font-size:1.7rem}
+.lam-nivel + p{margin:.3em 0 .8em; color:var(--lapiz)}
+@media print{
+  .lam-nivel{font-size:15pt; margin:0 0 2mm}
+  .lam-seccion + .lam-seccion{break-before:page}
+}
+</style>
+</head>
+<body>
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <a href="ecuaciones-niveles.html">Ecuaciones: ejercicios por niveles</a><span class="sep">/</span>
+      <span>La lámina</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+  <header class="lam-cab">
+    <p>Cursillo de ingreso · Aritmética y Álgebra · unidad 9</p>
+    <h1>Ecuaciones por niveles: la lámina</h1>
+    <p class="lam-como">Los ejercicios van por categoría: empezá por la categoría del color del ítem
+      que fallaste en el autodiagnóstico. Dentro de cada categoría, van en el orden de sus números.</p>
+    <p><button class="lam-imprimir" type="button" onclick="print()">Imprimir la lámina</button></p>
+  </header>
+  <section class="lam-seccion">
+    <h2 class="lam-nivel">Nivel 1 · Matemáticas esenciales</h2>
+    <p>Los 79 ejercicios propuestos de ecuaciones, en seis categorías.</p>
+    <div class="lam-cuerpo" id="nivel1"></div>
+  </section>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="ecuaciones-niveles.js"></script>
+<script>
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+/* las opciones largas (más de 45 letras, la misma regla que la clase) van una por renglón */
+const larga = e => e.opciones.some(o => o.t.replace(/<[^>]+>/g, '').length > 45);
+const tarjeta = (e, titulo) => `
+    <article class="lam-ej">
+      <h3>${titulo}</h3>
+      <p class="lam-enun">${sombrero(e.enun)}</p>
+      <ol class="lam-ops${larga(e) ? ' largas' : ''}">${e.opciones.map((o, k) =>
+        `<li><b>${'ABCDE'[k]})</b> ${sombrero(o.t)}</li>`).join('')}</ol>
+    </article>`;
+/* cada nivel por categoría, con su color y su idea; dentro, en el orden de los números */
+const bloqueCat = (c, titulo) => `
+  <section class="lam-cat-bloque" style="--cat:${c.color}; --cat-fondo:${fondoCat(c.color)}">
+    <div class="lam-cat">
+      <h2>${c.n}. ${c.nombre}</h2>
+      <p>${c.idea}</p>
+    </div>
+    ${c.ejercicios.map(e => tarjeta(e, titulo(e))).join('')}
+  </section>`;
+document.getElementById('nivel1').innerHTML = CATS1.categorias.map(c => bloqueCat(c, e => `Ejercicio ${e.n}`)).join('');
+</script>
+<script src="../../assets/timer.js" defer></script>
+</body>
+</html>

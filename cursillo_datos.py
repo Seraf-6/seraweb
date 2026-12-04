@@ -108,9 +108,12 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Álgebra',
         'fuente': 'Aritmética y Álgebra · Unidad 9',
         'clases': [('Teoría', None),
-                   ('Ejercicios', None)],
+                   ('Ejercicios', None),
+                   # por niveles (3/12/2026): el nivel 1, los 79 de Matemáticas esenciales
+                   ('Ejercicios por niveles', 'cursillo/clases/ecuaciones-niveles.html')],
         'teoria': [],
-        'ejercicios': [('Ejercitario', '8.1 y 8.2', None),
+        'ejercicios': [('La lámina por niveles', 'para imprimir', 'cursillo/clases/ecuaciones-niveles-lamina.html'),
+                       ('Ejercitario', '8.1 y 8.2', None),
                        ('Cuestionario', 'Unidad 9', None)],
     },
     'vectores': {

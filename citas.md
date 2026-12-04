@@ -108,6 +108,7 @@ explicarlo.
 | Cursillo | Divisibilidad | «Tenemos que saber. Sabremos.» — **en uso** |
 | Cursillo | Divisibilidad: refuerzo | «La belleza de la matemática solo se le muestra a quien la sigue con paciencia.» — **en uso** |
 | Cursillo | Vectores | «No se puede ser matemático sin ser, además, poeta del alma.» — **en uso** |
+| Cursillo | Ecuaciones por niveles | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» — **en uso** |
 | Cursillo | Fraccionarios y decimales: ejercicios | «Un gran descubrimiento resuelve un gran problema, pero en la solución de todo problema hay un grano de descubrimiento.» (**en uso**) |
 | Cursillo | Números fraccionarios y decimales | «Dios hizo los números enteros; todo lo demás es obra del hombre.» (**en uso**) |
 | Cursillo | Divisibilidad: ejercicios | «La matemática es la reina de las ciencias, y la aritmética es la reina de la matemática.» (**en uso**) |

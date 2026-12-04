@@ -82,6 +82,9 @@ cursillo/clases/divisibilidad-nivel1.html     redirección a divisibilidad-nivel
 cursillo/clases/fracciones-niveles.html       fracciones y decimales: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
 cursillo/clases/fracciones-niveles.js         los 40 de Matemáticas esenciales en 6 categorías y el nivel 2 (los lee también la lámina)
 cursillo/clases/fracciones-niveles-lamina.html  la lámina de los niveles, para imprimir
+cursillo/clases/ecuaciones-niveles.html       ecuaciones: ejercicios por niveles (por ahora, el nivel 1) ← escrita a mano
+cursillo/clases/ecuaciones-niveles.js         los 79 de Matemáticas esenciales en 6 categorías, las 14 ideas y la matriz (los lee también la lámina)
+cursillo/clases/ecuaciones-niveles-lamina.html  la lámina, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -338,7 +341,7 @@ para que vaya justo después) es una diapositiva con tres ejercicios a la vista
 a la vez, sin pasos, cada uno con su «Ver respuesta»: el docente resuelve los
 ejemplos y les deja esos tres. La página agrega `.practica-diapo` a
 `data-diapos`. Lo pidió Juan para el cursillo.
-Una diapositiva de teoría puede renombrar su cajón con `chip` sin cambiarle el color (en el cursillo, el cajón «lenguaje» se llama «Lenguaje» y no «El lenguaje de la geometría»). Cada página elige sus letras en cursiva con `Pizarra.letras`. Toda limpieza que espera el final de una animación
+Una diapositiva de teoría puede renombrar su cajón con `chip` sin cambiarle el color (en el cursillo, el cajón «lenguaje» se llama «Lenguaje» y no «El lenguaje de la geometría»). Cada página elige sus letras en cursiva con `Pizarra.letras`; si sus enunciados se arman en un archivo de datos, lo elige ese archivo, arriba de todo (si no, quedan armados con las de siempre: x, y, a, b, c, d). En una fracción apilada (`Q()`), los dos pisos tienen el ancho del más largo: la raya cubre todo, aunque el numerador sea más corto. Toda limpieza que espera el final de una animación
 tiene además un temporizador de respaldo (`alTerminar`): con la ventana
 oculta o el navegador ocupado el aviso de fin puede no llegar, y las cajas
 viejas quedaban acumuladas.
@@ -864,8 +867,8 @@ material del Poli (ejercitarios y cuestionario de la unidad) y el libro del curs
 páginas del capítulo). Se superponen: cada ejercicio va una sola vez, con todas sus
 fuentes en `fte()`, como en la clase de ejercicios de divisibilidad. Si del tema no hay
 capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar la clase.
-Hoy lo cumplen operaciones, divisibilidad y fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
-el capítulo de fracciones escaneado); sistema métrico (el ejercitario está en la carpeta), vectores
+Hoy lo cumplen operaciones, divisibilidad, fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
+el capítulo de fracciones escaneado) y ecuaciones por niveles (`Ejercitario_Principia_Ecuaciones.pdf`); sistema métrico (el ejercitario está en la carpeta), vectores
 y las otras dos clases de fracciones usan solo el material del Poli.
 
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
@@ -1226,6 +1229,35 @@ cada opción desde su error y los pares con los mismos errores; el reparto en ca
 matriz, las ideas de cada una y los colores, con ΔE de 25 o más entre todos; que el nivel 2 sean
 justo los del Poli que faltan, en orden y con su color; que la lámina no lea la clave).
 
+**Ecuaciones: ejercicios por niveles** (`ecuaciones-niveles.html`, pedida por Juan el 3/12/2026 para
+la clase del 4/12, unidad 9 de Aritmética y Álgebra) tiene el formato de fracciones por niveles. **Por
+ahora tiene solo el nivel 1** (el 2 y el 3, «por venir»): **los 79 ejercicios propuestos de ecuaciones
+de *Matemáticas esenciales*** (págs. 197 a 208; el PDF escaneado es
+`cursillo/Presentaciones…/Ejercitario_Principia_Ecuaciones.pdf`): lineales (1 a 30), de segundo grado
+(31 a 59) y sistemas (60 a 79). Se proyectan los 79 (lo decidió Juan). **Seis categorías con su
+color** (`CATS1` en `ecuaciones-niveles.js`): Despejar (el menos reparte, sacar los denominadores;
+azul), La x abajo, letras y raíces (los valores prohibidos, literales y radicales; naranja), Segundo
+grado (resolver, el discriminante; verde), Suma y producto de las raíces (Vieta y las condiciones
+sobre las raíces; violeta), Sistemas (resolver, clasificar y plantear con dos incógnitas; rosa) y
+Plantear (con una incógnita; marrón). Cada ejercicio va a la categoría de la idea más avanzada que
+usa en la matriz de 14 ideas (`IDEAS` y `MATRIZ`), sin contar «leer qué se pide» ni el vocabulario
+de los números; si no le queda ninguna, a Despejar. El 38 va a Suma y producto, y los problemas que
+se plantean con dos incógnitas (22, 50, 51 y 78) a Sistemas (lo decidió Juan). Autodiagnóstico
+inicial de 6 ítems propios y final de 6 con su par, en otro orden, con los mismos errores (escritos
+sin números, para que sirvan a los dos). **El escaneo y las claves tienen muchos problemas**, y cada
+uno va con su `dudoso` (en las Notas del ejercicio y en las de la unidad): el borde cortado (21, 24,
+26, la E del 57, del 72 y del 73), opciones repetidas (31, 42, 59; en el 49, cuatro opciones valen
+80/3), erratas (18, 34, 54, 65), lecturas (3, 28, 29, 37, 55, 77), un sistema que no da lo que
+suponen sus afirmaciones (62) y el 56, que solo da 2 con la cuenta formal. El 19, el 49 y el 72 no
+tienen una opción correcta impresa: van sin clave (`sinClave`), con la respuesta en `conceptual`. El
+58 trae la gráfica redibujada (`grafica58()`, la parábola y = (x − 2)² − 3). Verificador:
+`verificacion/cursillo_ecuaciones_niveles.py` (cada ejercicio con sympy y por otro camino: una lineal,
+por dos puntos con fracciones; una de segundo grado, por la resolvente; un problema o un sistema, por
+fuerza bruta; las afirmaciones, una por una; las opciones tal cual, leídas con un lector de los
+literales de la página; la letra, los dudosos, las tres pistas; el reparto contra la matriz y los
+colores, con ΔE de 25 o más; los 12 ítems con cada opción desde su error y los pares; que la lámina
+no lea la clave).
+
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
 Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
@@ -1552,7 +1584,8 @@ con la semana del 23 al 28 de noviembre cargada, las clases de sistema métrico 
 de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
 ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
-divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina).
+divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina), y la de
+ecuaciones por niveles (por ahora el nivel 1, con su lámina).
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

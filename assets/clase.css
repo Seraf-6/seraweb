@@ -394,7 +394,8 @@ body[data-solo="1"] .caja .ec{font-size:1.45em}
 .fr{
   display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle;
   font-size:.9em; line-height:1.12; margin:0 .1em}
-.fr > span{padding:0 .18em; white-space:nowrap}
+/* los dos pisos, del ancho del más largo: la raya cubre todo */
+.fr > span{padding:0 .18em; white-space:nowrap; align-self:stretch; text-align:center}
 .fr > span:first-child{border-bottom:1.5px solid currentColor}
 
 /* el desafío del final */
