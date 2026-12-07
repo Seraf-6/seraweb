@@ -91,6 +91,9 @@ cursillo/clases/numeracion-niveles-lamina.html  la lámina, para imprimir
 cursillo/clases/expresiones.html              introducción al álgebra: la presentación del cursillo y lo que la completa ← escrita a mano
 cursillo/clases/expresiones-ejercicios.js     los 40 de Matemáticas esenciales (5.4) por tema, 16 proyectados (los lee también la lámina)
 cursillo/clases/expresiones-lamina.html       la lámina, para imprimir
+cursillo/clases/expresiones-niveles.html      expresiones algebraicas: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
+cursillo/clases/expresiones-niveles.js        las 7 categorías, las pistas de los 40 y los 15 del Poli del nivel 2 (los lee también la lámina)
+cursillo/clases/expresiones-niveles-lamina.html  la lámina de los niveles, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -875,7 +878,7 @@ fuentes en `fte()`, como en la clase de ejercicios de divisibilidad. Si del tema
 capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar la clase.
 Hoy lo cumplen operaciones, divisibilidad, fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
 el capítulo de fracciones escaneado) y ecuaciones por niveles (`Ejercitario_Principia_Ecuaciones.pdf`) y numeración y operaciones por niveles
-(`Ejercitario_matematicas_esenciales_Sistema_de_Numeración.pdf` y `Ejercitario_Matematicas_Esenciales_Operaciones_Fundamentales.pdf`); sistema métrico (el ejercitario está en la carpeta), vectores
+(`Ejercitario_matematicas_esenciales_Sistema_de_Numeración.pdf` y `Ejercitario_Matematicas_Esenciales_Operaciones_Fundamentales.pdf`) y expresiones por niveles; sistema métrico (el ejercitario está en la carpeta), vectores
 y las otras dos clases de fracciones usan solo el material del Poli.
 
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
@@ -1342,6 +1345,32 @@ de Juan; cada opción con error rehecha; cada renglón de los ejemplos, con un l
 de la página, y cada división vuelta por vuelta; los 10 ítems con cada opción desde su error y los
 pares; los 16 y dónde van; el reparto de 240 minutos; que la lámina no lea la clave).
 
+**Expresiones algebraicas: ejercicios por niveles** (`expresiones-niveles.html`, pedida por Juan el
+7/12/2026) es la clase de Ejercicios del tema, con el formato de fracciones por niveles (sin la
+matriz de ideas). **El nivel 1 son los 40 de Matemáticas esenciales**, los mismos datos que la
+teoría (`EJ_ALG` de `expresiones-ejercicios.js`), todos y **sin marca de «visto»** (lo decidió
+Juan), en **siete categorías con su color** (`CATS1` en `expresiones-niveles.js`, las aprobó Juan):
+Traducir al lenguaje algebraico (azul, 3), El grado después de operar (naranja, 8), Clasificar y
+homogéneo (verde, 5), Signos de agrupación (violeta, 7), Leyes de los exponentes (rosa, 4), Dividir
+polinomios (turquesa, 9) y Teorema del resto (marrón, 4). **15 de los 40 están en el material del
+Poli** (el 6.1 entero es el 26 al 35; el 1, 3, 4, 5 y 6 del 6.2 son el 36 al 40): `POLI_EN` en
+`expresiones-ejercicios.js` pone las dos fuentes en el `fte`, también en la teoría. **Los mal impresos
+en el libro y bien en el Poli (27, 35, 38 y 39) van con el texto del libro y sin clave** (lo decidió
+Juan; `SIN_CLAVE1`, con la respuesta que da el texto del Poli en las Notas); el 12 y el 13 ya iban sin
+clave. Donde el solucionario del Poli no coincide va su aviso (`AVISO_POLI`): el 29 (copia ⅕ por ⅙
+y marca la E) y el 30 (lee √(2a) y marca la D). **El nivel 2 son los 15 del Poli que no están en el
+libro** (el 2, 7, 8, 9 y 10 del 6.2 y el Cuestionario entero), en cinco categorías: valor numérico
+(gris, la única nueva), signos, el grado, dividir y teorema del resto, con el color de la del nivel 1.
+El 4 del Cuestionario va sin clave: pregunta por lo que NO divide a a⁶ − b⁶ (una, a² + b²) y la
+clave del Poli cuenta las tres que sí; el 7 lleva su aviso (un número solo es completo y tiene un
+término). Autodiagnósticos propios: 7 + 7 en el nivel 1 y 5 + 5 en el 2, de a tres por hoja, cada
+final con su par y en otro orden. Cada ejercicio trae en las Notas sus tres pistas, la letra y la
+resolución. Verificador: `verificacion/cursillo_expresiones_niveles.py` (corre la parte de los
+ejercicios del verificador de la teoría y usa lo que da; la letra del solucionario del Poli en los
+compartidos; los 15 del nivel 2 por dos caminos, con las opciones tal cual; las categorías escritas
+aparte y los colores con ΔE de 25 o más; los 24 ítems con cada opción desde su error y los pares;
+que la lámina no lea la clave).
+
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
 Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
@@ -1670,8 +1699,9 @@ unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase 
 ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
 divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina), la de
 ecuaciones por niveles (por ahora el nivel 1, con su lámina), la de numeración y operaciones por
-niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina), y la de teoría de introducción al
-álgebra, sobre la presentación del cursillo, con su lámina.
+niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina), y las dos de expresiones algebraicas: la
+de teoría (introducción al álgebra, sobre la presentación del cursillo) y la de ejercicios por niveles
+(nivel 1 y 2), cada una con su lámina.
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

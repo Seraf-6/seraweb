@@ -19,9 +19,13 @@
    seguidas (GA, GR, NDA) quedan derechas. Se elige acá, antes de armar los enunciados. */
 Pizarra.letras = /(?<![A-Z])[A-Za-z](?![A-Z])/g;
 
-/* de dónde sale */
+/* de dónde sale. 15 de los 40 están también en el material del Poli (unidad 7 de
+   Aritmética y Álgebra): van una sola vez, con las dos fuentes. */
 const fte = s => `<span class="fuente">${s}</span>`;
-const fteE = n => fte(`Matemáticas esenciales, ejercicio ${n}`);
+const POLI_EN = { 26:'E61-1', 27:'E61-2', 28:'E61-3', 29:'E61-4', 30:'E61-5', 31:'E61-6', 32:'E61-7', 33:'E61-8',
+  34:'E61-9', 35:'E61-10', 36:'E62-1', 37:'E62-3', 38:'E62-4', 39:'E62-5', 40:'E62-6' };
+const refPoli = cod => `Ejercitario ${cod[1]}.${cod[2]}, ejercicio ${cod.split('-')[1]}`;
+const fteE = n => fte(`Matemáticas esenciales, ejercicio ${n}${POLI_EN[n] ? ' · ' + refPoli(POLI_EN[n]) : ''}`);
 /* las afirmaciones I), II)… de un ejercicio, una por renglón */
 const af = (...xs) => `<span class="afirm">${xs.map(x => `<span>${x}</span>`).join('')}</span>`;
 /* una expresión con coeficientes en fracción: {2/3}m^3 escribe la fracción apilada */

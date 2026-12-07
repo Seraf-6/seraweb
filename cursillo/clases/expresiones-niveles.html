@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expresiones algebraicas: ejercicios por niveles · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: los ejercicios de expresiones algebraicas por niveles. Cada nivel con su autodiagnóstico y sus ejercicios por categoría.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+body[data-solo="1"] :is(#d-mapa-n1, #d-portada-n1, #d-portada-n2) .reglas{font-size:.95em}
+/* las opciones del autodiagnóstico: cortas, en tres columnas */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.4em}
+/* las que son una expresión larga, en dos */
+body[data-solo="1"] :is(#mc-D1-I1,#mc-D1-F3,#mc-D1-I6,#mc-D1-F6,#mc-D2-I4,#mc-D2-F5) .mc-ops{grid-template-columns:repeat(2,max-content)}
+/* los autodiagnósticos: tres por hoja, en fila */
+@media (min-width:701px){ body[data-solo="1"] .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body[data-solo="1"] .envoltura:has(.diagnostico-diapo.activa){max-width:none}
+/* la entrada, a lo ancho y sin la lista de temas (está en la barra) */
+body[data-solo="1"] .envoltura:has(.intro.activa){max-width:none}
+body[data-solo="1"] #recorrido{display:none}
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+/* los ejercicios: de qué ejercicio salen y sus afirmaciones */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* los de enunciado más largo, con la letra un poco más chica */
+body[data-solo="1"] :is(#prob-E-14,#prob-E-34,#prob-E-3,#prob-E-25,#prob-E-27,#prob-E-29,#prob-E-38,#prob-E-39,#prob-E-33,#prob-E-31,#prob-E-32,#prob-E-8,#prob-E-21,#prob-E-20,#prob-Cu-3,#prob-Cu-4,#prob-Cu-7,#prob-Cu-8,#prob-Cu-10,#prob-E62-2,#prob-E62-8,#prob-E62-9) .mc-enun{font-size:1.2em; line-height:1.3}
+body[data-solo="1"] :is(#prob-E-14,#prob-E-34,#prob-E-29,#prob-E-31,#prob-Cu-7,#prob-Cu-8,#prob-Cu-10) .mc-enun{font-size:1.05em}
+/* las opciones largas, una por renglón, más chicas y más juntas */
+body[data-solo="1"] :is(#prob-E-14,#prob-E-34,#prob-E-32,#prob-E-8,#prob-E-21,#prob-E-20,#prob-Cu-3,#prob-Cu-7,#prob-Cu-10,#prob-E62-2) .mc-ops{font-size:1em; row-gap:2px}
+body[data-solo="1"] :is(#prob-E-14,#prob-E-27,#prob-E-29,#prob-E-31,#prob-Cu-4,#prob-Cu-7,#prob-Cu-8,#prob-Cu-10) .afirm{margin:.15em 0 .2em 1em}
+/* las afirmaciones del 4 del Cuestionario son cortas: en dos columnas */
+body[data-solo="1"] #prob-Cu-4 .afirm{display:grid; grid-template-columns:repeat(2,max-content); column-gap:3em}
+/* la entrada: una tarjeta por nivel, cada una lleva al comienzo del suyo */
+.niveles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; margin:.6em 0}
+.nivel{display:block; padding:.8em 1em; border:2px solid var(--acento); border-radius:12px; background:var(--papel);
+  color:var(--tinta); text-decoration:none}
+a.nivel:hover{background:var(--papel-2)}
+.nivel b{display:block; font-family:var(--sans); font-size:1.15em; color:var(--acento)}
+.nivel span{display:block; margin-top:.3em; font-size:.92em; line-height:1.35}
+.nivel i{display:block; margin-top:.45em; font-family:var(--sans); font-style:normal; font-size:.82em; color:var(--lapiz)}
+.nivel.por-venir{border-style:dashed; border-color:var(--linea-fuerte)}
+.nivel.por-venir b{color:var(--lapiz)}
+/* cada categoría con su color (el de expresiones-niveles.js): sus tarjetas, su idea y
+   el ítem del autodiagnóstico que la mide. Qué elemento lleva qué color lo dice el
+   guion; acá, cómo se pinta. */
+.cat2 .mc, .mc.cat2{border:4px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.cat2.teoria-diapo{--cajon:var(--cat); --cajon-suave:var(--cat-fondo)}
+.cat2.teoria-diapo .teoria-enun{color:#1B1B1B}
+.cat2.teoria-diapo .cajon-chip{color:var(--tinta)}
+.pinta{display:inline-block; width:.9em; height:.9em; margin-right:.45em; border-radius:3px; vertical-align:-.08em;
+  background:var(--cat); print-color-adjust:exact; -webkit-print-color-adjust:exact}
+/* las reglas de la idea de cada categoría: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.05em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+@media (max-width:700px){
+  .niveles{grid-template-columns:minmax(0,1fr)}
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-D1-I1,#mc-D1-F3,#mc-D1-I6,#mc-D1-F6,#mc-D2-I4,#mc-D2-F5) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .mc-grilla, .mc, .mc-enun{min-width:0; max-width:100%}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Expresiones algebraicas: ejercicios por niveles</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Expresiones algebraicas: ejercicios por niveles</h1>
+    <p class="bajada">«Lo importante es no dejar de hacerse preguntas.»<span class="firma">Albert Einstein</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · unidad 7</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una parte">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidad 7 · ejercicios por niveles</p>
+    <h2>Elegí tu nivel</h2>
+    <div class="niveles">
+      <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Los 40 ejercicios de Matemáticas esenciales en 7
+        categorías, con su autodiagnóstico inicial y final (7 ítems cada uno).</span><i>Empezá acá si es la primera vez que ves expresiones algebraicas.</i></a>
+      <a class="nivel" href="#d-portada-n2"><b>Nivel 2</b><span>Los 15 ejercicios del material del Poli que no están en
+        el nivel 1, en 5 categorías, con su autodiagnóstico inicial y final (5 ítems cada uno).</span><i>Pasá directo si el nivel 1 ya te sale.</i></a>
+      <span class="nivel por-venir"><b>Nivel 3</b><span>Por venir.</span></span>
+    </div>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="expresiones-niveles-lamina.html">La lámina de los niveles, para imprimir →</a></p>
+  </section>
+
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Expresiones algebraicas (unidad 7 de Aritmética
+    y Álgebra). El nivel 1 sale de los 40 ejercicios propuestos de Introducción al Álgebra de
+    Matemáticas esenciales; el nivel 2, de los ejercitarios y el cuestionario de la unidad. Los
+    autodiagnósticos son propios. Cada respuesta y cada opción están verificadas en
+    <span class="ec">verificacion/cursillo_expresiones_niveles.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="expresiones-ejercicios.js"></script>
+<script src="expresiones-niveles.js"></script>
+
+<script>
+/* ══════════════ NIVEL 1: los 40 de Matemáticas esenciales ══════════════
+   Las siete categorías, sus colores, sus ejercicios y sus pistas están en
+   expresiones-niveles.js (los lee también la lámina). Acá, lo que se proyecta: los
+   dos autodiagnósticos, la portada, el mapa, la idea de cada categoría y las Notas. */
+const CAT1 = CATS1.categorias;
+const CAT2 = NIVEL2_CATS.categorias;
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+
+/* ── los autodiagnósticos: un ítem por categoría ──
+   Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico,
+   y el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los
+   mismos errores que su par, con otros números, en otro orden. Todo se recalcula en
+   el verificador. */
+const DIAG_N1 = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico inicial', tras:'portada-n1',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Siete ítems, uno por categoría, de dos minutos como máximo cada uno. El que falla uno
+      empieza por esa categoría; el que acierta los siete puede pasar al nivel 2. Que lo hagan
+      solos y en papel, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <ul>${CAT1.map(c => `<li><b>D1-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ejercicios ${yLista(c.nums)}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D1-I1', enun:`Tenía ${M('x')} guaraníes, gasté ${M('a')}, cobré ${M('b')} y compré 3 cuadernos de ${M('c')} guaraníes cada uno. Me queda:`, opciones:[
+      { t:M('x − a − b − 3c'), error:'restó lo que cobró' },
+      { t:M('x − a + b − 3c'), ok:true },
+      { t:M('x − a + b + 3c'), error:'sumó lo que pagó por los cuadernos' },
+      { t:M('x + a + b − 3c'), error:'sumó lo que gastó' },
+      { t:M('x − a + b − 3 − c'), error:'tomó «3 cuadernos de c» como 3 + c' } ] },
+    { cod:'D1-I2', enun:`${M('A(x)')} es de grado 5 y ${M('B(x)')} de grado 3. El grado de ${M('A · B + B^2')} es:`, opciones:[
+      { t:'15', error:'multiplicó los grados en A · B' },
+      { t:'6', error:'dio el grado del último sumando' },
+      { t:'8', ok:true },
+      { t:'14', error:'sumó los grados de los dos sumandos' },
+      { t:'9', error:'elevó el grado al cuadrado en B²' } ] },
+    { cod:'D1-I3', enun:`El polinomio ${M('2x^(m + 1)y^3 + 5x^3y^n − x^2y^6')} es homogéneo. ${M('m + n')} vale:`, opciones:[
+      { t:'8', error:'dio el grado del polinomio' },
+      { t:'4', error:'dio solo m' },
+      { t:'9', ok:true },
+      { t:'20', error:'multiplicó m por n' },
+      { t:'10', error:'se olvidó del número que se suma al exponente de x' } ] },
+    { cod:'D1-I4', enun:`${M('3a − [2b − (a − b)]')} es igual a:`, opciones:[
+      { t:M('4a − b'), error:'en el paréntesis le cambió el signo solo al primer término' },
+      { t:M('2a + 3b'), error:'sacó el corchete como si tuviera un más adelante' },
+      { t:M('4a − 3b'), ok:true },
+      { t:M('2a − b'), error:'sacó el paréntesis como si tuviera un más adelante' },
+      { t:M('2a − 3b'), error:'en el corchete le cambió el signo solo al primer término' } ] },
+    { cod:'D1-I5', enun:`${M('(x^3)^2 · x^4 ÷ x^5')} es igual a:`, opciones:[
+      { t:M('x^4'), error:'en la potencia de potencia sumó los exponentes' },
+      { t:M('x^5'), ok:true },
+      { t:M('x^19'), error:'en el producto multiplicó los exponentes' },
+      { t:M('x^(−5)'), error:'al dividir restó al revés' },
+      { t:M('x^2'), error:'al dividir dividió los exponentes' } ] },
+    { cod:'D1-I6', enun:`El cociente de ${M('(x^3 − 7x + 6) ÷ (x − 2)')} es:`, opciones:[
+      { t:M('x^2 − 2x − 3'), error:'en Ruffini usó −2, el número del divisor con su signo' },
+      { t:M('x − 5'), error:'no completó el dividendo con 0x²' },
+      { t:M('x^2 + 2x − 3'), ok:true },
+      { t:M('x^3 + 2x^2 − 3x'), error:'tomó el resto como un coeficiente más del cociente' },
+      { t:M('x^2 − 7'), error:'bajó los coeficientes sin operar' } ] },
+    { cod:'D1-I7', enun:`El resto de dividir ${M('x^3 − 2x^2 + 4')} entre ${M('x + 1')} es:`, opciones:[
+      { t:'3', error:'reemplazó x por 1, con el signo del divisor' },
+      { t:'1', ok:true },
+      { t:'5', error:'tomó (−1)² como −1' },
+      { t:'4', error:'dio el término independiente' },
+      { t:'−1', error:'le cambió el signo al resto' } ] },
+  ],
+};
+const DIAG_N1_FINAL = {
+  porHoja:3, nombre:'Nivel 1 · Autodiagnóstico final',
+  consigna:'Ahora, los siete de salida. Respondan en papel, solos, igual que al empezar.',
+  notas:`<p>Siete ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    F1 es el par del I4, F2 del I7, F3 del I1, F4 del I5, F5 del I2, F6 del I6 y F7 del I3.</p>`,
+  items:[
+    { cod:'D1-F1', par:'D1-I4', enun:`${M('5x − [3y − (2x − y)]')} es igual a:`, opciones:[
+      { t:M('3x + 4y'), error:'sacó el corchete como si tuviera un más adelante' },
+      { t:M('7x − 4y'), ok:true },
+      { t:M('3x − 4y'), error:'en el corchete le cambió el signo solo al primer término' },
+      { t:M('7x − 2y'), error:'en el paréntesis le cambió el signo solo al primer término' },
+      { t:M('3x − 2y'), error:'sacó el paréntesis como si tuviera un más adelante' } ] },
+    { cod:'D1-F2', par:'D1-I7', enun:`El resto de dividir ${M('x^3 + 3x^2 − 5')} entre ${M('x + 2')} es:`, opciones:[
+      { t:'−5', error:'dio el término independiente' },
+      { t:'15', error:'reemplazó x por 2, con el signo del divisor' },
+      { t:'1', error:'le cambió el signo al resto' },
+      { t:'−25', error:'tomó (−2)² como −4' },
+      { t:'−1', ok:true } ] },
+    { cod:'D1-F3', par:'D1-I1', enun:`Tenía ${M('y')} guaraníes, pagué ${M('m')}, me regalaron ${M('n')} y compré 4 lápices de ${M('p')} guaraníes cada uno. Me queda:`, opciones:[
+      { t:M('y − m + n − 4 − p'), error:'tomó «4 lápices de p» como 4 + p' },
+      { t:M('y + m + n − 4p'), error:'sumó lo que gastó' },
+      { t:M('y − m + n + 4p'), error:'sumó lo que pagó por los lápices' },
+      { t:M('y − m + n − 4p'), ok:true },
+      { t:M('y − m − n − 4p'), error:'restó lo que le regalaron' } ] },
+    { cod:'D1-F4', par:'D1-I5', enun:`${M('(a^2)^3 · a^2 ÷ a^4')} es igual a:`, opciones:[
+      { t:M('a^8'), error:'en el producto multiplicó los exponentes' },
+      { t:M('a^2'), error:'al dividir dividió los exponentes' },
+      { t:M('a^4'), ok:true },
+      { t:M('a^3'), error:'en la potencia de potencia sumó los exponentes' },
+      { t:M('a^(−4)'), error:'al dividir restó al revés' } ] },
+    { cod:'D1-F5', par:'D1-I2', enun:`${M('A(x)')} es de grado 4 y ${M('B(x)')} de grado 3. El grado de ${M('A · B + B^2')} es:`, opciones:[
+      { t:'7', ok:true },
+      { t:'9', error:'elevó el grado al cuadrado en B²' },
+      { t:'13', error:'sumó los grados de los dos sumandos' },
+      { t:'12', error:'multiplicó los grados en A · B' },
+      { t:'6', error:'dio el grado del último sumando' } ] },
+    { cod:'D1-F6', par:'D1-I6', enun:`El cociente de ${M('(x^3 − 13x + 12) ÷ (x − 3)')} es:`, opciones:[
+      { t:M('x^2 − 13'), error:'bajó los coeficientes sin operar' },
+      { t:M('x^3 + 3x^2 − 4x'), error:'tomó el resto como un coeficiente más del cociente' },
+      { t:M('x^2 − 3x − 4'), error:'en Ruffini usó −3, el número del divisor con su signo' },
+      { t:M('x − 10'), error:'no completó el dividendo con 0x²' },
+      { t:M('x^2 + 3x − 4'), ok:true } ] },
+    { cod:'D1-F7', par:'D1-I3', enun:`El polinomio ${M('3x^(m + 2)y^2 + x^4y^n − 7x^3y^4')} es homogéneo. ${M('m + n')} vale:`, opciones:[
+      { t:'6', ok:true },
+      { t:'9', error:'multiplicó m por n' },
+      { t:'8', error:'se olvidó del número que se suma al exponente de x' },
+      { t:'7', error:'dio el grado del polinomio' },
+      { t:'3', error:'dio solo m' } ] },
+  ],
+};
+
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const muestra = c => `<span class="pinta" style="--cat:${c.color}"></span>`;
+
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta */
+const IDEAS = {
+  traducir:{ pregunta:`«Compré 3 cuadernos a ${M('c')} guaraníes cada uno.» ¿Cuánto gasté?`,
+    html:reglas(['Gastar, pagar, perder', 'se resta'], ['Recibir, cobrar, ganar', 'se suma'],
+                [`${M('n')} cosas a ${M('a')} cada una`, M('n · a')],
+                ['Dentro de 8 años, hace 7', 'desde la edad de hoy: + 8, − 7'],
+                ['Hacia atrás', 'lo que tenía es lo que gastó más lo que le sobró']),
+    revela:`${M('3 · c = 3c')}: es un producto, no ${M('3 + c')}.` },
+  grado:{ pregunta:`¿Qué grado tiene ${M('x^3 · x^4')}?`,
+    html:reglas(['Sumar o restar', 'el mayor, o menos si los de mayor grado se anulan'],
+                ['Multiplicar', 'se suman: 3 + 4 = 7'],
+                ['Elevar a la n', 'se multiplica por n: el cuadrado de uno de grado 3 tiene grado 6'],
+                ['Por un número', 'no cambia el grado']),
+    revela:`${M('x^7')}: grado 7. Los grados se suman, no se multiplican.` },
+  clasificar:{ pregunta:`${Q('5x', '2')}, ¿es entero o fraccionario?`,
+    html:reglas(['Entero', 'ninguna letra abajo ni con exponente negativo'],
+                ['Fraccionario', 'alguna letra abajo, o con exponente negativo'],
+                ['Irracional', 'alguna letra bajo una raíz'],
+                ['Homogéneo', 'todos los términos del mismo grado: se iguala cada grado'],
+                ['Completo', 'están todos los grados, del mayor al 0']),
+    revela:'Entero: el 2 de abajo es un número, no una letra. Se miran solo las letras.' },
+  signos:{ pregunta:`¿Cuánto es ${M('−(a − b)')}?`,
+    html:reglas(['Menos adelante', `${M('−(a − b) = −a + b')}: cambian todos`],
+                ['Más adelante', `${M('+(a − b) = a − b')}: no cambia nada`],
+                ['El orden', 'primero los paréntesis, después los corchetes, al final las llaves'],
+                [`Restar ${M('A')} de ${M('B')}`, M('B − A')],
+                ['Lo que hay que añadir', 'la suma menos lo que ya está']),
+    revela:`${M('−a + b')}: cambian los dos signos, no solo el primero.` },
+  exponentes:{ pregunta:`${M('(x^2)^3')}, ¿es ${M('x^5')} o ${M('x^6')}?`,
+    html:reglas([M('a^m · a^n'), M('a^(m + n)')], [M('a^m ÷ a^n'), M('a^(m − n)')],
+                [M('(a^m)^n'), M('a^(m · n)')], [M('a^(−n)'), Q('1', 'a^n')],
+                [M('(a + b)^2'), `${M('a^2 + 2ab + b^2')}: el doble producto no se olvida`]),
+    revela:`${M('x^6')}: en la potencia de una potencia los exponentes se multiplican.` },
+  dividir:{ pregunta:`¿Qué le falta a ${M('x^3 − 7x + 6')} antes de dividir?`,
+    html:reglas(['Ordenar y completar', M('x^3 + 0x^2 − 7x + 6')],
+                ['Cada vuelta', 'primero entre primero, se multiplica y se resta cambiando los signos'],
+                ['Se termina', 'cuando el resto tiene grado menor que el divisor'],
+                [`Entre ${M('x − a')}`, 'Ruffini, con el número a'],
+                ['Control', 'divisor · cociente + resto = dividendo']),
+    revela:`El ${M('0x^2')}: sin él, las columnas se corren.` },
+  resto:{ pregunta:`¿Por qué número se reemplaza la ${M('x')} para dividir entre ${M('x + 2')}?`,
+    html:reglas([`Entre ${M('x − a')}`, `el resto es ${M('P(a)')}`], [`Entre ${M('x + a')}`, `el resto es ${M('P(−a)')}`],
+                [`Entre ${M('2x + 3')}`, `se anula en ${M('x = −')}${Q(3, 2)}`],
+                ['Divisible', `resto 0: ${M('P(a) = 0')}`]),
+    revela:`Por ${M('−2')}: el número que anula ${M('x + 2')}.` },
+  valor:{ pregunta:`¿Cuánto es ${M('3^(−2)')}?`,
+    html:reglas(['Reemplazar', 'cada letra por su número, entre paréntesis'],
+                ['Exponente negativo', `invierte: ${M('3^(−2) = ')}${Q(1, 9)}`],
+                [`${M('(−3)^2')} y ${M('−3^2')}`, '9 y −9'],
+                ['El orden', 'potencias; después × y ÷ de izquierda a derecha; al final + y −']),
+    revela:`${Q(1, 9)}: el exponente negativo invierte, no cambia el signo.` },
+};
+
+/* las Notas de cada categoría: por ejercicio, las tres pistas, la letra y la resolución */
+const respuesta = e => e.sinClave ? `sin clave en pantalla: ${e.conceptual}. ${e.res}` : `<b>${e.letra}</b>. ${e.res}`;
+const notaDe = (e, titulo) => `<h4>${titulo} · ${e.titulo}</h4>` +
+  `${e.poli ? `<p>En el Poli, ${refPoli(e.poli)}.</p>` : ''}` +
+  `<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol><p>Respuesta: ${respuesta(e)}` +
+  `${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}${e.avisoPoli ? ` <b>El Poli:</b> ${e.avisoPoli}` : ''}</p>`;
+
+const TEMAS = [{
+  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Nivel 1', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
+  diagnostico:DIAG_N1,
+  teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: Matemáticas esenciales',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>Los 40 ejercicios</b> de Introducción al Álgebra de Matemáticas esenciales, en 7 categorías.',
+      figura:reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: siete ítems, uno por categoría. Cada categoría tiene su color; el que falla un ítem empieza por la categoría de ese color.' } },
+    { id:'mapa-n1', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
+      pregunta:'¿Qué ítems te salieron mal?',
+      html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría: estos son sus ejercicios.</p>` +
+        reglas(...CAT1.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `<b>D1-I${c.n}</b> · ${c.nums.join(', ')}`])) }],
+  problemas:[],
+  preguntas:[
+    { p:'Si fallé el D1-I6, ¿tengo que hacer los nueve de dividir?',
+      r:'Empezá por la idea (la diapositiva turquesa) y por el 17, que es la división de la presentación. Después seguí en orden.' },
+    { p:'¿Por qué los colores son los mismos que en el nivel 2?',
+      r:'Porque son las mismas ideas: signos, el grado, dividir y el teorema del resto. El gris del valor numérico es solo del nivel 2.' } ],
+  notas:`<p>El mapa dice, para cada categoría, el ítem que la mide y sus ejercicios. La categoría es la
+      idea que resuelve el ejercicio, no el tema del enunciado: el 29 pregunta por un término
+      independiente, pero se traba en la división, y el 3 tiene signos de agrupación, pero sale
+      mirando que x − y vale 0.</p>`,
+}, ...CAT1.map((c, i) => ({
+  id:'n1-' + c.id, n:2 + i, corto:'N1 · ' + c.nombre, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined,
+  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`Nivel 1 · Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS[c.id].html,
+    revela:{ txt:IDEAS[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, num:String(e.n), titulo:`Ejercicio ${e.n}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' },
+    ...(c.id === 'dividir' ? [{ p:'¿Por qué el 27, el 35 y el 39 no tienen clave?', r:'Porque en el libro están mal impresos. En el material del Poli están bien: se resuelven en clase como dice el Poli.' }] : []),
+    ...(c.id === 'clasificar' ? [{ p:'¿Por qué el 38 no tiene clave?', r:'Porque como está impreso no da ninguna de las opciones. En el Poli los términos no llevan la y, y ahí sí sale.' }] : [])],
+  notas:`<p>${c.idea}</p>` + c.ejercicios.map(e => notaDe(e, `Ejercicio ${e.n}`)).join(''),
+}))];
+
+/* ══════════════ NIVEL 2: los del Poli que no están en el nivel 1 ══════════════
+   Los 15 ejercicios en 5 categorías (expresiones-niveles.js), cada una con su color y
+   sus ejercicios en el orden de sus números. El nivel abre con su portada y su
+   autodiagnóstico inicial (5 ítems, uno por categoría) y cierra con el final (5 ítems
+   con su par). */
+const DIAG_N2 = {
+  porHoja:3, nombre:'Nivel 2 · Autodiagnóstico inicial', tras:'portada-n2',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Cinco ítems, uno por categoría. El que falla uno empieza por esa categoría.</p>
+    <ul>${CAT2.map(c => `<li><b>D2-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ${c.cods.join(', ')}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D2-I1', enun:`Si ${M('a = 3')} y ${M('b = −2')}, el valor de ${M('a^2b − a^(−1)b^2')} es:`, opciones:[
+      { t:'−6', error:'tomó a⁻¹ como −a' },
+      { t:`−${Q(58, 3)}`, ok:true },
+      { t:`−${Q(50, 3)}`, error:'tomó (−2)² como −4' },
+      { t:`−${Q(40, 3)}`, error:'tomó a² como 2a' },
+      { t:Q(58, 3), error:'restó al revés' } ] },
+    { cod:'D2-I2', enun:`${M('a − {2b − [a − (b − a)]}')} es igual a:`, opciones:[
+      { t:M('3a − 3b'), ok:true },
+      { t:M('a − 3b'), error:'en el paréntesis le cambió el signo solo al primer término' },
+      { t:M('3b − a'), error:'sacó la llave como si tuviera un más adelante' },
+      { t:M('3a − b'), error:'en el corchete le cambió el signo solo al primer término' },
+      { t:M('−a − 3b'), error:'sacó todo sin cambiar ningún signo' } ] },
+    { cod:'D2-I3', enun:`${M('P(x)')} y ${M('Q(x)')} son de grado 4. El grado de ${M('P(x) + Q(x)')} es:`, opciones:[
+      { t:'4', error:'creyó que la suma siempre tiene el grado de los sumandos' },
+      { t:'8', error:'sumó los grados' },
+      { t:'4 o menos', ok:true },
+      { t:'16', error:'multiplicó los grados' },
+      { t:'0', error:'creyó que los términos de mayor grado se anulan siempre' } ] },
+    { cod:'D2-I4', enun:`El cociente de ${M('(a^(n + 2) − a^n) ÷ (a + 1)')}, multiplicado por ${M('a^n')}, es:`, opciones:[
+      { t:M('a^(n + 1) − a^n'), error:'no multiplicó por la potencia' },
+      { t:M('a^(2n + 1) + a^(2n)'), error:'factorizó la diferencia de cuadrados como un cuadrado' },
+      { t:M('a^(2n + 1) − a^n'), error:'multiplicó solo el primer término' },
+      { t:M('a^(2n + 1) − a^(2n)'), ok:true },
+      { t:M('a^(n^2 + n) − a^(n^2)'), error:'al multiplicar, multiplicó los exponentes' } ] },
+    { cod:'D2-I5', enun:`Al dividir ${M('x^3 + kx^2 − 4')} entre ${M('x − 2')}, el resto es 8. ${M('k')} vale:`, opciones:[
+      { t:'1', ok:true },
+      { t:'5', error:'reemplazó x por el número del divisor con su signo' },
+      { t:'−1', error:'igualó el resto a 0' },
+      { t:Q(3, 2), error:'tomó el cubo como el número por 3' },
+      { t:'2', error:'tomó x² como x al reemplazar' } ] },
+  ],
+};
+const DIAG_N2_FINAL = {
+  porHoja:3, nombre:'Nivel 2 · Autodiagnóstico final',
+  consigna:'Ahora, los cinco de salida. Respondan en papel, solos, igual que al empezar.',
+  notas:`<p>Cinco ítems con los mismos errores que su par del inicial y otros números, en otro orden:
+    F1 es el par del I3, F2 del I5, F3 del I1, F4 del I2 y F5 del I4.</p>`,
+  items:[
+    { cod:'D2-F1', par:'D2-I3', enun:`${M('P(x)')} y ${M('Q(x)')} son de grado 3. El grado de ${M('P(x) − Q(x)')} es:`, opciones:[
+      { t:'9', error:'multiplicó los grados' },
+      { t:'3', error:'creyó que la suma siempre tiene el grado de los sumandos' },
+      { t:'0', error:'creyó que los términos de mayor grado se anulan siempre' },
+      { t:'6', error:'sumó los grados' },
+      { t:'3 o menos', ok:true } ] },
+    { cod:'D2-F2', par:'D2-I5', enun:`Al dividir ${M('x^3 + kx^2 − 6')} entre ${M('x − 3')}, el resto es 12. ${M('k')} vale:`, opciones:[
+      { t:'−3', error:'tomó x² como x al reemplazar' },
+      { t:'5', error:'reemplazó x por el número del divisor con su signo' },
+      { t:'−1', ok:true },
+      { t:'1', error:'tomó el cubo como el número por 3' },
+      { t:`−${Q(7, 3)}`, error:'igualó el resto a 0' } ] },
+    { cod:'D2-F3', par:'D2-I1', enun:`Si ${M('a = 4')} y ${M('b = −1')}, el valor de ${M('a^2b − a^(−1)b^2')} es:`, opciones:[
+      { t:`−${Q(63, 4)}`, error:'tomó (−1)² como −1' },
+      { t:Q(65, 4), error:'restó al revés' },
+      { t:`−${Q(33, 4)}`, error:'tomó a² como 2a' },
+      { t:'−12', error:'tomó a⁻¹ como −a' },
+      { t:`−${Q(65, 4)}`, ok:true } ] },
+    { cod:'D2-F4', par:'D2-I2', enun:`${M('x − {3y − [x − (y − x)]}')} es igual a:`, opciones:[
+      { t:M('4y − x'), error:'sacó la llave como si tuviera un más adelante' },
+      { t:M('3x − 4y'), ok:true },
+      { t:M('−x − 4y'), error:'sacó todo sin cambiar ningún signo' },
+      { t:M('x − 4y'), error:'en el paréntesis le cambió el signo solo al primer término' },
+      { t:M('3x − 2y'), error:'en el corchete le cambió el signo solo al primer término' } ] },
+    { cod:'D2-F5', par:'D2-I4', enun:`El cociente de ${M('(x^(n + 2) − x^n) ÷ (x − 1)')}, multiplicado por ${M('x^n')}, es:`, opciones:[
+      { t:M('x^(2n + 1) + x^(2n)'), ok:true },
+      { t:M('x^(2n + 1) − x^(2n)'), error:'factorizó la diferencia de cuadrados como un cuadrado' },
+      { t:M('x^(n^2 + n) + x^(n^2)'), error:'al multiplicar, multiplicó los exponentes' },
+      { t:M('x^(n + 1) + x^n'), error:'no multiplicó por la potencia' },
+      { t:M('x^(2n + 1) + x^n'), error:'multiplicó solo el primer término' } ] },
+  ],
+};
+
+const tituloN2 = e => e.cod.startsWith('Cu') ? `Cuestionario, ejercicio ${e.cod.slice(3)}` : `Ejercicio ${e.ref}`;
+TEMAS.push(...CAT2.map((c, i) => ({
+  id:'n2-' + c.id, n:2 + CAT1.length + i, corto:'N2 · ' + c.nombre, cortoNav:c.nav, color:c.color,
+  fila:i === 0 ? 'Nivel 2' : undefined, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnostico:i === 0 ? DIAG_N2 : undefined,
+  diagnosticoFinal:i === CAT2.length - 1 ? DIAG_N2_FINAL : undefined,
+  teoria:[...(i === 0 ? [{ id:'portada-n2', cajon:'estrategia', chip:'Nivel 2', titulo:'Nivel 2: lo que agrega el Poli',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>15 ejercicios</b> del material del Poli que no están en el nivel 1, en 5 categorías.',
+      figura:reglas(...CAT2.map(k => [`${muestra(k)}${k.n}. ${k.nombre}`,
+        `${k.ejercicios.length} ${k.ejercicios.length > 1 ? 'ejercicios' : 'ejercicio'}`])),
+      revela:{ txt:'Por el autodiagnóstico: cinco ítems, uno por categoría. Cada categoría tiene su color; el que falla un ítem empieza por la categoría de ese color.' } }] : []),
+    { id:'idea-n2-' + c.id, cajon:'estrategia', chip:`Nivel 2 · Categoría ${c.n}`, titulo:c.nombre,
+      pregunta:IDEAS[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS[c.id].html,
+      revela:{ txt:IDEAS[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, titulo:tituloN2(e) })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'Son de examen: si acertaste el ítem de este color en el autodiagnóstico, igual conviene hacerlos.' },
+    ...(c.id === 'resto' ? [{ p:'¿Por qué el 4 del Cuestionario no tiene clave?', r:'Porque la clave del Poli cuenta las expresiones por las que sí es divisible, y el enunciado pregunta por las que no. Se discute en clase.' }] : [])],
+  notas:`<p>${c.idea}</p>` + c.ejercicios.map(e => notaDe(e, tituloN2(e))).join(''),
+})));
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Esto cuenta para la nota?',
+      r:'No: sirve para saber qué idea repasar antes de los ejercicios de examen.' } ],
+  notas:`<p><b>Una clase, tres niveles.</b> Cada nivel abre con su portada y su autodiagnóstico y
+      sigue con sus ejercicios; la entrada («Elegí tu nivel») lleva a cada uno, así que el que
+      domina el nivel 1 entra directo al 2. El nivel 3 está por venir.</p>
+    <p><b>Nivel 1</b>: los 40 ejercicios propuestos de Introducción al Álgebra de Matemáticas
+      esenciales (5.4, págs. 120 a 127), en 7 categorías con su color: ${yLista(CAT1.map(c => `${c.nombre} (${c.nombreColor})`))}.
+      Autodiagnóstico inicial y final de 7 ítems, de dos minutos cada uno; cada ejercicio se llama
+      por su número. 15 de los 40 están también en el material del Poli (el Ejercitario 6.1
+      entero y el 1, 3, 4, 5 y 6 del 6.2): van una sola vez, con las dos fuentes. Son los mismos
+      datos que la clase de teoría, donde se proyectan 16 de ellos; acá van todos, sin marca.</p>
+    <p><b>Nivel 2</b>: los 15 del Poli que no están en Matemáticas esenciales (el 2, 7, 8, 9 y 10
+      del Ejercitario 6.2 y el Cuestionario entero), en 5 categorías: cuatro con el color de la
+      del nivel 1 que les toca y el valor numérico (gris), que en el nivel 1 no tiene ejercicios.
+      Autodiagnóstico de 5 ítems al empezar y 5 al terminar.</p>
+    <p><b>Sin clave en pantalla</b> (se resuelven en clase; la respuesta está en las Notas de su
+      categoría): el 12 y el 13, que no tienen su respuesta entre las opciones; el 27, el 35, el
+      38 y el 39, mal impresos en Matemáticas esenciales y bien en el Poli; y el 4 del
+      Cuestionario, cuya clave cuenta lo contrario de lo que pregunta.</p>
+    <p><b>Donde el solucionario del Poli no coincide</b>:</p>
+    <ul>
+      <li>29 (6.1-4): ${AVISO_POLI[29]}</li>
+      <li>30 (6.1-5): ${AVISO_POLI[30]}</li>
+      <li>Cuestionario 4: ${N2_POR_COD['Cu-4'].dudoso}</li>
+      <li>Cuestionario 7: ${N2_POR_COD['Cu-7'].dudoso}</li>
+    </ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+Pizarra.columnas();
+
+/* el color de cada categoría (de expresiones-niveles.js): sus ejercicios, su idea y el
+   ítem del autodiagnóstico que la mide (el Ik es de la categoría k; el F, la de su par) */
+const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
+[[CAT1, 'n1', DIAG_N1, DIAG_N1_FINAL], [CAT2, 'n2', DIAG_N2, DIAG_N2_FINAL]].forEach(([cats, nivel, ini, fin]) => {
+  cats.forEach(c => {
+    c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+    pinta(document.getElementById(`d-idea-${nivel}-${c.id}`), c);
+  });
+  [...ini.items, ...fin.items].forEach(it => pinta(document.getElementById('mc-' + it.cod), cats[+(it.par || it.cod).slice(-1) - 1]));
+});
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

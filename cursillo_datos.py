@@ -111,10 +111,12 @@ TEMAS = {
         'materia': 'Matemática 1', 'bloque': 'Álgebra',
         'fuente': 'Aritmética y Álgebra · Unidad 7',
         # la teoría (7/12/2026): la presentación del cursillo y, por tema, lo que la completa
+        # los ejercicios (7/12/2026), por niveles: los 40 de Matemáticas esenciales y los 15 del Poli
         'clases': [('Teoría', 'cursillo/clases/expresiones.html'),
-                   ('Ejercicios', None)],
+                   ('Ejercicios', 'cursillo/clases/expresiones-niveles.html')],
         'teoria': [],
         'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/expresiones-lamina.html'),
+                       ('La lámina por niveles', 'para imprimir', 'cursillo/clases/expresiones-niveles-lamina.html'),
                        ('Cuestionario', 'Unidad 7', None)],
     },
     'ecuaciones': {

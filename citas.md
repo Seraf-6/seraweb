@@ -95,7 +95,7 @@ explicarlo.
 | 7.º | Ángulos (6) | «La alegría de ver y comprender es el regalo más hermoso de la naturaleza.» — **en uso** |
 | 7.º | Polígonos (8+9) | «No hay camino real hacia la geometría.» — **en uso** |
 | 7.º | Geometría griega · bloque A | «Esta claridad y esta certeza me causaron una impresión indescriptible.» — **en uso** |
-| 7.º | Estadística | «Lo importante es no dejar de hacerse preguntas.» |
+| 7.º | Estadística | «Lo importante es no dejar de hacerse preguntas.» (en uso en el cursillo: buscar otra) |
 | 8.º | Factorización | «La matemática pura es la poesía de las ideas lógicas.» |
 | 8.º | Expresiones racionales | «Todo debería hacerse lo más simple posible, pero no más simple.» |
 | 8.º | Sistemas de ecuaciones | «Lo eternamente incomprensible del mundo es que sea comprensible.» |
@@ -117,4 +117,5 @@ explicarlo.
 | Cursillo | Divisibilidad: ejercicios, nivel 1 | «En matemática, el arte de plantear una pregunta vale más que el de resolverla.» (**en uso**) |
 | Cursillo | Fraccionarios y decimales: ejercicios por niveles | «Lo que sabemos es una gota; lo que ignoramos, un océano.» (**en uso**) |
 | Cursillo | Introducción al álgebra | «El álgebra no es más que una geometría escrita; la geometría, un álgebra dibujada.» (**en uso**) |
+| Cursillo | Expresiones algebraicas: ejercicios por niveles | «Lo importante es no dejar de hacerse preguntas.» (**en uso**; para 7.º Estadística, buscar otra) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |
