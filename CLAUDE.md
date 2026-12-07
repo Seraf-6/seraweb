@@ -94,6 +94,9 @@ cursillo/clases/expresiones-lamina.html       la lámina, para imprimir
 cursillo/clases/expresiones-niveles.html      expresiones algebraicas: ejercicios por niveles (nivel 1 y 2) ← escrita a mano
 cursillo/clases/expresiones-niveles.js        las 7 categorías, las pistas de los 40 y los 15 del Poli del nivel 2 (los lee también la lámina)
 cursillo/clases/expresiones-niveles-lamina.html  la lámina de los niveles, para imprimir
+cursillo/clases/repaso-aritmetica.html        repaso general de Aritmética: las misceláneas (370 a 410) en seis categorías ← escrita a mano
+cursillo/clases/repaso-aritmetica.js          los 40 ejercicios y las seis categorías (los lee también la lámina)
+cursillo/clases/repaso-aritmetica-lamina.html  la lámina, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -819,7 +822,8 @@ arman **según lo que toque**: si mañana se da divisibilidad, se hace esa.
 - `TEMAS`, el banco: cada tema (una unidad) con su materia y bloque, **sus dos
   clases** (`clases:[('Teoría', url), ('Ejercicios', url)]`, lo pidió Juan el
   28/11/2026; una que todavía no existe va con None y sale punteada, «por
-  hacer»; divisibilidad suma una tercera, el Refuerzo), la unidad del
+  hacer»; divisibilidad suma una tercera, el Refuerzo; un repaso, como el de Aritmética,
+  lleva `'repaso': True` y solo su clase de Ejercicios), la unidad del
   material del Poli de donde sale (`fuente`) y los ejercitarios que los alumnos
   ya tienen (solo la referencia: «Ejercitario 5.1 y 5.2»).
 - `SEMANAS`, el horario: una entrada por semana, identificada por su lunes, con
@@ -879,7 +883,8 @@ capítulo de *Matemáticas esenciales* a mano, se le pide a Juan antes de armar 
 Hoy lo cumplen operaciones, divisibilidad, fracciones por niveles (`Ejercitario_Principia_Fracciones.pdf`,
 el capítulo de fracciones escaneado) y ecuaciones por niveles (`Ejercitario_Principia_Ecuaciones.pdf`) y numeración y operaciones por niveles
 (`Ejercitario_matematicas_esenciales_Sistema_de_Numeración.pdf` y `Ejercitario_Matematicas_Esenciales_Operaciones_Fundamentales.pdf`) y expresiones por niveles; sistema métrico (el ejercitario está en la carpeta), vectores
-y las otras dos clases de fracciones usan solo el material del Poli.
+y las otras dos clases de fracciones usan solo el material del Poli. El repaso general de Aritmética
+usa solo Misceláneas de Aritmética (lo decidió Juan).
 
 **Sistema métrico es una clase lineal, sin saltear nada** (lo pidió Juan el
 23/11/2026, después de probar el formato de niveles). El recorrido: un
@@ -1371,6 +1376,34 @@ compartidos; los 15 del nivel 2 por dos caminos, con las opciones tal cual; las 
 aparte y los colores con ΔE de 25 o más; los 24 ítems con cada opción desde su error y los pares;
 que la lámina no lea la clave).
 
+**Repaso general de Aritmética** (`repaso-aritmetica.html`, pedida por Juan el 7/12/2026 para el
+miércoles 9/12, POLI INT 6, «Repaso general de Aritmética. Miscelánea de ejercicios») es una clase
+de ejercicios sin clase de teoría (en `TEMAS`, `'repaso': True`). Sale **solo de Misceláneas de
+Aritmética**, la sección «Varios» (ejercicios 370 a 410; el PDF es `00 7 ARIT - MISELÁNEAS.pdf`), y
+cada ejercicio lo dice en su `fte` («Misceláneas de Aritmética, ejercicio 384»); los nombres de los
+autores no van. Tiene el formato de las clases por niveles en un solo nivel: la portada, el
+autodiagnóstico inicial de 6 ítems propios (uno por categoría, de a tres por hoja), el mapa «¿Qué
+categoría se cayó?», **seis categorías con su color** (las aprobó Juan; `CATS` en
+`repaso-aritmetica.js`): Propiedades y definiciones (turquesa, 6), Probar con letras (gris, 5),
+División entera (rojo, el de D = dq + r de numeración, 8), Divisibilidad y primos (naranja, 7),
+Operar y leer el resultado (violeta, 4) y Plantear (marrón, el de ecuaciones, 10); y el final de 6
+con su par, en otro orden. Cada ejercicio, llamado por su número, con sus tres pistas, la letra y la
+resolución en las Notas. **El 401 es el 383 escrito con fracciones** (da lo mismo, 33/8): no se
+proyecta (`REPETIDOS`); se proyectan 40. **«Factores simples» y «divisores simples» son el 1 y los
+primos**: con esa lectura salen las claves del material del 374 y del 377. **Las claves del material
+que no coinciden van con la letra de la cuenta y su aviso** (lo decidió Juan): 384 (marca 48, el
+número invertido; es 84), 392 (marca la B; 906 = 11 · 82 + 4, es la A), 406 (marca la C y la E; es
+la E), 383 (marca la A; 33/8 da un decimal exacto: la B), 397 (marca la A; la II y la III: la B),
+399 (marca la D; la IV es verdadera: la C), 403 (marca la B; la I, la III y la IV: la C) y 405 (sin
+clave; con el 1 o sin él, tres falsas: la C). El 380 se contradice (el residuo por defecto sería 6
+y 5): se lee «residuo por exceso» y da la B del material. Verificador:
+`verificacion/cursillo_repaso_aritmetica.py` (cada ejercicio por fuerza bruta y por otro camino;
+las afirmaciones «siempre» sobre muchos números y las verbales con su tabla escrita; la letra
+contra la del archivo y contra la tabla de la clave del material, con el aviso que la nombre; las
+categorías escritas aparte, los colores con ΔE de 25 o más y los que vienen de otras clases; los 12
+ítems con cada opción desde su error y los pares; que la lámina no lea la clave; que el cursillo
+la enlace).
+
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
 Geometría Analítica y Cálculo: el 2.1 y el 2.2 de fijación (no hay cuestionario ni capítulo de
@@ -1701,7 +1734,8 @@ divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una 
 ecuaciones por niveles (por ahora el nivel 1, con su lámina), la de numeración y operaciones por
 niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina), y las dos de expresiones algebraicas: la
 de teoría (introducción al álgebra, sobre la presentación del cursillo) y la de ejercicios por niveles
-(nivel 1 y 2), cada una con su lámina.
+(nivel 1 y 2), cada una con su lámina; y el repaso general de Aritmética (las misceláneas, con su
+lámina).
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

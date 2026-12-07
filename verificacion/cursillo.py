@@ -83,7 +83,11 @@ for tid, t in D.TEMAS.items():
     for k in ('titulo', 'materia', 'bloque'):
         if not t.get(k):
             error(f'tema {tid}: falta {k}')
-    if not isinstance(t.get('clases'), list) or [r for r, _ in t['clases'][:2]] != ['Teoría', 'Ejercicios']:
+    if t.get('repaso'):
+        # un repaso (como el de Aritmética) no tiene teoría: solo su clase de ejercicios
+        if not isinstance(t.get('clases'), list) or [r for r, _ in t['clases']] != ['Ejercicios']:
+            error(f'tema {tid}: un repaso tiene solo la clase de Ejercicios')
+    elif not isinstance(t.get('clases'), list) or [r for r, _ in t['clases'][:2]] != ['Teoría', 'Ejercicios']:
         error(f'tema {tid}: «clases» tiene que empezar con la de Teoría y la de Ejercicios')
     archivos = [u for _, u in t.get('clases', []) if u] + \
                [u for _, u in t.get('teoria', [])] + \

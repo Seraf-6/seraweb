@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso general de Aritmética · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: repaso general de Aritmética con los ejercicios de Misceláneas de Aritmética, en seis categorías, con su autodiagnóstico inicial y final.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+body[data-solo="1"] :is(#d-mapa, #d-portada) .reglas{font-size:.95em}
+/* las opciones del autodiagnóstico: cortas, en tres columnas; las frases, en una */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.4em}
+body[data-solo="1"] :is(#mc-D1-I1,#mc-D1-F3) .mc-ops{grid-template-columns:minmax(0,1fr)}
+body[data-solo="1"] :is(#mc-D1-I2,#mc-D1-F5) .mc-ops{grid-template-columns:repeat(2,max-content)}
+/* los autodiagnósticos: tres por hoja, en fila */
+@media (min-width:701px){ body[data-solo="1"] .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body[data-solo="1"] .envoltura:has(.diagnostico-diapo.activa){max-width:none}
+/* la entrada, a lo ancho y sin la lista de temas (está en la barra) */
+body[data-solo="1"] .envoltura:has(.intro.activa){max-width:none}
+body[data-solo="1"] #recorrido{display:none}
+.a-lamina{margin:.6em 0 0; font-family:var(--sans)}
+.entrada{display:block; max-width:34em; padding:.8em 1em; border:2px solid var(--acento); border-radius:12px;
+  background:var(--papel); color:var(--tinta); text-decoration:none}
+a.entrada:hover{background:var(--papel-2)}
+.entrada b{display:block; font-family:var(--sans); font-size:1.15em; color:var(--acento)}
+.entrada span{display:block; margin-top:.3em; font-size:.92em; line-height:1.35}
+/* los ejercicios: de qué ejercicio salen y sus afirmaciones */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* los de enunciado más largo, con la letra un poco más chica */
+body[data-solo="1"] :is(#prob-373,#prob-374,#prob-376,#prob-377,#prob-379,#prob-382,#prob-383,#prob-395,#prob-396,#prob-397,#prob-398,#prob-399,#prob-400,#prob-403,#prob-405,#prob-406,#prob-410) .mc-enun{font-size:1.15em; line-height:1.3}
+body[data-solo="1"] :is(#prob-376,#prob-377,#prob-396,#prob-397,#prob-399) .mc-enun{font-size:1em}
+body[data-solo="1"] :is(#prob-373,#prob-376,#prob-377,#prob-382,#prob-383,#prob-396,#prob-397,#prob-398,#prob-399,#prob-403,#prob-405) .afirm{margin:.1em 0 .15em 1em}
+body[data-solo="1"] :is(#prob-374,#prob-378) .mc-ops{font-size:1em; row-gap:2px}
+/* las cuentas largas del enunciado pueden cortar */
+#prob-383 .mc-enun .ec, #prob-398 .mc-enun .ec{white-space:normal}
+/* cada categoría con su color (el de repaso-aritmetica.js): sus tarjetas, su idea y el
+   ítem del autodiagnóstico que la mide. Qué elemento lleva qué color lo dice el guion;
+   acá, cómo se pinta. */
+.cat2 .mc, .mc.cat2{border:4px solid var(--cat); background:var(--cat-fondo); color:#1B1B1B}
+.cat2.teoria-diapo{--cajon:var(--cat); --cajon-suave:var(--cat-fondo)}
+.cat2.teoria-diapo .teoria-enun{color:#1B1B1B}
+.cat2.teoria-diapo .cajon-chip{color:var(--tinta)}
+.pinta{display:inline-block; width:.9em; height:.9em; margin-right:.45em; border-radius:3px; vertical-align:-.08em;
+  background:var(--cat); print-color-adjust:exact; -webkit-print-color-adjust:exact}
+/* las reglas de la idea de cada categoría: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.05em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)} }
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+@media (max-width:700px){
+  .reglas th{display:block; padding:.45em 0 0; width:auto}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .diagnostico-diapo .mc-ops{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  :is(#mc-D1-I1,#mc-D1-F3) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+  .mc-grilla, .mc, .mc-enun{min-width:0; max-width:100%}
+  .mc-enun .ec{white-space:normal}
+  /* «dos son verdaderas» no entra en media pantalla de teléfono: una por renglón */
+  .problema-diapo .mc-ops.ops-3{grid-template-columns:minmax(0,1fr) !important}
+}
+</style>
+</head>
+<body data-diapos=".intro, .diagnostico-diapo, .teoria-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Repaso general de Aritmética</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Repaso general de Aritmética</h1>
+    <p class="bajada">«La educación es lo que queda después de olvidar lo aprendido en la escuela.»<span class="firma">«un hombre ingenioso», citado por Albert Einstein, 1936</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética · misceláneas</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a una parte">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <section class="intro" id="inicio" data-tema="unidad">
+    <p class="cinta">Cursillo de ingreso · Aritmética · repaso general</p>
+    <h2>Repaso general de Aritmética</h2>
+    <a class="entrada" href="#d-portada"><b>Misceláneas</b><span>Los 40 ejercicios de «Varios» (370 a 410) en seis
+      categorías, con un autodiagnóstico al empezar y otro al terminar (6 ítems cada uno).</span></a>
+    <div class="recorrido" id="recorrido"></div>
+    <p class="a-lamina"><a href="repaso-aritmetica-lamina.html">La lámina, para imprimir →</a></p>
+  </section>
+
+  <div id="teoria-inicio"></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Repaso general de Aritmética. Los ejercicios
+    salen de Misceláneas de Aritmética (ejercicios 370 a 410). Los autodiagnósticos son
+    propios. Cada respuesta y cada opción están verificadas en
+    <span class="ec">verificacion/cursillo_repaso_aritmetica.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="repaso-aritmetica.js"></script>
+
+<script>
+/* En cursiva van solo las letras sueltas. */
+Pizarra.letras = /(?<![A-Za-zÁ-úñ&])(?<!\d )[A-Za-z](?![A-Za-zÁ-úñ;])/g;
+
+/* Las seis categorías, sus colores y sus ejercicios están en repaso-aritmetica.js (los lee
+   también la lámina). Acá, lo que se proyecta: los dos autodiagnósticos, la portada, el
+   mapa, la idea de cada categoría y las Notas. */
+const CAT = CATS.categorias;
+const yLista = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : String(xs[0]);
+
+/* ── los autodiagnósticos: un ítem por categoría ──
+   Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico, y
+   el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los mismos
+   errores que su par, con otros números, en otro orden. Todo se recalcula en el
+   verificador. */
+const DIAG = {
+  porHoja:3, nombre:'Autodiagnóstico inicial', tras:'portada',
+  consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
+  notas:`<p>Seis ítems, uno por categoría, de dos minutos como máximo cada uno. El que falla uno
+      empieza por esa categoría. Que lo hagan solos y en papel, y <b>juntar las hojas antes de
+      «Ver clave»</b>.</p>
+    <ul>${CAT.map(c => `<li><b>D1-I${c.n}</b>, ${c.nombre} (${c.nombreColor}): ejercicios ${c.nums.join(', ')}.</li>`).join('')}</ul>`,
+  items:[
+    { cod:'D1-I1', enun:'La afirmación falsa es:', opciones:[
+      { t:`${M('n : n = 1')}, con ${M('n ≠ 0')}`, error:'creyó que el cociente de dos iguales es 0' },
+      { t:`${M('n')} es múltiplo de ${M('n')}`, error:'creyó que un número no es múltiplo de sí mismo' },
+      { t:`${M('a − b = b − a')}`, ok:true },
+      { t:`${M('n · 0 = 0')}`, error:'creyó que el cero no absorbe' },
+      { t:`${M('n')} es múltiplo de 1`, error:'creyó que no todo número es múltiplo de 1' } ] },
+    { cod:'D1-I2', enun:`${M('(a + b) − (a − b)')} es igual a:`, opciones:[
+      { t:M('2a'), error:'sumó la diferencia en lugar de restarla' },
+      { t:M('0'), error:'le cambió el signo solo al primer término' },
+      { t:M('2b'), ok:true },
+      { t:M('a^2 − b^2'), error:'multiplicó en lugar de restar' },
+      { t:M('−2a'), error:'le cambió el signo también al primer paréntesis' } ] },
+    { cod:'D1-I3', enun:'En una división, el divisor es 9, el cociente por exceso 6 y el resto por exceso 4. El dividendo es:', opciones:[
+      { t:'58', error:'tomó el cociente por exceso como si fuera por defecto' },
+      { t:'49', error:'sumó el resto por exceso al cociente por defecto' },
+      { t:'45', error:'se olvidó del resto' },
+      { t:'50', ok:true },
+      { t:'41', error:'restó el resto por exceso del cociente por defecto' } ] },
+    { cod:'D1-I4', enun:'¿Cuántos divisores tiene 72?', opciones:[
+      { t:'6', error:'multiplicó los exponentes sin sumarles 1' },
+      { t:'12', ok:true },
+      { t:'5', error:'sumó los exponentes' },
+      { t:'7', error:'sumó los exponentes más 1 en lugar de multiplicarlos' },
+      { t:'10', error:'no contó el 1 ni el número' } ] },
+    { cod:'D1-I5', enun:`${M('(0,3 + 0,2 × 2) ÷ 0,1')} es igual a:`, opciones:[
+      { t:'10', error:'sumó antes de multiplicar' },
+      { t:'0,07', error:'multiplicó por el divisor en lugar de dividir' },
+      { t:'4,3', error:'dividió solo el último término' },
+      { t:'0,7', error:'tomó el divisor diez veces más grande' },
+      { t:'7', ok:true } ] },
+    { cod:'D1-I6', enun:'Dos números suman 51 y el mayor es 6 más que el doble del menor. El mayor es:', opciones:[
+      { t:'36', ok:true },
+      { t:'15', error:'dio el menor' },
+      { t:'32', error:'restó el 6 en lugar de sumarlo' },
+      { t:'34', error:'se olvidó del 6' },
+      { t:'38', error:'le sumó el 6 al menor antes de duplicarlo' } ] },
+  ],
+};
+const DIAG_FINAL = {
+  porHoja:3, nombre:'Autodiagnóstico final',
+  consigna:'Ahora, los de salida: cada uno hace solo los ítems de las categorías en las que trabajó. En papel, solos.',
+  notas:`<p>Seis ítems con los mismos errores que su par del inicial y otros números, en otro
+    orden. <b>Cada uno hace solo los de las categorías en las que trabajó</b>: el color del
+    ítem dice la categoría.</p>
+    <p>F1 es el par del I3, F2 del I6, F3 del I1, F4 del I5, F5 del I2 y F6 del I4.</p>`,
+  items:[
+    { cod:'D1-F1', par:'D1-I3', enun:'En una división, el divisor es 7, el cociente por exceso 8 y el resto por exceso 3. El dividendo es:', opciones:[
+      { t:'53', ok:true },
+      { t:'46', error:'restó el resto por exceso del cociente por defecto' },
+      { t:'59', error:'tomó el cociente por exceso como si fuera por defecto' },
+      { t:'49', error:'se olvidó del resto' },
+      { t:'52', error:'sumó el resto por exceso al cociente por defecto' } ] },
+    { cod:'D1-F2', par:'D1-I6', enun:'Dos números suman 45 y el mayor es 3 más que el doble del menor. El mayor es:', opciones:[
+      { t:'30', error:'se olvidó del 3' },
+      { t:'32', error:'le sumó el 3 al menor antes de duplicarlo' },
+      { t:'14', error:'dio el menor' },
+      { t:'31', ok:true },
+      { t:'29', error:'restó el 3 en lugar de sumarlo' } ] },
+    { cod:'D1-F3', par:'D1-I1', enun:'La afirmación falsa es:', opciones:[
+      { t:`${M('0 · n = 0')}`, error:'creyó que el cero no absorbe' },
+      { t:`${M('n')} es múltiplo de 1`, error:'creyó que no todo número es múltiplo de 1' },
+      { t:`${M('n : n = 1')}, con ${M('n ≠ 0')}`, error:'creyó que el cociente de dos iguales es 0' },
+      { t:`${M('n')} es múltiplo de ${M('n')}`, error:'creyó que un número no es múltiplo de sí mismo' },
+      { t:`${M('a : b = b : a')}, con ${M('a, b ≠ 0')}`, ok:true } ] },
+    { cod:'D1-F4', par:'D1-I5', enun:`${M('(0,5 + 0,1 × 3) ÷ 0,2')} es igual a:`, opciones:[
+      { t:'0,16', error:'multiplicó por el divisor en lugar de dividir' },
+      { t:'4', ok:true },
+      { t:'9', error:'sumó antes de multiplicar' },
+      { t:'0,4', error:'tomó el divisor diez veces más grande' },
+      { t:'2', error:'dividió solo el último término' } ] },
+    { cod:'D1-F5', par:'D1-I2', enun:`${M('(2a + b) − (a + b)')} es igual a:`, opciones:[
+      { t:M('a + 2b'), error:'le cambió el signo solo al primer término' },
+      { t:M('−3a − 2b'), error:'le cambió el signo también al primer paréntesis' },
+      { t:M('3a + 2b'), error:'sumó la diferencia en lugar de restarla' },
+      { t:M('a'), ok:true },
+      { t:M('2a^2 + 3ab + b^2'), error:'multiplicó en lugar de restar' } ] },
+    { cod:'D1-F6', par:'D1-I4', enun:'¿Cuántos divisores tiene 180?', opciones:[
+      { t:'8', error:'sumó los exponentes más 1 en lugar de multiplicarlos' },
+      { t:'16', error:'no contó el 1 ni el número' },
+      { t:'4', error:'multiplicó los exponentes sin sumarles 1' },
+      { t:'18', ok:true },
+      { t:'5', error:'sumó los exponentes' } ] },
+  ],
+};
+
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a]) =>
+  `<tr><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+const muestra = c => `<span class="pinta" style="--cat:${c.color}"></span>`;
+
+/* la idea de cada categoría: una pregunta, la regla a la derecha y la respuesta (las
+   cuentas, en el verificador) */
+const IDEAS = {
+  propiedades:{ pregunta:'¿5 − 3 es lo mismo que 3 − 5?',
+    html:reglas(['Conmutativa', 'la suma y el producto sí; la resta y la división no'],
+                ['Absorbente', M('a · 0 = 0')],
+                ['Neutros', `${M('a + 0 = a')}; ${M('a · 1 = a')}; ${M('n : n = 1')}`],
+                ['Múltiplos', `todo ${M('n')} es múltiplo de 1 y de sí mismo; si ${M('n ≠ 0')}, tiene infinitos`],
+                ['Divisores', 'un primo tiene dos: el 1 y él mismo'],
+                ['Simples', 'los divisores simples son el 1 y los primos']),
+    revela:'No: 5 − 3 = 2 y 3 − 5 = −2. Para decir «falso» alcanza un contraejemplo.' },
+  letras:{ pregunta:'¿(a + b) + (a − b) da siempre lo mismo?',
+    html:reglas(['Letras', `el mayor ${M('a')}, el menor ${M('b')}`],
+                ['Suma más diferencia', M('(a + b) + (a − b) = 2a')],
+                ['Suma por diferencia', M('(a + b)(a − b) = a^2 − b^2')],
+                ['Consecutivos', `${M('n, n + 1, n + 2')}; dos pares consecutivos difieren en 2`],
+                ['Control', 'se prueba con números: 7 y 3']),
+    revela:'Sí: 2a, el doble del mayor. Con 7 y 3: 10 + 4 = 14 = 2 · 7.' },
+  division:{ pregunta:'47 entre 6: ¿cuánto valen q, r, q′ y r′?',
+    html:reglas(['Por defecto', M('D = d · q + r')],
+                ['Por exceso', M('D = d · q′ − r′')],
+                ['Los cocientes', M('q′ = q + 1')],
+                ['Los restos', M('r + r′ = d')],
+                ['Plantear', `cada frase es una igualdad con ${M('D, d, q')} y ${M('r')}`]),
+    revela:`${M('47 = 6 · 7 + 5')} y ${M('47 = 6 · 8 − 1')}: q = 7, r = 5, q′ = 8 y r′ = 1. Y 5 + 1 = 6, el divisor.` },
+  divisibilidad:{ pregunta:'¿Cuántos divisores tiene 12?',
+    html:reglas(['Criterios', 'por 3, la suma de las cifras; por 5, termina en 0 o 5; por 11, se alternan los signos'],
+                ['Llevar a primos', M('12 = 2^2 · 3')],
+                ['Cantidad de divisores', 'se suma 1 a cada exponente y se multiplica'],
+                ['MCD y MCM', M('MCD · MCM = a · b')],
+                ['Mismo resto', `si deja resto ${M('r')}, ${M('x − r')} es múltiplo común`]),
+    revela:'12 = 2² · 3: (2 + 1)(1 + 1) = 6 divisores. Son 1, 2, 3, 4, 6 y 12.' },
+  operar:{ pregunta:'¿Cuánto es 0,1 ÷ 0,08?',
+    html:reglas(['El orden', 'paréntesis; después × y ÷; al final + y −'],
+                ['Mismo nivel', 'de izquierda a derecha'],
+                ['Con decimales', 'se corre la coma en los dos: 0,1 ÷ 0,08 = 10 ÷ 8'],
+                ['Leer el resultado', 'recién al final se miran las afirmaciones']),
+    revela:'0,1 ÷ 0,08 = 10 ÷ 8 = 1,25.' },
+  plantear:{ pregunta:'Dos números suman 50 y el mayor es 2 más que el triple del menor. ¿Cómo se escribe?',
+    html:reglas(['1. La incógnita', `el menor es ${M('x')}`],
+                ['2. Las frases', `el mayor es ${M('3x + 2')}`],
+                ['3. La ecuación', M('x + (3x + 2) = 50')],
+                ['4. Lo que piden', '¿el número, la otra parte, la suma de sus cifras?'],
+                ['5. Control', 'se vuelve al enunciado con la respuesta']),
+    revela:'x + (3x + 2) = 50: 4x = 48, x = 12 y el mayor es 38. Control: 12 + 38 = 50.' },
+};
+
+/* las Notas de cada categoría: por ejercicio, las tres pistas, la letra y la resolución */
+const notaDe = e => `<h4>Ejercicio ${e.cod} · ${e.titulo}</h4>` +
+  `<ol class="pistas">${e.pistas.map(p => `<li>${p}</li>`).join('')}</ol><p>Respuesta: <b>${e.letra}</b>. ${e.res}${e.dudoso ? ` <b>Aviso:</b> ${e.dudoso}` : ''}</p>`;
+const notasCat = c => `<p>${c.idea}</p>
+    <p>Si falla el D1-I${c.n}, empezar por estos ejercicios: ${c.nums.join(', ')}.</p>` +
+  (c.repetidos ? `<p><b>Repetidos en el material:</b> ${c.repetidos} Que lo tachen: se proyecta uno solo.</p>` : '') +
+  c.ejercicios.map(notaDe).join('');
+
+const TEMAS = [{
+  id:'mapa', n:1, corto:'Mapa', cortoNav:'Mapa', titulo:'El mapa', pag:'el mapa',
+  diagnostico:DIAG,
+  teoria:[{ id:'portada', cajon:'estrategia', chip:'Repaso', titulo:'Repaso general: misceláneas',
+      pregunta:'¿Por dónde empiezo?',
+      enun:'<b>Los ejercicios</b> de «Varios» de Misceláneas de Aritmética, del 370 al 410, en 6 categorías.',
+      figura:reglas(...CAT.map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      revela:{ txt:'Por el autodiagnóstico: seis ítems, uno por categoría. El que falla un ítem empieza por la categoría de ese color. Al final, cada uno hace solo los ítems de las categorías en las que trabajó.' } },
+    { id:'mapa', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
+      pregunta:'¿Qué ítems te salieron mal?',
+      html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría y por sus ejercicios.</p>` +
+        reglas(...CAT.map(c => [`${muestra(c)}<b>D1-I${c.n}</b> ${c.nombre}`, c.nums.join(', ')])) }],
+  problemas:[],
+  preguntas:[
+    { p:'Si fallé el D1-I3, ¿tengo que dejar todos esos ejercicios?',
+      r:'No: repasá la idea de la categoría roja (la división entera). Después esos ejercicios salen.' },
+    { p:'¿Por qué no está el 401?',
+      r:'Porque es el 383 con fracciones en lugar de decimales: da lo mismo, 33/8.' } ],
+  notas:`<p>Seis categorías, aprobadas por Juan. Cada ejercicio va en una sola, en el orden de sus
+      números. El 401 es el 383 escrito con fracciones: no se proyecta.</p>`,
+}, ...CAT.map((c, i) => ({
+  id:c.id, n:2 + i, corto:c.nombre, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
+  diagnosticoFinal:i === CAT.length - 1 ? DIAG_FINAL : undefined,
+  teoria:[{ id:'idea-' + c.id, cajon:'estrategia', chip:`Categoría ${c.n}`, titulo:c.nombre,
+    pregunta:IDEAS[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS[c.id].html,
+    revela:{ txt:IDEAS[c.id].revela } }],
+  problemas:c.ejercicios.map(e => ({ ...e, num:e.cod, titulo:`Ejercicio ${e.cod}` })),
+  preguntas:[{ p:'¿Tengo que hacer todos?', r:'No: si acertaste el ítem de este color en el autodiagnóstico, elegí los que te parezcan más difíciles.' },
+    ...(c.id === 'division' ? [{ p:'¿Por qué r + r′ da el divisor?', r:'Porque el dividendo queda entre dos múltiplos del divisor: r por encima del de abajo y r′ por debajo del de arriba, y entre esos dos múltiplos hay justo d.' }] : []),
+    ...(c.id === 'divisibilidad' ? [{ p:'¿El 1 es un divisor simple?', r:'En este material, sí: los simples son el 1 y los primos. Con eso salen las claves del 374 y del 377.' }] : []),
+    ...(c.id === 'plantear' ? [{ p:'Me dio 48 en el 384 y la respuesta es 84, ¿por qué?', r:'Porque 48 es el número invertido: el original es el que queda 36 por encima.' }] : [])],
+  notas:notasCat(c),
+}))];
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Esto cuenta para la nota?',
+      r:'No: sirve para saber qué idea repasar antes del examen.' } ],
+  notas:`<p><b>Repaso general de Aritmética.</b> Los 41 de «Varios» de Misceláneas de Aritmética
+      (370 a 410), en seis categorías con su color. Se proyectan ${EJERCICIOS.length}: el 401
+      es el 383 con fracciones.</p>
+    <p><b>Autodiagnóstico</b> inicial y final de 6 ítems, de a tres por hoja, de dos minutos
+      cada uno. En el final, cada uno hace solo los ítems de las categorías en las que
+      trabajó.</p>
+    <p><b>«Factores simples» y «divisores simples»</b> son, en este material, el 1 y los
+      primos: con esa lectura salen sus claves del 374 y del 377.</p>
+    <p><b>Lo raro del material</b> (las claves y los enunciados): cada uno va con la letra de
+      la cuenta y su aviso.</p>
+    <ul>${EJERCICIOS.filter(e => e.dudoso).map(e => `<li>${e.cod}: ${e.dudoso}</li>`).join('')}</ul>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, grado:'cursillo', temasLibro:TEMAS.length });
+Pizarra.columnas();
+
+/* el color de cada categoría: sus ejercicios, su idea y el ítem del autodiagnóstico que la
+   mide (el Ik es de la categoría k; el F, la de su par) */
+const pinta = (el, c) => { if (el) { el.classList.add('cat2'); el.style.setProperty('--cat', c.color); el.style.setProperty('--cat-fondo', fondoCat(c.color)); } };
+CAT.forEach(c => {
+  c.ejercicios.forEach(e => pinta(document.getElementById('prob-' + e.cod), c));
+  pinta(document.getElementById('d-idea-' + c.id), c);
+});
+[...DIAG.items, ...DIAG_FINAL.items].forEach(it =>
+  pinta(document.getElementById('mc-' + it.cod), CAT[+(it.par || it.cod).match(/\d+$/)[0] - 1]));
+</script>
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

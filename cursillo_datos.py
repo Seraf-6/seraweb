@@ -34,6 +34,7 @@ DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab']
 #  El banco de temas
 #  'clases':     cada unidad tiene dos clases, la de teoría y la de ejercicios:
 #                [('Teoría', 'cursillo/clases/<id>.html' o None), ('Ejercicios', …)]
+#                (un repaso lleva 'repaso': True y solo [('Ejercicios', …)])
 #                None es una clase que todavía no está: sale punteada, sin enlace.
 #                Puede haber una más (el refuerzo de divisibilidad).
 #  'fuente':     de qué unidad del material del Poli sale (la carpeta y la
@@ -132,6 +133,16 @@ TEMAS = {
                        ('Ejercitario', '8.1 y 8.2', None),
                        ('Cuestionario', 'Unidad 9', None)],
     },
+    'repaso-aritmetica': {
+        'titulo': 'Repaso general de Aritmética (misceláneas)',
+        'materia': 'Matemática 1', 'bloque': 'Aritmética',
+        'fuente': 'Misceláneas de Aritmética · Varios (370 a 410)',
+        # un repaso (7/12/2026): solo la clase de ejercicios, los 41 de «Varios» en seis categorías
+        'repaso': True,
+        'clases': [('Ejercicios', 'cursillo/clases/repaso-aritmetica.html')],
+        'teoria': [],
+        'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/repaso-aritmetica-lamina.html')],
+    },
     'vectores': {
         'titulo': 'Vectores',
         'materia': 'Analítica', 'bloque': 'Geometría analítica',
@@ -198,7 +209,7 @@ SEMANAS = [
          'temas': ['ecuaciones']},
         {'dia': 'mie', 'turno': 'TT', 'grupo': 'POLI INT 6', 'materia': 'Matemática 1',
          'consigna': 'Repaso general de Aritmética. Miscelánea de ejercicios.',
-         'temas': ['numeracion', 'operaciones', 'divisibilidad', 'fracciones', 'sistema-metrico']},
+         'temas': ['repaso-aritmetica', 'numeracion', 'operaciones', 'divisibilidad', 'fracciones', 'sistema-metrico']},
         {'dia': 'jue', 'turno': 'TT', 'grupo': 'POLI INT 7', 'materia': 'Matemática 1',
          'consigna': 'Test de Aritmética.',
          'temas': ['numeracion', 'operaciones', 'divisibilidad', 'fracciones', 'sistema-metrico']},

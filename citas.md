@@ -118,4 +118,5 @@ explicarlo.
 | Cursillo | Fraccionarios y decimales: ejercicios por niveles | «Lo que sabemos es una gota; lo que ignoramos, un océano.» (**en uso**) |
 | Cursillo | Introducción al álgebra | «El álgebra no es más que una geometría escrita; la geometría, un álgebra dibujada.» (**en uso**) |
 | Cursillo | Expresiones algebraicas: ejercicios por niveles | «Lo importante es no dejar de hacerse preguntas.» (**en uso**; para 7.º Estadística, buscar otra) |
+| Cursillo | Repaso general de Aritmética | «La educación es lo que queda después de olvidar lo aprendido en la escuela.» (**en uso**; no es de Einstein: la firma dice «un hombre ingenioso», citado por Albert Einstein, 1936) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |
