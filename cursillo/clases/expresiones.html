@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introducción al álgebra · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: introducción al álgebra. Expresión algebraica, término y grado, clasificación, valor numérico, suma, resta, multiplicación y división de polinomios, y el teorema del resto: la presentación del cursillo, la teoría que la completa y, después de cada tema, los ejercicios con sus opciones.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* ---------- solo de esta página ---------- */
+/* el puente: qué diapositivas de la presentación del cursillo se proyectan antes */
+[data-cajon="puente"]{--cajon:var(--lapiz); --cajon-suave:var(--papel-2)}
+.teoria-diapo[data-cajon="puente"] .teoria-pregunta{font-size:1.15em}
+/* de qué ejercicio sale cada uno */
+.fuente{display:block; margin-top:8px; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.04em; color:var(--lapiz)}
+body[data-solo="1"] .fuente{font-size:.45em}
+/* las afirmaciones I), II)… de un ejercicio, una por renglón */
+.afirm{display:block; margin:.35em 0 .45em 1em}
+.afirm > span{display:block}
+/* el diagnóstico, de a tres: las opciones cortas en fila; las de clasificar y dividir, una por renglón */
+.diagnostico-diapo .mc-ops{grid-template-columns:repeat(3,max-content); column-gap:1.6em}
+@media (min-width:701px){ .diagnostico-diapo .mc-grilla{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* el ejercicio 14, con sus cuatro afirmaciones, más apretado */
+body[data-solo="1"] .problema-diapo .mc-largo .mc-enun{font-size:1.15em; line-height:1.35; margin-bottom:4px}
+body[data-solo="1"] .problema-diapo .mc-largo .afirm{margin:.15em 0 .2em 1em}
+:is(#mc-I2,#mc-F2,#mc-I4,#mc-F4) .mc-ops{grid-template-columns:minmax(0,1fr) !important}
+/* la fórmula de una definición, sola y grande */
+.forma-grande{margin:.1em 0 .5em; font-size:2em; text-align:center}
+/* las reglas: el nombre a la izquierda y lo que dice a la derecha */
+.reglas{border-collapse:collapse; margin:.1em 0 .6em; font-size:1.1em}
+.reglas th{padding:.28em 1.2em .28em 0; text-align:left; vertical-align:baseline;
+  font-family:var(--sans); font-weight:600; font-size:.8em; color:var(--lapiz)}
+.reglas td{padding:.28em 0; vertical-align:baseline}
+.reglas tr + tr :is(th,td){border-top:1px solid var(--linea)}
+.reglas tr.regla-ojo th{color:var(--dest)}
+@media (min-width:701px){ .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)} }
+.teoria-figura .reglas{font-size:1.05em; margin-top:.2em}
+body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
+body[data-solo="1"] .teoria-diapo:has(.reglas) .teoria-enun{font-size:1.2em}
+body[data-solo="1"] .teoria-figura .reglas{font-size:1.15em}
+body[data-solo="1"] .teoria-figura .reglas :is(th,td){padding-block:.18em}
+body[data-solo="1"] .forma-grande{font-size:1.7em; margin:0 0 .3em}
+body[data-solo="1"] .teoria-diapo .teoria-tit{font-size:1.85em; margin-bottom:8px}
+body[data-solo="1"] .teoria-diapo .teoria-enun{margin-bottom:10px}
+body[data-solo="1"] .teoria-diapo:is(:has(.reglas),:has(.forma-grande)) .teoria-mas{font-size:1em; margin-bottom:6px}
+@media (max-width:700px){
+  .teoria-cuerpo.con-figura:has(.reglas){grid-template-columns:minmax(0,1fr)}
+  .teoria-figura:has(.reglas){overflow-x:auto}
+  .reglas, body[data-solo="1"] .teoria-figura .reglas{font-size:.95em}
+  .reglas th{display:block; padding:.45em 0 0}
+  .reglas td{display:block; padding:0 0 .3em}
+  .reglas tr + tr td{border-top:0}
+  .forma-grande{font-size:1.5em}
+}
+</style>
+</head>
+<body data-diapos=".diagnostico-diapo, .teoria-diapo, .ejemplo-diapo, .problema-diapo">
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <span>Introducción al álgebra</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+
+  <header class="tapa">
+    <p class="sello">SeraWeb · Cursillo de ingreso</p>
+    <h1>Introducción al álgebra</h1>
+    <p class="bajada">«El álgebra no es más que una geometría escrita; la geometría, un álgebra dibujada.»<span class="firma">Sophie Germain, Pensées diverses</span></p>
+    <div class="pie-tapa">
+      <span>Aritmética y Álgebra · expresiones algebraicas</span>
+      <span>Docente: Juan Serafini</span>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Ir a un tema">
+    <div class="nav-int" id="nav"></div>
+  </nav>
+
+  <div id="diagnostico-lugar"></div>
+
+  <!-- sin introducción, como fracciones: el motor solo necesita el lugar del recorrido -->
+  <div id="recorrido" hidden></div>
+
+  <main id="temas"></main>
+
+  <footer class="creditos">
+    Material de clase del cursillo de ingreso · Introducción al álgebra. Cada tema empieza por
+    las diapositivas de la presentación del cursillo que se proyectan; la teoría que las completa y
+    los diagnósticos son propios, y los ejemplos son los de la presentación, resueltos paso a paso,
+    y otros propios. Los ejercicios son los de Matemáticas esenciales (5.4), transcriptos con sus opciones y su número.
+    Cada respuesta, cada opción y cada renglón de esta página están verificados en
+    <span class="ec">verificacion/cursillo_expresiones.py</span>.
+  </footer>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="expresiones-ejercicios.js"></script>
+
+<script>
+/* una fórmula sola, grande */
+const grande = s => `<p class="forma-grande">${M(s)}</p>`;
+/* las reglas: [nombre, lo que dice (ya escrito, con sus M()), clase] */
+const reglas = (...filas) => `<table class="reglas"><tbody>${filas.map(([n, a, cls]) =>
+  `<tr${cls ? ` class="${cls}"` : ''}><th>${n}</th><td>${a}</td></tr>`).join('')}</tbody></table>`;
+/* el puente: qué diapositivas de la presentación del cursillo (Principia) se proyectan antes */
+const puente = (id, diapos, pregunta) => ({ id:'principia-' + id, cajon:'puente', chip:'Principia',
+  titulo:`Diapositivas ${diapos}`, pregunta:`Ahora, la presentación del cursillo. Mientras la miran: ${pregunta}` });
+
+/* los ejercicios de cada tema salen de expresiones-ejercicios.js: los que se proyectan van
+   después de la última teoría del tema; los demás quedan para practicar, en la lámina */
+const ejDe = id => EJ_ALG.filter(e => e.tema === id);
+const problemasDe = (id, tras) => ejDe(id).filter(e => e.proy).map(e =>
+  ({ ...e, num:String(e.n), titulo:`Ejercicio ${e.n}`, tras }));
+/* en las Notas de cada tema, la resolución de todos sus ejercicios */
+const notasEj = id => {
+  const una = e => `<p><b>Ejercicio ${e.n}</b>${e.proy ? '' : ' (para practicar)'}. ${e.res} ${
+    e.sinClave ? `Da ${e.conceptual}: no está entre las opciones.` : `La ${e.letra}.`}${
+    e.dudoso ? ` <i>Ojo:</i> ${e.dudoso}` : ''}</p>`;
+  const p = ejDe(id).filter(e => e.proy), r = ejDe(id).filter(e => !e.proy);
+  return `<p><b>Se proyectan</b> el ${p.map(e => e.n).join(', el ')}. ${r.length ? `<b>Para practicar</b>, en la lámina: el ${r.map(e => e.n).join(', el ')}.` : ''}</p>` +
+    p.map(una).join('') + r.map(una).join('');
+};
+
+const TEMAS = [
+{
+  n:1, corto:'Expresión algebraica', titulo:'Expresión algebraica', pag:'expresión algebraica',
+  teoria:[
+    puente('1', '1 a 4', '¿qué tiene una expresión algebraica que no tiene una cuenta con números?'),
+    { id:'traducir', cajon:'estrategia', chip:'Traducir', titulo:'De las palabras a las letras',
+      pregunta:`Ana tiene ${M('x')} guaraníes, gasta 3.000 y después cobra el doble de lo que le quedó. ¿Cuánto tiene?`,
+      enun:'Cada frase es una operación. Se traduce de a una, en el orden del relato, y lo que se calcula entero va entre paréntesis.',
+      figura:reglas(['el doble de x', M('2x')], ['n cosas a p cada una', M('n · p')], ['le sobra', 'lo que tenía menos lo que gastó'],
+                    ['al principio tenía', 'lo que gastó más lo que le sobró'],
+                    ['una edad e, hace 7 años', M('e − 7')], ['dentro de 8 años', M('e + 8')]),
+      revela:{ txt:`Le quedan ${M('x − 3.000')}, y cobra el doble: tiene ${M('(x − 3.000) + 2(x − 3.000)')}, que es ${M('3(x − 3.000)')}.` } },
+  ],
+  ejemplos:[
+    { tras:'traducir', titulo:'Una compra', prosa:true, fija:1,
+      enun:`Pedro tiene ${M('x')} guaraníes. Compra 4 cuadernos a ${M('c')} guaraníes cada uno y después le regalan 5.000. ¿Cuánto tiene ahora?`,
+      pasos:[
+        'Se traduce de a una frase, en el orden del relato.',
+        P('Gasta 4 cuadernos a c cada uno.', ['gasta', '4 · c = 4c']),
+        P('Le queda lo que tenía menos lo que gastó.', ['le queda', 'x − 4c']),
+        P('Le regalan 5.000: se suma.', ['tiene', 'x − 4c + 5.000']),
+      ],
+      final:`tiene ${M('x − 4c + 5.000')} guaraníes`,
+      control:`Con números: si tenía 50.000 y cada cuaderno cuesta 6.000, gasta 24.000, le quedan 26.000 y con el regalo tiene 31.000.${A('50.000 − 4 · 6.000 + 5.000 = 31.000 ✓')}` },
+    { tras:'traducir', titulo:'Una edad', prosa:true, fija:1,
+      enun:`Dentro de 5 años Marta tendrá ${M('p')} años y su hermano, ${M('p − 3')}. ¿Cuánto sumaban sus edades hace 4 años?`,
+      pasos:[
+        'Primero, todo a hoy: «dentro de 5 años» se deshace restando 5.',
+        P('Las edades de hoy.', ['Marta', 'p − 5'], ['hermano', 'p − 3 − 5 = p − 8']),
+        P('Hace 4 años: a cada una le resto 4.', ['Marta', 'p − 5 − 4 = p − 9'], ['hermano', 'p − 8 − 4 = p − 12']),
+        P('Las sumo y reduzco.', ['suma', '(p − 9) + (p − 12) = 2p − 21']),
+      ],
+      final:`sumaban ${M('2p − 21')} años`,
+      control:`Con ${M('p = 20')}: Marta tendrá 20, hoy tiene 15 y hace 4 años tenía 11; el hermano tendrá 17, hoy tiene 12 y tenía 8.${A('11 + 8 = 19', '2 · 20 − 21 = 19 ✓')}` },
+  ],
+  problemas:problemasDe('1', 'traducir'),
+  preguntas:[
+    { p:'¿Por qué en la compra no se escribe x − 4 · c + 5.000 con el punto?',
+      r:'Se puede, pero 4c ya quiere decir 4 por c: en álgebra, un número pegado a una letra multiplica.' },
+    { p:'En la edad, ¿por qué no resto 9 de una vez, los 5 y los 4?',
+      r:'Se puede: p − 5 − 4 es p − 9. Hacerlo en dos pasos es para no perderse: primero hoy, después el pasado.' },
+    { p:'«Al principio tenía» ¿se resuelve igual que «le sobra»?',
+      r:'Al revés: se parte de lo que sobró y se suman los gastos. Es el ejercicio 4.' },
+  ],
+  notas:`<p><b>La presentación.</b> Las diapositivas 1 a 4 de la presentación del cursillo dicen
+      qué es el álgebra, qué es una expresión algebraica y repasan los signos. Se proyectan tal cual
+      y se recorren rápido: el tema que de verdad traba es traducir, que no está en la presentación.</p>
+    <p><b>La auxiliar</b> es traducir frases. El orden del relato es el orden de las operaciones, y
+      todo lo que se calcula entero va entre paréntesis: el doble de lo que le quedó es 2(x − 3.000),
+      no 2x − 3.000.</p>
+    <p>Las edades traban a casi todos: piensan «hace 7 años» desde la edad de dentro de 8 años. Lo
+      que funciona es llevar todo a hoy primero. En el ejercicio 2, la B y la C salen justo de eso.</p>
+    ${notasEj('1')}`
+},
+{
+  n:2, corto:'Término y grado', titulo:'Término y grado', pag:'término y grado',
+  teoria:[
+    puente('2', '5 a 7 y 10 a 11', `¿qué partes tiene el término ${M('−5x^3y^2')}?`),
+    { id:'grado', cajon:'definicion', chip:'Grado', titulo:'Grado absoluto y grado relativo',
+      pregunta:`¿Qué grado tiene ${M('7xy^5')}? ¿Y con respecto a ${M('x')}?`,
+      enun:'El grado absoluto de un término suma los exponentes de todas sus letras; el relativo mira una sola letra. El coeficiente no cuenta.',
+      figura:reglas(['Grado absoluto de un término', 'la suma de los exponentes de sus letras'],
+                    ['Grado relativo a x', `el exponente de ${M('x')}`],
+                    ['Grado de un polinomio', 'el mayor grado de sus términos (absoluto o relativo)'],
+                    ['Un número solo', `grado 0: ${M('7 = 7x^0')}`]),
+      revela:{ txt:`${M('7xy^5')} tiene grado ${M('1 + 5')}, que es 6, y grado 1 con respecto a ${M('x')}: la ${M('x')} sola tiene exponente 1.` } },
+    { id:'grado-ops', cajon:'teorema', chip:'Grado', titulo:'El grado después de operar',
+      pregunta:`${M('P')} tiene grado 3 y ${M('Q')}, grado 5. ¿Qué grado tiene ${M('P · Q')}? ¿Y ${M('P + Q')}?`,
+      enun:'No hace falta hacer la cuenta: el grado del resultado sale de los grados.',
+      figura:reglas(['Al sumar o restar', 'el mayor de los dos, o menos si se anulan'],
+                    ['Al multiplicar', `se suman: ${M('3 + 5 = 8')}`],
+                    ['Al elevar a la n', 'se multiplica por n: grado 3 al cuadrado da grado 6'],
+                    ['Cuidado', 'al multiplicar no se multiplican: n por n da 2n, no n²', 'regla-ojo']),
+      revela:{ txt:`${M('P · Q')} tiene grado 8; ${M('P + Q')}, grado 5.` },
+      mas:[`«O menos»: ${M('x^3 + 2x')} y ${M('−x^3 + 5')} tienen grado 3, y su suma, ${M('2x + 5')}, grado 1.`] },
+  ],
+  ejemplos:[
+    { tras:'grado-ops', titulo:'Un término', prosa:true, fija:1,
+      enun:`Hallar el grado absoluto de ${M('2x^2y^3z')} y su grado relativo a ${M('y')}.`,
+      pasos:[
+        `El coeficiente, 2, no cuenta: se miran los exponentes de las letras. La ${M('z')} tiene exponente 1, aunque no se escriba.`,
+        P('El grado absoluto: la suma de los exponentes.', 'GA = 2 + 3 + 1', ' = 6'),
+        P('El grado relativo a y: el exponente de y.', 'GR(y) = 3'),
+      ],
+      final:`grado absoluto 6; con respecto a ${M('y')}, 3`,
+      control:`Los tres grados relativos, a ${M('x')}, a ${M('y')} y a ${M('z')}, suman el absoluto:${A('2 + 3 + 1 = 6 ✓')}` },
+    { tras:'grado-ops', titulo:'Un polinomio', prosa:true, fija:1,
+      enun:`Hallar el grado absoluto de ${M('2x^2 + 7xy^5 − x^3y^2 + y^4')} y su grado relativo a ${M('x')}.`,
+      pasos:[
+        'El grado de un polinomio es el de su término de mayor grado: primero, el grado de cada término.',
+        P('El grado de cada término.', [M('2x^2'), '2 = 2'], [M('7xy^5'), '1 + 5 = 6'], [M('−x^3y^2'), '3 + 2 = 5'], [M('y^4'), '4 = 4']),
+        P('El absoluto es el mayor.', 'GA = 6'),
+        P(`El relativo a x: el mayor exponente de x, que está en x³y².`, 'GR(x) = 3'),
+      ],
+      final:`grado absoluto 6; con respecto a ${M('x')}, 3`,
+      control:`El absoluto y el relativo salen de términos distintos: el de grado 6 es ${M('7xy^5')}, y el de más ${M('x')}, ${M('−x^3y^2')}. Los dos están ✓` },
+    { tras:'grado-ops', titulo:'Después de operar', prosa:true, fija:1,
+      enun:`${M('A(x)')} tiene grado 3 y ${M('B(x)')}, grado 2. ¿Qué grado tiene ${M('A^2 · B')}? ¿Y ${M('A + B^2')}?`,
+      pasos:[
+        'Sin hacer ninguna cuenta: solo con los grados.',
+        P('Elevar al cuadrado multiplica el grado por 2.', [M('A^2'), '2 · 3 = 6']),
+        P('Multiplicar suma los grados.', [M('A^2 · B'), '6 + 2 = 8']),
+        P('B² tiene grado 4; al sumar, gana el mayor.', [M('B^2'), '2 · 2 = 4'], [M('A + B^2'), '4 = 4']),
+      ],
+      final:`${M('A^2 · B')} tiene grado 8 y ${M('A + B^2')}, grado 4`,
+      control:`Con ${M('A = x^3')} y ${M('B = x^2')}:${A('(x^3)^2 · x^2 = x^6 · x^2', ' = x^8 ✓')}` },
+  ],
+  problemas:problemasDe('2', 'grado-ops'),
+  preguntas:[
+    { p:'¿Por qué el 2 de 2x²y³z no suma en el grado?',
+      r:'Porque el grado cuenta cuántas letras se multiplican: x · x · y · y · y · z son seis. El 2 es un número, no una letra.' },
+    { p:'En el polinomio, ¿por qué el grado relativo a x no sale del término de grado 6?',
+      r:'Porque 7xy⁵ tiene solo una x. El que tiene más x es −x³y²: el relativo mira solo esa letra.' },
+    { p:'¿Por qué al multiplicar se suman los grados y no se multiplican?',
+      r:'Porque al multiplicar x³ por x⁵ se suman los exponentes: x⁸. El grado del producto es el de los dos términos más altos multiplicados.' },
+    { p:'¿Cuándo la suma tiene menos grado que los dos?',
+      r:'Cuando los términos más altos se anulan: x³ + 2x y −x³ + 5 suman 2x + 5.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 5 nombra las partes de un término (signo, coeficiente, parte
+      literal, grado), la 6 da el grado de un término, la 7 los términos semejantes, la 10 el
+      polinomio y la 11 su grado. Las 8 y 9 (la clasificación) quedan para el tema 3.</p>
+    <p><b>La auxiliar</b> separa el grado absoluto del relativo y agrega lo que la presentación no
+      dice y el examen pregunta mucho: el grado después de operar. Sumar, el mayor o menos;
+      multiplicar, se suman; elevar, se multiplica. Los ejercicios 10 al 15 y el 14 en especial
+      viven de eso.</p>
+    <p>El error más común es el del ejercicio 14: creer que P · Q tiene grado n · n. Preguntar
+      «¿cuánto da x² · x²?» lo desarma.</p>
+    <p>El enunciado común del 10 al 13 («Teniendo tres polinomios A(x) de 3° grado, B(x) de 2° grado
+      y C(x) de 4° grado») va en cada uno, para que se lean solos.</p>
+    ${notasEj('2')}`
+},
+{
+  n:3, corto:'Clasificar', titulo:'Clasificar expresiones y polinomios', pag:'clasificación',
+  teoria:[
+    puente('3', '7 a 9 y 12', `¿por qué ${Q('√(x − 1)', 'x')} no es racional?`),
+    { id:'letras', cajon:'definicion', chip:'Clasificar', titulo:'Se miran solo las letras',
+      pregunta:`¿${M('−√2 a')} es racional o irracional? ¿Y ${Q('5x', '2')} es entera o fraccionaria?`,
+      enun:'Se miran los exponentes de las letras. Los coeficientes no cuentan: pueden ser fracciones o raíces.',
+      figura:reglas(['Racional', 'todos los exponentes de las letras son enteros <b>y</b> ninguna letra queda bajo una raíz'],
+                    ['Irracional', 'alguna letra queda bajo una raíz (o con exponente fraccionario)'],
+                    ['Racional entera', 'además, ningún exponente es negativo: ninguna letra abajo'],
+                    ['Racional fraccionaria', 'alguna letra abajo: un exponente negativo'],
+                    ['Exponente negativo', `${M('x^(−2)')} es ${Q('1', 'x^2')}: la letra está abajo`]),
+      revela:{ txt:`Las dos son racionales enteras: la raíz es del 2, y abajo hay un 2, no una letra.` } },
+    { id:'polinomio', cajon:'definicion', chip:'Polinomio', titulo:'Polinomio, y cómo se clasifica',
+      pregunta:`¿${M('7')} es un polinomio? ¿Y ${M('x^(−1) + 1')}?`,
+      enun:`Un polinomio es una expresión racional entera: los exponentes de sus letras son 0, 1, 2, 3… El 0 también vale: el término independiente es ${M('a₀x^0')}.`,
+      figura:reglas(['Homogéneo', 'todos sus términos tienen el mismo grado absoluto'],
+                    ['Completo (en x)', `están todos los exponentes de ${M('x')}, del mayor hasta el 0`],
+                    ['Ordenado (en x)', `los exponentes de ${M('x')} van siempre subiendo o siempre bajando`],
+                    ['Exponentes con letras', 'se plantea: homogéneo pide que cada término sume lo mismo']),
+      revela:{ txt:`${M('7')} sí: es ${M('7x^0')}, un polinomio de grado 0. ${M('x^(−1) + 1')} no: tiene un exponente negativo.` } },
+  ],
+  ejemplos:[
+    { tras:'polinomio', titulo:'Cuatro términos para clasificar', prosa:true, fija:1,
+      enun:`Clasificar ${M('−')}${Q(2, 3)}${M('x^4y')}, ${M('√3 a^2b')}, ${M('4y^(−2)')} y ${M('√(2x)')}.`,
+      pasos:[
+        'En cada uno se miran solo los exponentes de las letras, y si alguna letra está bajo una raíz.',
+        `En ${M('−')}${Q(2, 3)}${M('x^4y')} el ${Q(2, 3)} es el coeficiente: las letras tienen exponentes 4 y 1. <b>Racional entero.</b>`,
+        `En ${M('√3 a^2b')} la raíz es del 3, no de una letra. Exponentes 2 y 1: <b>racional entero</b>.`,
+        P(`${M('4y^(−2)')} tiene la y abajo: <b>racional fraccionario</b>.`, `4y^(−2) = ${Q('4', 'y^2')}`),
+        `En ${M('√(2x)')} la ${M('x')} sí está bajo la raíz: <b>irracional</b>.`,
+      ],
+      final:'los dos primeros son racionales enteros; el tercero, racional fraccionario; el cuarto, irracional' },
+    { tras:'polinomio', titulo:'Homogéneo con exponentes con letras', prosa:true, fija:1,
+      enun:`Hallar ${M('m')} y ${M('n')} para que ${M('x^(m + 1)y^3 + 2x^4y^n − x^5y^2')} sea homogéneo.`,
+      pasos:[
+        'Homogéneo: todos los términos tienen el mismo grado absoluto. El último no tiene letras en los exponentes: manda él.',
+        P('El grado del último término.', [M('−x^5y^2'), '5 + 2 = 7']),
+        P('El primero tiene que sumar 7.', 'm + 1 + 3 = 7', 'm + 4 = 7', `m + 4 ${N('− 4')} = 7 ${N('− 4')}`, 'm = 3'),
+        P('El segundo, también.', '4 + n = 7', `4 + n ${N('− 4')} = 7 ${N('− 4')}`, 'n = 3'),
+      ],
+      final:`${M('m = 3')} y ${M('n = 3')}`,
+      control:`Los tres términos quedan ${M('x^4y^3')}, ${M('2x^4y^3')} y ${M('−x^5y^2')}:${A('4 + 3 = 7', '5 + 2 = 7 ✓')}` },
+  ],
+  problemas:problemasDe('3', 'polinomio'),
+  preguntas:[
+    { p:'Si −√2 a tiene una raíz, ¿por qué no es irracional?',
+      r:'Porque la raíz es del 2, que es el coeficiente. Para clasificar solo se miran las letras: la a tiene exponente 1.' },
+    { p:'¿Y 5x/2 no es fraccionaria, si tiene una fracción?',
+      r:'No: abajo hay un 2. Fraccionaria es cuando una letra está abajo, como en 5/x.' },
+    { p:'¿Por qué 7 es un polinomio, si no tiene letras?',
+      r:'Porque es 7x⁰: el exponente 0 está permitido. Es el término independiente.' },
+    { p:'En el homogéneo, ¿por qué empezamos por el último término?',
+      r:'Porque es el único que tiene su grado sin letras: 5 + 2 = 7. Los otros tienen que igualarlo.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 7 trae la clasificación de los términos; la 8 y la 9, la de
+      las expresiones; la 12, la de los polinomios. Al proyectarlas, tres cosas para decir bien sin
+      detenerse en la diapositiva:</p>
+    <p>En la 8, racional es exponentes enteros <b>y</b> ninguna letra bajo raíz: tienen que valer las
+      dos, no una u otra. La auxiliar lo dice así.</p>
+    <p>La 9 lleva el título de la racional y describe la irracional (alguna letra bajo raíz). El «OJO»
+      de abajo está bien: (x + 1)/(x − 2) es racional, y √(x − 1)/x, no.</p>
+    <p>En la 10, el exponente n de un polinomio es un entero <b>no negativo</b>: n = 0 vale, y es el
+      término independiente. Por eso la auxiliar pregunta si 7 es un polinomio.</p>
+    <p><b>La auxiliar</b> es una sola regla: se miran solo las letras. Casi todos los errores del tema
+      son mirar el coeficiente: −√2 a les parece irracional y 5x/2, fraccionario. Es el ejercicio 30,
+      que va primero por eso.</p>
+    ${notasEj('3')}`
+},
+{
+  n:4, corto:'Valor numérico', titulo:'Valor numérico', pag:'valor numérico',
+  teoria:[
+    puente('4', '13', `antes de mirar el ejemplo: ¿cuánto vale ${M('x^2 − x − 1')} si ${M('x = 3')}?`),
+  ],
+  ejemplos:[
+    { tras:'principia-4', titulo:'El de la diapositiva 13', prosa:true, fija:1,
+      enun:`Hallar el valor numérico de ${Q('x + 5', 'x^2 − x − 1')} para ${M('x = 3')}.`,
+      pasos:[
+        'Se reemplaza la letra por el número, entre paréntesis, y se hace la cuenta respetando el orden de las operaciones.',
+        P('Reemplazo x por 3.', `V = ${Q(`${N('(3)')} + 5`, `${N('(3)')}^2 − ${N('(3)')} − 1`)}`),
+        P('Arriba y abajo, por separado.', ` = ${Q(8, '9 − 3 − 1')}`, ` = ${Q(8, 5)}`),
+      ],
+      final:`el valor numérico es ${Q(8, 5)}`,
+      control:`Con decimales, 8 : 5 es 1,6. Y con ${M('x = 3')} el denominador no es 0 (da 5), así que el valor existe:${A('1,6 · 5 = 8 ✓')}` },
+    { tras:'principia-4', titulo:'Con dos letras y un negativo', prosa:true, fija:1,
+      enun:`Hallar el valor numérico de ${M('x^2 − 2xy + y^2')} para ${M('x = −2')} e ${M('y = 3')}.`,
+      pasos:[
+        'Con un número negativo, el paréntesis no es opcional: −2 al cuadrado es 4, y sin paréntesis se lee −4.',
+        P('Reemplazo x por −2 e y por 3.', `V = ${N('(−2)')}^2 − 2 · ${N('(−2)')} · ${N('3')} + ${N('3')}^2`),
+        P('Las potencias y los productos.', ' = 4 + 12 + 9', ' = 25'),
+      ],
+      final:'el valor numérico es 25',
+      control:`Es un cuadrado: ${M('x^2 − 2xy + y^2')} es ${M('(x − y)^2')}.${A('(−2 − 3)^2 = (−5)^2', ' = 25 ✓')}` },
+  ],
+  problemas:[],
+  preguntas:[
+    { p:'¿Por qué el 3 va entre paréntesis si es positivo?',
+      r:'Por costumbre: así no hay que pensar cuándo hace falta. Con −2 es obligatorio: (−2)² es 4 y −2² es −4.' },
+    { p:'¿Qué pasa si el denominador da 0?',
+      r:'Entonces la expresión no tiene valor numérico para ese número: no se divide por 0.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 13 tiene un solo ejemplo, (x + 5)/(x² − x − 1) con x = 3, que
+      da 8/5: es el primer ejemplo resuelto acá. No hay auxiliar: el tema es corto.</p>
+    <p>El segundo ejemplo es para el paréntesis con un negativo, que es donde se equivocan casi
+      todos. El control usa que x² − 2xy + y² es (x − y)²: otro camino para la misma cuenta.</p>
+    <p>No hay ejercicios propios de este tema: el valor numérico aparece adentro de los del tema 8,
+      donde el resto es un valor numérico.</p>`
+},
+{
+  n:5, corto:'Suma y resta', titulo:'Suma y resta de polinomios', pag:'suma y resta',
+  teoria:[
+    puente('5', '14 a 16', `¿qué términos se pueden juntar en ${M('3a + 2b − a')}?`),
+    { id:'signos', cajon:'estrategia', chip:'Suprimir signos', titulo:'De adentro hacia afuera',
+      pregunta:`¿Cuánto da ${M('5x − (2x − 3)')}?`,
+      enun:'Se suprime primero el signo de agrupación de más adentro. Un menos adelante cambia el signo de todo lo de adentro; un más lo deja igual. Al final, se reducen los términos semejantes.',
+      figura:reglas([M('+(  )'), 'los signos de adentro quedan igual'],
+                    [M('−(  )'), 'cambian <b>todos</b>, no solo el primero'],
+                    ['El orden', `primero ${M('(  )')}, después ${M('[  ]')}, después ${M('{  }')}`],
+                    [M('P − Q'), `sumar a ${M('P')} el opuesto de ${M('Q')}`],
+                    [`Lo que hay que añadir a ${M('P')} para que dé ${M('S')}`, M('S − P')]),
+      revela:{ txt:`${M('5x − 2x + 3')}, que es ${M('3x + 3')}: el −3 de adentro pasa a +3.` } },
+  ],
+  ejemplos:[
+    { tras:'signos', titulo:'Sumar monomios (diapositiva 14)', prosa:true, fija:1,
+      enun:`Sumar ${M('m^3')}, ${M('−4m^2n')}, ${M('5m^3')}, ${M('−7mn^2')}, ${M('−4mn^2')} y ${M('−5m^3')}.`,
+      inicio:'m^3 − 4m^2n + 5m^3 − 7mn^2 − 4mn^2 − 5m^3',
+      pasos:[
+        'Escribo la suma, cada término con su signo.',
+        P('Junto los semejantes: la misma parte literal.', ' = (m^3 + 5m^3 − 5m^3) − 4m^2n + (−7mn^2 − 4mn^2)'),
+        P('Sumo los coeficientes de cada grupo.', ' = m^3 − 4m^2n − 11mn^2'),
+      ],
+      final:M('m^3 − 4m^2n − 11mn^2'),
+      control:`Con ${M('m = 1')} y ${M('n = 1')}, los seis términos y el resultado dan lo mismo:${A('1 − 4 + 5 − 7 − 4 − 5 = −14', '1 − 4 − 11 = −14 ✓')}` },
+    { tras:'signos', titulo:'Sumar polinomios (diapositiva 15)', prosa:true, fija:1,
+      enun:`Sumar ${M('(3a + 2b − c) + (2a + 3b + c)')}.`,
+      pasos:[
+        P('Un más adelante deja los signos igual.', 'S = 3a + 2b − c + 2a + 3b + c'),
+        P('Reduzco: la c se anula.', ' = 5a + 5b'),
+      ],
+      final:M('5a + 5b'),
+      control:`Con ${M('a = b = c = 1')}:${A('(3 + 2 − 1) + (2 + 3 + 1) = 10', '5 + 5 = 10 ✓')}` },
+    { tras:'signos', titulo:'Con signos de agrupación (diapositiva 16)', prosa:true, fija:1,
+      enun:`Simplificar ${M('4x^2 + [−(x^2 − xy)] + (−3y^2 + 2xy) − (−3x^2 + y^2)')}.`,
+      inicio:'4x^2 + [−(x^2 − xy)] + (−3y^2 + 2xy) − (−3x^2 + y^2)',
+      pasos:[
+        P('Adentro del corchete, el menos cambia los dos signos; el más de adelante deja el corchete igual.', ' = 4x^2 − x^2 + xy + (−3y^2 + 2xy) − (−3x^2 + y^2)'),
+        P('El más deja el paréntesis igual; el último menos cambia los dos signos.', ' = 4x^2 − x^2 + xy − 3y^2 + 2xy + 3x^2 − y^2'),
+        P('Reduzco los semejantes.', ' = 6x^2 + 3xy − 4y^2'),
+      ],
+      final:M('6x^2 + 3xy − 4y^2'),
+      control:`Con ${M('x = y = 1')}, la expresión de partida y el resultado:${A('4 + [−(1 − 1)] + (−3 + 2) − (−3 + 1) = 5', '6 + 3 − 4 = 5 ✓')}` },
+  ],
+  problemas:problemasDe('5', 'signos'),
+  preguntas:[
+    { p:'¿Por qué en la diapositiva 14 el m³ desaparece casi entero?',
+      r:'Porque m³ + 5m³ − 5m³ es 1m³: los otros dos se anulan. Queda m³, con coeficiente 1.' },
+    { p:'¿−4m²n y −4mn² no son semejantes?',
+      r:'No: en uno la m está al cuadrado y en el otro la n. La parte literal tiene que ser la misma, letra por letra.' },
+    { p:'¿Por qué con x = 1 e y = 1 alcanza para controlar?',
+      r:'No alcanza para estar seguro, pero si da distinto seguro hay un error. Es un control rápido.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 14 suma monomios, la 15 polinomios y la 16 resta con signos de
+      agrupación. Los tres ejemplos de la presentación son los ejemplos resueltos de acá, paso a
+      paso.</p>
+    <p><b>La auxiliar</b> es el orden: de adentro hacia afuera, y el menos cambia <b>todos</b> los
+      signos de adentro. El error típico es cambiar solo el primero.</p>
+    <p>El ejercicio 22 es la trampa: «lo que hay que añadir» es una resta, la suma menos lo que ya
+      está. La A sale de sumar en vez de restar.</p>
+    ${notasEj('5')}`
+},
+{
+  n:6, corto:'Multiplicación', titulo:'Multiplicación', pag:'multiplicación',
+  teoria:[
+    puente('6', '17 a 19', `¿cuánto es ${M('a^3 · a^4')}?`),
+    { id:'exponentes', cajon:'teorema', chip:'Leyes de los exponentes', titulo:'Las leyes de los exponentes',
+      pregunta:`¿${M('a^3 · a^4')} y ${M('(a^3)^4')} dan lo mismo?`,
+      enun:'Con la misma base, la base se deja y se opera con los exponentes. Para multiplicar polinomios, cada término del primero por cada término del segundo, y después se reducen los semejantes.',
+      figura:reglas(['Producto, misma base', M('a^m · a^n = a^(m + n)')],
+                    ['Cociente, misma base', M('a^m : a^n = a^(m − n)')],
+                    ['Potencia de potencia', M('(a^m)^n = a^(m · n)')],
+                    ['Potencia de un producto', M('(ab)^n = a^nb^n')],
+                    ['Exponente 0', `${M('a^0 = 1')}, con ${M('a ≠ 0')}`],
+                    ['Exponente negativo', `${M('a^(−n)')} es ${Q('1', 'a^n')}`],
+                    ['Cuidado', `las bases no se multiplican: ${M('2^3 · 2^4')} es ${M('2^7')}, no ${M('4^7')}`, 'regla-ojo']),
+      revela:{ txt:`No: ${M('a^3 · a^4 = a^7')} (se suman) y ${M('(a^3)^4 = a^(12)')} (se multiplican).` } },
+  ],
+  ejemplos:[
+    { tras:'exponentes', titulo:'Dos monomios (diapositiva 17)', prosa:true, fija:1,
+      enun:`Multiplicar ${M('−a^2b^3 · 3a^2b')}.`,
+      pasos:[
+        'Se multiplican los coeficientes, y en cada letra se suman los exponentes.',
+        P('Los coeficientes.', ['coeficiente', '−1 · 3 = −3']),
+        P('La a: misma base, se suman los exponentes.', [M('a'), 'a^2 · a^2 = a^4']),
+        P('La b: la b sola tiene exponente 1.', [M('b'), 'b^3 · b = b^4']),
+        P('Junto todo.', ['producto', '−a^2b^3 · 3a^2b = −3a^4b^4']),
+      ],
+      final:M('−3a^4b^4'),
+      control:`Con ${M('a = 2')} y ${M('b = 1')}:${A('−(2)^2 · 1^3 · 3 · (2)^2 · 1 = −48', '−3 · (2)^4 · 1^4 = −48 ✓')}` },
+    { tras:'exponentes', titulo:'Dos polinomios (diapositiva 18)', prosa:true, fija:1,
+      enun:`Multiplicar ${M('(x^2 + xy + y^2)(x − y)')}.`,
+      pasos:[
+        'Cada término del segundo multiplica a todo el primero: la distributiva.',
+        P('Todo el primero por x.', ['por x', 'x(x^2 + xy + y^2) = x^3 + x^2y + xy^2']),
+        P('Todo el primero por −y.', ['por −y', '−y(x^2 + xy + y^2) = −x^2y − xy^2 − y^3']),
+        P('Sumo: los del medio se anulan.', ['producto', '(x^2 + xy + y^2)(x − y) = x^3 − y^3']),
+      ],
+      final:M('x^3 − y^3'),
+      control:`Con ${M('x = 2')} y ${M('y = 1')}:${A('(4 + 2 + 1)(2 − 1) = 7', '8 − 1 = 7 ✓')}` },
+    { tras:'exponentes', titulo:'Con exponentes con letras (diapositiva 19)', prosa:true, fija:1,
+      enun:`Multiplicar ${M('(a^x − a^(x + 1) + a^(x + 2))(a + 1)')}.`,
+      pasos:[
+        'Por a, cada exponente sube 1: a^x · a es a^(x + 1).',
+        P('Todo el primero por a.', ['por a', 'a(a^x − a^(x + 1) + a^(x + 2)) = a^(x + 1) − a^(x + 2) + a^(x + 3)']),
+        P('Todo el primero por 1: queda igual.', ['por 1', '1(a^x − a^(x + 1) + a^(x + 2)) = a^x − a^(x + 1) + a^(x + 2)']),
+        P('Sumo: se anulan los del medio.', ['producto', '(a^x − a^(x + 1) + a^(x + 2))(a + 1) = a^x + a^(x + 3)']),
+      ],
+      final:M('a^x + a^(x + 3)'),
+      control:`Con ${M('a = 2')} y ${M('x = 1')}:${A('(2 − 4 + 8)(2 + 1) = 18', '2 + 16 = 18 ✓')}` },
+  ],
+  problemas:problemasDe('6', 'exponentes'),
+  preguntas:[
+    { p:'¿Por qué en x² + xy + y² por x − y se anulan los del medio?',
+      r:'Porque cada término aparece una vez con más y otra con menos: x²y y −x²y, xy² y −xy². Es un producto notable: la diferencia de cubos.' },
+    { p:'¿Por qué a^x · a es a^(x + 1)?',
+      r:'Porque a es a¹: misma base, se suman los exponentes, x + 1.' },
+    { p:'En el ejercicio 9, ¿por qué a^k · a^(−k) da 1?',
+      r:'Porque se suman los exponentes: k + (−k) = 0, y a⁰ = 1.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 17 da la ley del producto y multiplica monomios; la 18,
+      un monomio por un polinomio y dos polinomios; la 19, con exponentes con letras. Se resuelven
+      acá el de la 17, el segundo de la 18 y el de la 19. El primero de la 18,
+      (a³ − 4a² − 6a)(−ab) = −a⁴b + 4a³b + 6a²b, se puede hacer en el pizarrón.</p>
+    <p><b>La auxiliar</b> junta todas las leyes de los exponentes, porque la presentación solo da la
+      del producto y los ejercicios usan también la potencia de potencia (el 24) y el exponente
+      negativo (el 9).</p>
+    <p>En el 9, la trampa es el doble producto: a^k · a^(−k) es 1, y por eso la resta da −4 sin
+      ninguna letra.</p>
+    ${notasEj('6')}`
+},
+{
+  n:7, corto:'División', titulo:'División', pag:'división',
+  teoria:[
+    puente('7', '20 a 24', '¿qué relación hay entre 17, 5, el cociente y el resto de 17 entre 5?'),
+    { id:'algoritmo', cajon:'estrategia', chip:'Dividir polinomios', titulo:'El algoritmo: ordenar, completar, repetir',
+      pregunta:`¿Por qué en ${M('6a^4 − a^3 + 5a^2 − 14')} hay que escribir un ${M('0a')}?`,
+      enun:'Se ordenan los dos por la misma letra y se completa el dividendo con ceros. Después se repite: dividir, multiplicar, restar.',
+      figura:reglas(['1. Ordenar', 'los dos, por la misma letra'],
+                    ['2. Completar', 'con 0 los exponentes que faltan en el dividendo'],
+                    ['3. Dividir', 'el primer término de lo que queda entre el primero del divisor'],
+                    ['4. Multiplicar y restar', 'el divisor por ese término; la resta cambia todos los signos'],
+                    ['5. Parar', 'cuando lo que queda tiene grado menor que el divisor: es el resto'],
+                    ['Comprobar', M('D = d · q + r')]),
+      revela:{ txt:'Para que cada término quede debajo de su semejante al restar.' } },
+  ],
+  ejemplos:[
+    { tras:'algoritmo', titulo:'Dos monomios (diapositiva 20)', prosa:true, fija:1,
+      enun:`Dividir ${M('abx^3 : a^2x')}.`,
+      pasos:[
+        'Letra por letra, se restan los exponentes.',
+        P('La a: queda con exponente negativo, abajo.', [M('a'), `a : a^2 = a^(−1)`]),
+        P('La x.', [M('x'), 'x^3 : x = x^2']),
+        P('La b no está en el divisor: queda. Junto todo.', ['cociente', `abx^3 : a^2x = ${Q('bx^2', 'a')}`]),
+      ],
+      final:Q('bx^2', 'a'),
+      control:`Con ${M('a = 2')}, ${M('b = 3')} y ${M('x = 1')}:${A(`6 : 4 = ${Q(3, 2)}`, `${Q('3 · 1', '2')} = ${Q(3, 2)} ✓`)}` },
+    { tras:'algoritmo', titulo:'Polinomio entre monomio (diapositiva 21)', prosa:true, fija:1,
+      enun:`Dividir ${M('(2a^xb^m − 6a^(x + 1)b^(m − 1) − 3a^(x + 2)b^(m − 2)) : (−2a^3b^2)')}.`,
+      pasos:[
+        'Cada término del dividendo se divide por el monomio: coeficiente entre coeficiente, y en cada letra se restan los exponentes.',
+        P('El primero.', '2a^xb^m : (−2a^3b^2) = −a^(x − 3)b^(m − 2)'),
+        P('El segundo: menos entre menos, más.', '−6a^(x + 1)b^(m − 1) : (−2a^3b^2) = 3a^(x − 2)b^(m − 3)'),
+        P('El tercero.', `−3a^(x + 2)b^(m − 2) : (−2a^3b^2) = ${Q(3, 2)}a^(x − 1)b^(m − 4)`),
+      ],
+      final:`${M('−a^(x − 3)b^(m − 2) + 3a^(x − 2)b^(m − 3) + ')}${Q(3, 2)}${M('a^(x − 1)b^(m − 4)')}`,
+      control:`Con ${M('a = b = 1')} todas las potencias valen 1:${A(`(2 − 6 − 3) : (−2) = ${Q(7, 2)}`, `−1 + 3 + ${Q(3, 2)} = ${Q(7, 2)} ✓`)}` },
+    { tras:'algoritmo', titulo:'Dos polinomios (diapositiva 22)', prosa:true, fija:1, div:['a^4 − a^2 − 2a − 1', 'a^2 + a + 1'],
+      enun:`Dividir ${M('(a^4 − a^2 − 2a − 1) : (a^2 + a + 1)')}.`,
+      pasos:[
+        P('Ordeno y completo con 0 el lugar de a³.', ['dividendo', 'a^4 + 0a^3 − a^2 − 2a − 1']),
+        P('a⁴ entre a² da a². Lo multiplico por el divisor y lo resto.', ['va al cociente', 'a^2'],
+          ['se resta', 'a^4 + a^3 + a^2'], ['queda', '−a^3 − 2a^2 − 2a − 1']),
+        P('−a³ entre a² da −a.', ['va al cociente', '−a'],
+          ['se resta', '−a^3 − a^2 − a'], ['queda', '−a^2 − a − 1']),
+        P('−a² entre a² da −1: no sobra nada.', ['va al cociente', '−1'],
+          ['se resta', '−a^2 − a − 1'], ['queda', '0']),
+      ],
+      final:`cociente ${M('a^2 − a − 1')} y resto 0`,
+      control:`${M('D = d · q + r')}:${A('(a^2 + a + 1)(a^2 − a − 1) = a^4 − a^2 − 2a − 1 ✓')}` },
+    { tras:'algoritmo', titulo:'Con dos letras (diapositiva 23)', prosa:true, fija:1, div:['22a^2b^4 − 5a^4b^2 + a^5b − 40ab^5', 'a^2b − 2ab^2 − 10b^3'],
+      enun:`Dividir ${M('(22a^2b^4 − 5a^4b^2 + a^5b − 40ab^5) : (a^2b − 2ab^2 − 10b^3)')}.`,
+      pasos:[
+        P('Ordeno por a, de mayor a menor, y completo con 0 el lugar de a³.', ['dividendo', 'a^5b − 5a^4b^2 + 0a^3b^3 + 22a^2b^4 − 40ab^5']),
+        P('a⁵b entre a²b da a³.', ['va al cociente', 'a^3'],
+          ['se resta', 'a^5b − 2a^4b^2 − 10a^3b^3'], ['queda', '−3a^4b^2 + 10a^3b^3 + 22a^2b^4 − 40ab^5']),
+        P('−3a⁴b² entre a²b da −3a²b.', ['va al cociente', '−3a^2b'],
+          ['se resta', '−3a^4b^2 + 6a^3b^3 + 30a^2b^4'], ['queda', '4a^3b^3 − 8a^2b^4 − 40ab^5']),
+        P('4a³b³ entre a²b da 4ab²: es exacta.', ['va al cociente', '4ab^2'],
+          ['se resta', '4a^3b^3 − 8a^2b^4 − 40ab^5'], ['queda', '0']),
+      ],
+      final:`cociente ${M('a^3 − 3a^2b + 4ab^2')} y resto 0`,
+      control:`Con ${M('a = 2')} y ${M('b = 1')}, el dividendo vale −40, el divisor −10 y el cociente 4:${A('(−10) · 4 = −40 ✓')}` },
+    { tras:'algoritmo', titulo:'Con exponentes con letras (diapositiva 24)', prosa:true, fija:1, div:['a^(2n + 3) + 4a^(2n + 2) + a^(2n + 1) − 2a^(2n)', 'a^(n + 1) + a^n'],
+      enun:`Dividir ${M('(a^(2n + 3) + 4a^(2n + 2) + a^(2n + 1) − 2a^(2n)) : (a^(n + 1) + a^n)')}.`,
+      pasos:[
+        P('Ya está ordenado: los exponentes bajan de a uno.', ['dividendo', 'a^(2n + 3) + 4a^(2n + 2) + a^(2n + 1) − 2a^(2n)']),
+        P('Se restan los exponentes: 2n + 3 − (n + 1) es n + 2.', ['va al cociente', 'a^(n + 2)'],
+          ['se resta', 'a^(2n + 3) + a^(2n + 2)'], ['queda', '3a^(2n + 2) + a^(2n + 1) − 2a^(2n)']),
+        P('El siguiente.', ['va al cociente', '3a^(n + 1)'],
+          ['se resta', '3a^(2n + 2) + 3a^(2n + 1)'], ['queda', '−2a^(2n + 1) − 2a^(2n)']),
+        P('El último: es exacta.', ['va al cociente', '−2a^n'],
+          ['se resta', '−2a^(2n + 1) − 2a^(2n)'], ['queda', '0']),
+      ],
+      final:`cociente ${M('a^(n + 2) + 3a^(n + 1) − 2a^n')} y resto 0`,
+      control:`Con ${M('n = 1')} y ${M('a = 2')}, el dividendo vale 96, el divisor 6 y el cociente 16:${A('6 · 16 = 96 ✓')}` },
+  ],
+  problemas:problemasDe('7', 'algoritmo'),
+  preguntas:[
+    { p:'¿Por qué en la 22 hay que poner 0a³ si no está?',
+      r:'Para que al restar cada término quede debajo de su semejante. Sin el 0, el −a² del dividendo se resta con el a³ del producto.' },
+    { p:'¿Cuándo se para de dividir?',
+      r:'Cuando lo que queda tiene grado menor que el divisor. En el ejercicio 16 queda −34a, de grado 1, y el divisor es de grado 2.' },
+    { p:'En la 23, ¿por qué se ordena por a y no por b?',
+      r:'Se puede por cualquiera, pero la misma en los dos. Por a, el primer término del divisor es a²b y cada paso baja una a.' },
+    { p:'¿Por qué en la 20 la a queda abajo?',
+      r:'Porque a : a² es a^(1 − 2), a^(−1): una a abajo. Por eso el cociente de dos monomios puede no ser un monomio entero.' },
+  ],
+  notas:`<p><b>La presentación.</b> La 20 da la ley del cociente y divide monomios; la 21, un
+      polinomio entre un monomio; la 22, la 23 y la 24, dos polinomios. Las cinco se resuelven acá
+      paso a paso.</p>
+    <p><b>La diapositiva 23.</b> El dividendo dice «22a²»: para que la división sea exacta (y para
+      que quede como un polinomio en a y b del mismo grado) ese término tiene que ser 22a²b⁴, y así
+      está en el ejemplo resuelto. Con 22a² sale otro resto.</p>
+    <p><b>La auxiliar</b> es el algoritmo con nombre: ordenar, completar con ceros, repetir, y
+      comprobar con D = d · q + r. En el cuaderno, cada vuelta son tres renglones: lo que va al
+      cociente, lo que se resta (ese término por el divisor) y lo que queda.</p>
+    <p>La división de la 22 es el ejercicio 17: por eso el 17 queda para practicar.</p>
+    ${notasEj('7')}`
+},
+{
+  n:8, corto:'Teorema del resto', titulo:'Teorema del resto', pag:'teorema del resto',
+  teoria:[
+    { id:'resto', cajon:'teorema', chip:'Teorema del resto · no está en la presentación', titulo:'El resto sin dividir',
+      pregunta:`¿Cuál es el resto de dividir ${M('x^2 + 3x − 1')} entre ${M('x − 2')}? ¿Hace falta hacer la división?`,
+      enun:`El resto de dividir ${M('P(x)')} entre ${M('x − a')} es ${M('P(a)')}: el valor numérico del dividendo en el número que anula al divisor.`,
+      figura:reglas([`Entre ${M('x − a')}`, `se evalúa en ${M('x = a')}`],
+                    [`Entre ${M('x + a')}`, `se evalúa en ${M('x = −a')}`],
+                    [`Entre ${M('2x + 3')}`, `se evalúa donde se anula: ${M('x = −')}${Q(3, 2)}`],
+                    ['Divisible', `el resto es 0: ${M('P(a) = 0')}`]),
+      revela:{ txt:`${M('P(2) = 4 + 6 − 1')}, que es 9: el resto es 9, sin dividir.` },
+      mas:[`Por qué: en ${M('P(x) = (x − a) · q(x) + r')}, con ${M('x = a')} el primer sumando es 0.`] },
+  ],
+  ejemplos:[
+    { tras:'resto', titulo:'Un resto', prosa:true, fija:1,
+      enun:`Hallar el resto de ${M('(x^3 − 2x^2 + 4) : (x − 3)')} sin dividir.`,
+      pasos:[
+        `${M('x − 3')} se anula en ${M('x = 3')}: el resto es ${M('P(3)')}.`,
+        P('Reemplazo x por 3.', `P(3) = ${N('3')}^3 − 2 · ${N('3')}^2 + 4`, ' = 27 − 18 + 4', ' = 13'),
+      ],
+      final:'el resto es 13',
+      control:`Con la división, el cociente es ${M('x^2 + x + 3')}, y ${M('D = d · q + r')}:${A('(x − 3)(x^2 + x + 3) + 13 = x^3 − 2x^2 + 4 ✓')}` },
+    { tras:'resto', titulo:'Que sea divisible', prosa:true, fija:1,
+      enun:`Hallar ${M('k')} para que ${M('x^3 + kx^2 − 5x + 6')} sea divisible por ${M('x + 2')}.`,
+      pasos:[
+        `Divisible quiere decir resto 0. ${M('x + 2')} se anula en ${M('x = −2')}.`,
+        P('El resto es P(−2).', `P(−2) = ${N('(−2)')}^3 + k${N('(−2)')}^2 − 5${N('(−2)')} + 6`, ' = −8 + 4k + 10 + 6', ' = 4k + 8'),
+        P('Tiene que dar 0.', '4k + 8 = 0', `4k + 8 ${N('− 8')} = 0 ${N('− 8')}`, '4k = −8'),
+        P('Divido los dos miembros por 4.', `4k ${N(': 4')} = −8 ${N(': 4')}`, 'k = −2'),
+      ],
+      final:M('k = −2'),
+      control:`Con ${M('k = −2')}, el resto en ${M('x = −2')}:${A('(−2)^3 − 2(−2)^2 − 5(−2) + 6 = −8 − 8 + 10 + 6', ' = 0 ✓')}` },
+    { tras:'resto', titulo:'Entre 2x − 1', prosa:true, fija:1,
+      enun:`Hallar el resto de ${M('(4x^3 − 2x^2 + 3x + 5) : (2x − 1)')}.`,
+      pasos:[
+        `El divisor no es ${M('x − a')}: se busca dónde se anula.`,
+        P('2x − 1 = 0.', '2x − 1 = 0', `2x − 1 ${N('+ 1')} = 0 ${N('+ 1')}`, '2x = 1', `x = ${Q(1, 2)}`),
+        P('El resto es P(½).', `P(${Q(1, 2)}) = 4 · (${Q(1, 2)})^3 − 2 · (${Q(1, 2)})^2 + 3 · ${Q(1, 2)} + 5`,
+          ` = ${Q(1, 2)} − ${Q(1, 2)} + ${Q(3, 2)} + 5`, ` = ${Q(13, 2)}`),
+      ],
+      final:`el resto es ${Q(13, 2)}`,
+      control:`Con la división, el cociente es ${M('2x^2 + ')}${Q(3, 2)}:${A(`(2x − 1)(2x^2 + ${Q(3, 2)}) + ${Q(13, 2)} = 4x^3 − 2x^2 + 3x + 5 ✓`)}` },
+  ],
+  problemas:problemasDe('8', 'resto'),
+  preguntas:[
+    { p:'¿Por qué entre x + 2 se evalúa en −2 y no en 2?',
+      r:'Porque x + 2 es x − (−2): el número que lo anula es −2. Se evalúa siempre donde el divisor da 0.' },
+    { p:'¿Y si el divisor es 2x + 3?',
+      r:'Se busca dónde da 0: 2x + 3 = 0 en x = −3/2. Es el ejercicio 40.' },
+    { p:'¿El teorema da también el cociente?',
+      r:'No: solo el resto. Para el cociente hay que dividir.' },
+  ],
+  notas:`<p><b>No está en la presentación</b>, y el examen lo usa mucho: el resto de dividir P(x)
+      entre x − a es P(a). Sale de D = d · q + r, la comprobación del tema 7: con x = a el primer
+      sumando se anula.</p>
+    <p>El error que más se ve es evaluar en x = a cuando el divisor es x + a. La regla que funciona:
+      se evalúa donde el divisor da 0, y eso cubre también 2x + 3.</p>
+    <p>El ejercicio 40 junta las dos trampas: x = −3/2 y el «inverso aditivo». La B (−6) es k; se
+      pide el número del que k es el opuesto.</p>
+    ${notasEj('8')}`
+},
+];
+
+/* El diagnóstico: cinco ítems al empezar y cinco al terminar, la prueba de antes y
+   después. Uno por cada tema que tiene ejercicios del examen (el 2, el 3, el 5, el 7 y
+   el 8), de opción múltiple y propios. Van de a pares: I1 y F1 miden lo mismo con otros
+   números, y cada opción incorrecta sale de un error que se recalcula en el verificador. */
+const DIAGNOSTICO = {
+  clave:true, porHoja:3,
+  consigna:'Antes de empezar. Respondan en papel, solos: el código del ítem y la letra. Al final de la clase hay otros cinco iguales.',
+  notas:`<p><b>La prueba de antes y después.</b> Cinco ítems al empezar y cinco al terminar que
+      miden lo mismo con otros números: el grado de un producto (tema 2), clasificar (tema 3),
+      suprimir signos (tema 5), dividir (tema 7) y el teorema del resto (tema 8). Que lo hagan
+      solos y en papel, y <b>juntar las hojas antes de «Ver clave»</b>.</p>
+    <p>La letra que eligieron dice más que el puntaje: cada incorrecta sale de un error distinto
+      (en la clave de abajo), y el que eligió el mismo error en los dos todavía lo tiene.</p>`,
+  items:[
+    { cod:'I1', tema:'2', enun:`${M('A(x)')} tiene grado 3 y ${M('B(x)')}, grado 5. ¿Qué grado tiene ${M('A(x) · B(x)')}?`, opciones:[
+      { t:'15', error:'multiplicó los grados' },
+      { t:'5', error:'tomó el mayor, como en la suma' },
+      { t:'8', ok:true },
+      { t:'3', error:'tomó el menor' },
+      { t:'2', error:'restó los grados, como en la división' } ] },
+    { cod:'I2', tema:'3', enun:`Los términos ${M('−√3 x^2y')}; ${Q('x', '4')}; ${M('5y^(−2)')}, en ese orden, son:`, opciones:[
+      { t:'Irracional, entero, fraccionario', error:'miró la raíz del coeficiente' },
+      { t:'Entero, entero, fraccionario', ok:true },
+      { t:'Entero, fraccionario, fraccionario', error:'miró el 4 de abajo, que es un coeficiente' },
+      { t:'Irracional, fraccionario, fraccionario', error:'miró los coeficientes: la raíz y el 4 de abajo' },
+      { t:'Entero, entero, entero', error:'no vio que el exponente negativo deja la letra abajo' } ] },
+    { cod:'I3', tema:'5', enun:`Al simplificar ${M('5x − (2x − 3) − (x + 1)')} se obtiene:`, opciones:[
+      { t:M('2x − 2'), error:'en cada paréntesis le cambió el signo solo al primer término' },
+      { t:M('8x − 2'), error:'sacó los paréntesis sin cambiar ningún signo' },
+      { t:M('4x + 4'), error:'cambió los signos del primer paréntesis y no los del segundo' },
+      { t:M('6x − 4'), error:'cambió los signos del segundo paréntesis y no los del primero' },
+      { t:M('2x + 2'), ok:true } ] },
+    { cod:'I4', tema:'7', enun:`Al dividir ${M('(2x^3 − 3x^2 + 4) : (x − 2)')} se obtiene:`, opciones:[
+      { t:`cociente ${M('2x + 1')}, resto 6`, error:'no completó con 0 el lugar de la x' },
+      { t:`cociente ${M('2x^2 + x + 2')}, resto 8`, ok:true },
+      { t:`cociente ${M('2x^2 − 7x + 14')}, resto −24`, error:'dividió como si el divisor fuera x + 2' },
+      { t:`cociente ${M('2x^2 + x + 2')}, resto −8`, error:'en la última resta no cambió los signos' },
+      { t:`cociente ${M('2x^2 + x + 2')}, resto 4`, error:'se olvidó del término independiente, 4' } ] },
+    { cod:'I5', tema:'8', enun:`El resto de dividir ${M('x^3 − 2x + 5')} entre ${M('x + 2')} es:`, opciones:[
+      { t:'9', error:'evaluó en x = 2, y el divisor se anula en −2' },
+      { t:'5', error:'dio el término independiente: evaluó en 0' },
+      { t:'1', ok:true },
+      { t:'17', error:'tomó (−2)³ como 8' },
+      { t:'−7', error:'tomó −2 · (−2) como −4' } ] },
+  ],
+  final:{
+    consigna:'Ahora, los cinco del final. Respondan en papel, solos, igual que al empezar.',
+    notas:`<p>Los mismos cinco del principio con otros números. Juntar las hojas antes de «Ver
+        clave», y después corregir juntos los dos: el inicial y el final.</p>`,
+    preguntas:[
+      { p:'¿Son los mismos ejercicios del principio?',
+        r:'Son los mismos tipos, con otros números: así se ve si lo que cambió es lo que aprendimos y no la memoria.' },
+    ],
+    items:[
+      { cod:'F1', tema:'2', enun:`${M('A(x)')} tiene grado 4 y ${M('B(x)')}, grado 6. ¿Qué grado tiene ${M('A(x) · B(x)')}?`, opciones:[
+        { t:'6', error:'tomó el mayor, como en la suma' },
+        { t:'24', error:'multiplicó los grados' },
+        { t:'2', error:'restó los grados, como en la división' },
+        { t:'10', ok:true },
+        { t:'4', error:'tomó el menor' } ] },
+      { cod:'F2', tema:'3', enun:`Los términos ${Q('a^2', '3')}; ${M('4x^(−3)')}; ${M('−√7 xy')}, en ese orden, son:`, opciones:[
+        { t:'Entero, fraccionario, entero', ok:true },
+        { t:'Entero, fraccionario, irracional', error:'miró la raíz del coeficiente' },
+        { t:'Fraccionario, fraccionario, entero', error:'miró el 3 de abajo, que es un coeficiente' },
+        { t:'Entero, entero, entero', error:'no vio que el exponente negativo deja la letra abajo' },
+        { t:'Fraccionario, fraccionario, irracional', error:'miró los coeficientes: la raíz y el 3 de abajo' } ] },
+      { cod:'F3', tema:'5', enun:`Al simplificar ${M('7a − (3a − 2) − (a + 4)')} se obtiene:`, opciones:[
+        { t:M('3a − 2'), ok:true },
+        { t:M('11a + 2'), error:'sacó los paréntesis sin cambiar ningún signo' },
+        { t:M('3a + 2'), error:'en cada paréntesis le cambió el signo solo al primer término' },
+        { t:M('9a − 6'), error:'cambió los signos del segundo paréntesis y no los del primero' },
+        { t:M('5a + 6'), error:'cambió los signos del primer paréntesis y no los del segundo' } ] },
+      { cod:'F4', tema:'7', enun:`Al dividir ${M('(3x^3 − 5x^2 + 7) : (x − 2)')} se obtiene:`, opciones:[
+        { t:`cociente ${M('3x^2 + x + 2')}, resto −11`, error:'en la última resta no cambió los signos' },
+        { t:`cociente ${M('3x^2 − 11x + 22')}, resto −37`, error:'dividió como si el divisor fuera x + 2' },
+        { t:`cociente ${M('3x^2 + x + 2')}, resto 4`, error:'se olvidó del término independiente, 7' },
+        { t:`cociente ${M('3x + 1')}, resto 9`, error:'no completó con 0 el lugar de la x' },
+        { t:`cociente ${M('3x^2 + x + 2')}, resto 11`, ok:true } ] },
+      { cod:'F5', tema:'8', enun:`El resto de dividir ${M('x^3 − 3x + 4')} entre ${M('x + 1')} es:`, opciones:[
+        { t:'8', error:'tomó (−1)³ como 1' },
+        { t:'6', ok:true },
+        { t:'2', error:'evaluó en x = 1, y el divisor se anula en −1' },
+        { t:'0', error:'tomó −3 · (−1) como −3' },
+        { t:'4', error:'dio el término independiente: evaluó en 0' } ] },
+    ],
+  },
+};
+
+const UNIDAD = {
+  preguntas:[
+    { p:'¿Para qué sirve el álgebra en el examen?',
+      r:'Para todo lo que sigue: ecuaciones, factoreo, fracciones algebraicas. Las cuentas de esta clase son las que después se hacen sin pensar.' },
+    { p:'¿Hay que saber dividir polinomios si existe el teorema del resto?',
+      r:'Sí: el teorema da solo el resto. El cociente sale de dividir.' },
+  ],
+  notas:`<p>Clase del cursillo de ingreso sobre la <b>introducción al álgebra</b> (expresiones
+      algebraicas, Aritmética y Álgebra). El pizarrón sigue siendo del profesor.</p>
+    <p><b>El recorrido.</b> Cada tema empieza con un <b>puente</b>: la diapositiva gris dice qué
+      diapositivas de la presentación del cursillo (Principia) se proyectan, y deja una pregunta
+      para mirarlas. Después, lo de esta página: la teoría que las completa (una idea por
+      diapositiva, con su pregunta), los ejemplos resueltos paso a paso y los ejercicios de
+      Matemáticas esenciales que se proyectan, con sus opciones. El tema 8, el teorema del resto,
+      no está en la presentación.</p>
+    <p><b>Cuánto entra.</b> Se proyectan 16 de los 40 ejercicios, dos o tres por tema: el típico y el
+      que tiene la trampa. Los otros 24 van a la lámina, «para practicar», con su resolución en las
+      Notas de su tema. El reparto: diagnóstico inicial, 10 minutos; temas 1 a 4, 65; <b>pausa</b>,
+      15; temas 5 y 6, 50; tema 7, 60; tema 8, 30; diagnóstico final, 10. En total, 240 minutos.</p>
+    <p><b>Lo raro de los ejercicios</b> (está en las Notas de cada uno): el 12 y el 13 no tienen la
+      respuesta entre sus opciones (dan 18 y 12, y las opciones del 13 son las del 12); en el 26, «el
+      módulo de la suma» es el 0; en el 27 falta el paréntesis del dividendo; en el 28, 7/5 también es
+      una fracción común; en el 35, el «7y» es «7 y»; en el 38, la B sale solo si el último término
+      lleva y; el 39 está mal impreso. Además, en el 30 la B y la E son la misma, en el 31 la C y la
+      E, y en el 7 la B y la D.</p>
+    <p><b>La presentación del cursillo</b>, al proyectarla: en la 8, racional pide las dos
+      condiciones; la 9 lleva el título de la racional y describe la irracional; en la 10, n es un
+      entero no negativo; en la 23, el «22a²» es 22a²b⁴. Están en las Notas de los temas 3 y 7.</p>`
+};
+
+Pizarra.unidad({ TEMAS, UNIDAD, DIAGNOSTICO, grado:'cursillo', temasLibro:8 });
+Pizarra.columnas();
+</script>
+
+<script src="../../assets/proyeccion.js" defer></script>
+<script src="../../assets/timer.js" defer></script>
+<script src="../../assets/clase.js" defer></script>
+</body>
+</html>

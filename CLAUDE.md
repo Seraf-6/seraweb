@@ -88,6 +88,9 @@ cursillo/clases/ecuaciones-niveles-lamina.html  la lámina, para imprimir
 cursillo/clases/numeracion-niveles.html       numeración y operaciones: ejercicios por niveles (por ahora, el nivel 1) ← escrita a mano
 cursillo/clases/numeracion-niveles.js         los 74 de Matemáticas esenciales (unidades 1 y 2) en 11 categorías (los lee también la lámina)
 cursillo/clases/numeracion-niveles-lamina.html  la lámina, para imprimir
+cursillo/clases/expresiones.html              introducción al álgebra: la presentación del cursillo y lo que la completa ← escrita a mano
+cursillo/clases/expresiones-ejercicios.js     los 40 de Matemáticas esenciales (5.4) por tema, 16 proyectados (los lee también la lámina)
+cursillo/clases/expresiones-lamina.html       la lámina, para imprimir
 cursillo/clases/vectores-ejercicios.html  clase de ejercicios, unidad 2 de Geometría Analítica y Cálculo ← escrita a mano
 cursillo/clases/vectores-ejercicios.js    sus ejercicios por categoría, la notación y las figuras (los lee también la lámina)
 cursillo/clases/vectores-lamina.html      la lámina para imprimir y repartir
@@ -1062,7 +1065,7 @@ una sola diapositiva, apretados como una puerta; las opciones tienen que ser
 cortas («se divide por 2», no «queda dividido por 2»). La página agrega
 `.diagnostico-diapo` a `data-diapos`. El verificador de la clase resuelve
 cada ítem y rehace cada opción desde su error. Lo tienen operaciones,
-divisibilidad y fracciones; sistema métrico tiene el de 8 ítems de antes, sin final.
+divisibilidad, fracciones e introducción al álgebra; sistema métrico tiene el de 8 ítems de antes, sin final.
 
 **La clase de ejercicios** (pedida por Juan el 27/11/2026, como piloto con la
 unidad 5, `fracciones-ejercicios.html`): cada unidad va a tener dos clases, la de
@@ -1303,6 +1306,41 @@ bruta y despejando; las afirmaciones «siempre» sobre muchos números; las verb
 verdad escrita; las opciones tal cual, la letra, las tres pistas, los dudosos; las categorías y sus
 colores; los repetidos; los ya vistos contra operaciones.html; los 22 ítems con cada opción desde su
 error, los pares, el orden del final y las hojas; que la lámina no lea la clave).
+
+**Introducción al álgebra** (`expresiones.html`, pedida por Juan el 7/12/2026, la clase de teoría
+del tema expresiones algebraicas) se arma **sobre la presentación del cursillo** (Principia, 25
+diapositivas, en `cursillo/Presentaciones…/`), que Juan proyecta tal cual: **cada tema abre con un
+puente**, una diapositiva gris (`cajon:'puente'`, chip «Principia») que dice qué diapositivas de
+la presentación se proyectan («Diapositivas 7 a 9 y 12») y deja una pregunta para mirarlas.
+Después va lo de la página: la **auxiliar** (lo que la presentación no dice o dice mal, una idea
+por diapositiva de teoría), los ejemplos de la presentación resueltos paso a paso (y algunos
+propios) y los ejercicios. Ocho temas: expresión algebraica (traducir frases), término y grado (el
+absoluto, el relativo y el grado después de operar: sumar, el mayor o menos; multiplicar, se suman;
+elevar, se multiplica), clasificar («se miran solo las letras»: −√2 a y 5x/2 son enteros),
+valor numérico (sin auxiliar ni ejercicios), suma y resta (de adentro hacia afuera), multiplicación
+(todas las leyes de los exponentes), división (ordenar, completar con ceros, repetir; en el
+cuaderno, cada vuelta son tres renglones: «va al cociente», «se resta» y «queda») y el **teorema del
+resto**, que no está en la presentación. Las Notas dicen, sin decir que está mal, lo que hay que
+precisar al proyectar: en la 8, racional pide las dos condiciones (exponentes enteros **y** ninguna
+letra bajo raíz); la 9 lleva el título de la racional y describe la irracional; en la 10, n es un
+entero no negativo; en la 23 el «22a²» es 22a²b⁴ (así está en el ejemplo resuelto). Los ejercicios
+son los **40 de Matemáticas esenciales** (5.4, págs. 120 a 127; el PDF es
+`Introduccion_a_Algebra_Ejercicios_Matematicas_Esenciales.pdf`), en `expresiones-ejercicios.js`: se
+proyectan **16**, dos o tres por tema (el típico y el de la trampa), después de la última teoría del
+tema; los otros 24 son «para practicar», en la lámina (`expresiones-lamina.html`, por tema, con los
+de clase marcados) y resueltos en las Notas de su tema. Del material del Poli no hay ejercicios en
+esta clase. El 12 y el 13 no tienen la respuesta entre sus opciones (18 y 12): `sinClave`. Llevan
+`dudoso` el 7, 30 y 31 (opciones repetidas), 26 («el módulo de la suma» es el 0), 27 (falta el
+paréntesis del dividendo), 28 (7/5 también es fracción común: tres correctas), 35 (el «7y» es «7
+y»), 38 (la B sale solo si el último término lleva y; tal cual da −9/2) y 39 (mal impreso). Los
+diagnósticos, de 5 ítems propios uno por tema con ejercicios (el 2, 3, 5, 7 y 8), van de a tres por
+hoja. Las letras en cursiva son todas las sueltas (`/(?<![A-Z])[A-Za-z](?![A-Z])/g`): en álgebra ab
+es a por b; GA, GR y NDA quedan derechas. Verificador: `verificacion/cursillo_expresiones.py`
+(cada ejercicio con sympy y por otro camino: puntos al azar con Fraction, fuerza bruta, la división
+sintética, polinomios al azar del grado del enunciado; la letra contra el archivo y contra la tabla
+de Juan; cada opción con error rehecha; cada renglón de los ejemplos, con un lector de la notación
+de la página, y cada división vuelta por vuelta; los 10 ítems con cada opción desde su error y los
+pares; los 16 y dónde van; el reparto de 240 minutos; que la lámina no lea la clave).
 
 **La clase de ejercicios de vectores** (`vectores-ejercicios.html`, pedida por Juan el
 29/11/2026 para el lunes 30) tiene el mismo formato, con los 40 ejercicios de la unidad 2 de
@@ -1631,8 +1669,9 @@ de operaciones fundamentales, de divisibilidad y de vectores, y las dos de la
 unidad 5 (números fraccionarios y decimales): la de teoría y la primera clase de
 ejercicios, con su lámina; y las clases de ejercicios de divisibilidad y de vectores, con las suyas, y la de
 divisibilidad por niveles y la de fracciones por niveles (nivel 1 y 2, cada una con su lámina), la de
-ecuaciones por niveles (por ahora el nivel 1, con su lámina), y la de numeración y operaciones por
-niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina).
+ecuaciones por niveles (por ahora el nivel 1, con su lámina), la de numeración y operaciones por
+niveles (unidades 1 y 2, por ahora el nivel 1, con su lámina), y la de teoría de introducción al
+álgebra, sobre la presentación del cursillo, con su lámina.
 
 Pendiente: los bloques B (construcciones) y C (triángulos) de la geometría griega de 7.º
 (la currícula está en `Curricula_Geometria_7mo.md`, fuera del repositorio), el proyecto de estadística compartido por los tres grados (falta

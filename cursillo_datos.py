@@ -110,10 +110,12 @@ TEMAS = {
         'titulo': 'Expresiones algebraicas (introducción al álgebra)',
         'materia': 'Matemática 1', 'bloque': 'Álgebra',
         'fuente': 'Aritmética y Álgebra · Unidad 7',
-        'clases': [('Teoría', None),
+        # la teoría (7/12/2026): la presentación del cursillo y, por tema, lo que la completa
+        'clases': [('Teoría', 'cursillo/clases/expresiones.html'),
                    ('Ejercicios', None)],
         'teoria': [],
-        'ejercicios': [('Cuestionario', 'Unidad 7', None)],
+        'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/expresiones-lamina.html'),
+                       ('Cuestionario', 'Unidad 7', None)],
     },
     'ecuaciones': {
         'titulo': 'Ecuaciones algebraicas',

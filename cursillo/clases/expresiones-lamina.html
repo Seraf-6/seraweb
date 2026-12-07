@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/img/seraweb.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introducción al álgebra: la lámina · Cursillo · SeraWeb</title>
+<meta name="description" content="Cursillo de ingreso: la lámina de los 40 ejercicios de introducción al álgebra, por tema, para imprimir y repartir.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; media-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../../assets/acceso.js"></script>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/sitio.css">
+<link rel="stylesheet" href="../../assets/clase.css">
+<style>
+/* La lámina de la clase de introducción al álgebra: los 40 ejercicios de Matemáticas
+   esenciales por tema, para imprimir en A4 (Ctrl+P, al 100 %, sin encabezados) y
+   repartir. Los que se proyectan en la clase llevan su marca; los demás son para
+   practicar. Sin la clave: ni la letra ni la resolución. */
+.lam-cab{margin:28px 0 8px}
+.lam-cab h1{margin:0 0 .2em; font-size:2rem}
+.lam-cab p{margin:.2em 0; color:var(--lapiz)}
+.lam-como{margin:.6em 0 1em; padding:.5em .8em; border-left:3px solid var(--acento); background:var(--papel-2)}
+.lam-imprimir{font:inherit; font-weight:700; padding:7px 14px; border:1px solid var(--linea-fuerte); border-radius:6px;
+  background:var(--papel-2); color:var(--tinta); cursor:pointer}
+.lam-cat{margin:1.4em 0 .4em; break-after:avoid}
+.lam-cat h2{margin:0; font-size:1.35rem}
+.lam-ej{margin:.5em 0; padding:.5em .7em; border:1px solid var(--linea); border-radius:6px; break-inside:avoid; background:var(--papel)}
+.lam-ej h3{margin:0 0 .25em; font-size:1rem; font-family:var(--sans)}
+.lam-ej h3 small{margin-left:.6em; font-weight:400; font-size:.8em; color:var(--lapiz)}
+.lam-enun{margin:0; line-height:1.45}
+.lam-ops{display:flex; flex-wrap:wrap; gap:.15em 1.6em; margin:.4em 0 0; padding:0; list-style:none}
+.lam-ops b{color:var(--acento); margin-right:.25em}
+.lam-ops.largas{display:block}
+.lam-ops.largas li{margin:.1em 0}
+.fuente{display:block; margin-top:4px; font-family:var(--mono); font-size:11px; color:var(--lapiz)}
+.afirm{display:block; margin:.25em 0 .3em 1em}
+.afirm > span{display:block}
+@media print{
+  @page{size:A4; margin:12mm 12mm 14mm}
+  body{background:#fff; font-size:10.5pt}
+  .lam-imprimir{display:none !important}
+  .envoltura{max-width:none; padding:0}
+  .lam-cab{margin:0 0 4mm}
+  .lam-cab h1{font-size:17pt}
+  .lam-como{background:none}
+  .lam-cuerpo{columns:2; column-gap:7mm}
+  .lam-cat{break-inside:avoid-column; margin:3mm 0 1mm}
+  .lam-cat h2{font-size:12.5pt}
+  .lam-ej{margin:0 0 2.5mm; padding:2mm 2.5mm; background:none; border-color:#999}
+  .lam-ej h3{font-size:10pt}
+  .fuente{font-size:7.5pt}
+}
+</style>
+</head>
+<body>
+<nav class="sitio-nav">
+  <div class="sitio-nav-int">
+    <a class="sitio-marca" href="../../index.html">Sera<span>Web</span></a>
+    <div class="sitio-ruta">
+      <a href="../../index.html">Inicio</a><span class="sep">/</span>
+      <a href="../index.html">Cursillo</a><span class="sep">/</span>
+      <a href="expresiones.html">Introducción al álgebra</a><span class="sep">/</span>
+      <span>La lámina</span>
+    </div>
+  </div>
+</nav>
+
+<div class="envoltura">
+  <header class="lam-cab">
+    <p>Cursillo de ingreso · Aritmética y Álgebra · expresiones algebraicas</p>
+    <h1>Introducción al álgebra: la lámina</h1>
+    <p class="lam-como">Los 40 ejercicios de Matemáticas esenciales, por tema. Los marcados «en
+      clase» se resuelven en la clase; los demás son para practicar, con la misma idea de su tema.</p>
+    <p><button class="lam-imprimir" type="button" onclick="print()">Imprimir la lámina</button></p>
+  </header>
+  <div class="lam-cuerpo" id="lamina"></div>
+</div>
+
+<script src="../../assets/pizarra.js"></script>
+<script src="expresiones-ejercicios.js"></script>
+<script>
+/* las opciones largas (más de 45 letras, la misma regla que la clase) van una por renglón */
+const larga = e => e.opciones.some(o => o.t.replace(/<[^>]+>/g, '').length > 45);
+const tarjeta = e => `
+    <article class="lam-ej">
+      <h3>Ejercicio ${e.n}${e.proy ? '<small>en clase</small>' : ''}</h3>
+      <p class="lam-enun">${sombrero(e.enun)}</p>
+      <ol class="lam-ops${larga(e) ? ' largas' : ''}">${e.opciones.map((o, k) =>
+        `<li><b>${'ABCDE'[k]})</b> ${sombrero(o.t)}</li>`).join('')}</ol>
+    </article>`;
+document.getElementById('lamina').innerHTML = TEMAS_ALG.map(t => `
+  <section class="lam-tema">
+    <div class="lam-cat"><h2>Tema ${t.id}. ${t.nombre}</h2></div>
+    ${EJ_ALG.filter(e => e.tema === t.id).sort((a, b) => a.n - b.n).map(tarjeta).join('')}
+  </section>`).join('');
+</script>
+<script src="../../assets/timer.js" defer></script>
+</body>
+</html>

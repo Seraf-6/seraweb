@@ -80,6 +80,7 @@ mujeres y gente de otras épocas.
 | «No se puede ser matemático sin ser, además, poeta del alma.» | Sofia Kovalévskaya, en sus memorias |
 | «Lo que sabemos es una gota; lo que ignoramos, un océano.» | Atribuida a Isaac Newton |
 | «Para todos los tiempos, para todos los pueblos.» | Lema del sistema métrico (*à tous les temps, à tous les peuples*), de la Francia de la Revolución; se le atribuye a Condorcet |
+| «El álgebra no es más que una geometría escrita; la geometría, un álgebra dibujada.» | Sophie Germain, *Pensées diverses* («L'algèbre n'est qu'une géométrie écrite, la géométrie n'est qu'une algèbre figurée»), publicadas en sus *Œuvres philosophiques*, 1879 |
 
 ---
 
@@ -115,4 +116,5 @@ explicarlo.
 | Cursillo | Vectores: ejercicios | «La geometría es el arte de razonar bien sobre figuras mal hechas.» (**en uso**) |
 | Cursillo | Divisibilidad: ejercicios, nivel 1 | «En matemática, el arte de plantear una pregunta vale más que el de resolverla.» (**en uso**) |
 | Cursillo | Fraccionarios y decimales: ejercicios por niveles | «Lo que sabemos es una gota; lo que ignoramos, un océano.» (**en uso**) |
+| Cursillo | Introducción al álgebra | «El álgebra no es más que una geometría escrita; la geometría, un álgebra dibujada.» (**en uso**) |
 | — | OMAPA | «Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.» |
