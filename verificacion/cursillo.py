@@ -70,7 +70,7 @@ for s in D.SEMANAS:
         for k in ('materia', 'consigna'):
             if not c.get(k, '').strip():
                 error(f'{donde}: falta {k}')
-        if not c.get('temas'):
+        if not c.get('temas') and not c.get('sinMaterial'):
             pendientes.append(f'{donde}: la clase no apunta a ningún tema')
         for t in c.get('temas', []):
             if t not in D.TEMAS:
@@ -87,7 +87,8 @@ for tid, t in D.TEMAS.items():
         # un repaso (como el de Aritmética) no tiene teoría: solo su clase de ejercicios
         if not isinstance(t.get('clases'), list) or [r for r, _ in t['clases']] != ['Ejercicios']:
             error(f'tema {tid}: un repaso tiene solo la clase de Ejercicios')
-    elif not isinstance(t.get('clases'), list) or [r for r, _ in t['clases'][:2]] != ['Teoría', 'Ejercicios']:
+    elif not isinstance(t.get('clases'), list) or len(t['clases']) < 2 or t['clases'][0][0] != 'Teoría' \
+            or not t['clases'][1][0].startswith('Ejercicios'):
         error(f'tema {tid}: «clases» tiene que empezar con la de Teoría y la de Ejercicios')
     archivos = [u for _, u in t.get('clases', []) if u] + \
                [u for _, u in t.get('teoria', [])] + \

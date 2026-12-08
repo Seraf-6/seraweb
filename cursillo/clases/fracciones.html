@@ -99,7 +99,7 @@ body[data-solo="1"] .teoria-diapo .teoria-enun{margin-bottom:10px}
     <h1>Números fraccionarios y decimales</h1>
     <p class="bajada">«Dios hizo los números enteros; todo lo demás es obra del hombre.»<span class="firma">Leopold Kronecker, según Heinrich Weber, 1893</span></p>
     <div class="pie-tapa">
-      <span>Aritmética y Álgebra · unidad 5</span>
+      <span>Matemática 1 · unidad 3</span>
       <span>Docente: Juan Serafini</span>
     </div>
   </header>
@@ -116,8 +116,8 @@ body[data-solo="1"] .teoria-diapo .teoria-enun{margin-bottom:10px}
   <main id="temas"></main>
 
   <footer class="creditos">
-    Material de clase del cursillo de ingreso · Sigue la unidad 5 (Números fraccionarios y
-    decimales) del programa de Aritmética y Álgebra. Los ejercicios que se proyectan son los del
+    Material de clase del cursillo de ingreso · Sigue la unidad 3 (Números fraccionarios y
+    decimales) del programa de Matemática 1. Los ejercicios que se proyectan son los del
     ejercitario y el cuestionario del cursillo, transcriptos con sus opciones y su número; la
     teoría, las demostraciones y los ejemplos son propios. Cada respuesta y cada opción de esta
     página están verificadas en <span class="ec">verificacion/cursillo_fracciones.py</span>.
@@ -214,7 +214,7 @@ const TEMAS = [
     { id:'mixto', cajon:'definicion', chip:'Idea A · Definición', titulo:'El número mixto',
       pregunta:`¿Cuántas tortas enteras hay en ${M(Q('23', '4'))} de torta? ¿Cuánto sobra?`,
       verFigura:true,
-      enun:`Una impropia se escribe como <b>número mixto</b>: la parte entera y una fracción propia. Sale de la <b>división entera</b> de la unidad 3.`,
+      enun:`Una impropia se escribe como <b>número mixto</b>: la parte entera y una fracción propia. Sale de la <b>división entera</b> de la unidad 1.`,
       figura:tortas(23, 4, `${M(Q('23', '4'))}: cada torta, partida en 4`) +
         `<p class="forma-grande forma-mixto" data-desde="1">${M('D = d · c + r')}  ⇒  ${M(`${Q('D', 'd')} = c`)}&#8239;${M(Q('r', 'd'))}</p>` +
         reglas(['De ida', `${M('23 = 4 · 5 + 3')}, así que ${M(`${Q('23', '4')} = ${mx(5, 3, 4)}`)}`, 2],
@@ -229,7 +229,7 @@ const TEMAS = [
                   ['Heterogéneas', `denominadores distintos: ${M(Q('1', '3'))}, ${M(Q('3', '4'))}, ${M(Q('7', '11'))}`, 1],
                   ['Para sumar', `las homogéneas, sumando los numeradores; las heterogéneas, primero se hacen homogéneas con el MCM de los denominadores`, 3]),
       revela:{ txt:`La primera: son homogéneas, y ${M(`${Q('3', '4')} + ${Q('1', '4')} = ${Q('4', '4')} = 1`)}. En la segunda hay que llevar los dos a doceavos.` },
-      mas:[`El MCM de la unidad 4: ${M(`${Q('1', '3')} + ${Q('3', '4')} = ${Q('4', '12')} + ${Q('9', '12')} = ${Q('13', '12')}`)}.`] },
+      mas:[`El MCM de la unidad 2: ${M(`${Q('1', '3')} + ${Q('3', '4')} = ${Q('4', '12')} + ${Q('9', '12')} = ${Q('13', '12')}`)}.`] },
   ],
   ejemplos:[
     { tras:'mixto', titulo:'¿Por qué la división entera da el número mixto?', prosa:true, fija:1,
@@ -286,15 +286,15 @@ const TEMAS = [
       <li>En el material, «igual a la unidad» es una tercera clase, al lado de propia e impropia.
         Así lo toma el examen.</li>
     </ul>
-    <p><b>El número mixto</b> sale de la división entera de la unidad 3: el cociente es la parte
+    <p><b>El número mixto</b> sale de la división entera de la unidad 1: el cociente es la parte
       entera; el resto, el numerador; el divisor, el denominador. Los dos ejemplos lo hacen de ida
       y de vuelta, con la ley de cada paso: la distributiva de la división es la que reparte el
       denominador. Lo que más traba: leer 5 3/4 como 5 · 3/4. Conviene decirlo en voz alta: «cinco
       <b>y</b> tres cuartos».</p>
     <p>El ítem 1 del diagnóstico mide esto. Quien eligió 6 1/4 dividió por exceso (el cociente de
-      más y su resto r′, de la unidad 3); quien eligió 3 5/4, intercambió cociente y resto, y le
+      más y su resto r′, de la unidad 1); quien eligió 3 5/4, intercambió cociente y resto, y le
       quedó una fracción impropia en el mixto, que es la señal de que algo salió mal.</p>
-    <p>Homogéneas y heterogéneas son la puerta de la suma: con el MCM de la unidad 4. El material
+    <p>Homogéneas y heterogéneas son la puerta de la suma: con el MCM de la unidad 2. El material
       de lectura no enseña las operaciones con fracciones, pero todos los ejercicios las usan.</p>`
 },
 {
@@ -342,7 +342,7 @@ const TEMAS = [
       enun:`Escribir ${M(Q('120', '168'))} como fracción irreducible.`,
       pasos:[
         `Lo que se busca: el MCD de 120 y 168, para dividir por él una sola vez.`,
-        P('Descompongo en factores primos, como en la unidad 4.', '120 = 2^3 · 3 · 5', '168 = 2^3 · 3 · 7'),
+        P('Descompongo en factores primos, como en la unidad 2.', '120 = 2^3 · 3 · 5', '168 = 2^3 · 3 · 7'),
         P('El MCD: los factores comunes, con el menor exponente.', 'MCD(120, 168) = 2^3 · 3', ' = 24'),
         P('Divido los dos términos por 24.', `${Q('120', '168')} = ${Q(`120 ${N(': 24')}`, `168 ${N(': 24')}`)}`, ` = ${Q('5', '7')}`),
       ],
@@ -392,9 +392,9 @@ const TEMAS = [
       multiplica por b · d para sacar los denominadores. La vuelta (si a · d = b · c, las
       fracciones son iguales) es el mismo camino al revés: se dividen los dos miembros por b · d.
       El material de lectura lo dice en una línea, sin demostrar.</p>
-    <p><b>Irreducible.</b> El material la define con «primos entre sí», que es la unidad 4: el MCD
+    <p><b>Irreducible.</b> El material la define con «primos entre sí», que es la unidad 2: el MCD
       es 1. El ejemplo de 120/168 usa la descomposición en factores primos y el MCD de la
-      unidad 4. La última demostración es por el absurdo, la primera de la clase: si no alcanza
+      unidad 2. La última demostración es por el absurdo, la primera de la clase: si no alcanza
       el tiempo, se cuenta en voz alta y se pasa al ejercicio.</p>
     <p>El ítem 2 del diagnóstico mide esto. El que eligió 42/63 o 4/6 dividió por un divisor común
       que no es el MCD y se quedó a mitad de camino; el que eligió 42/84 restó en vez de dividir.</p>
@@ -487,13 +487,13 @@ const TEMAS = [
       mas:['En el ejemplo, la división de 7 entre 13 con los restos a la vista.'] },
     { id:'denominador', cajon:'teorema', chip:'Idea C · Teorema', titulo:'El denominador lo dice',
       pregunta:`Sin dividir: ¿qué decimal da ${M(Q('7', '40'))}? ¿Y ${M(Q('5', '12'))}?`,
-      enun:`Con la fracción <b>irreducible</b>, se descompone el denominador en factores primos (unidad 4) y se miran el 2 y el 5.`,
+      enun:`Con la fracción <b>irreducible</b>, se descompone el denominador en factores primos (unidad 2) y se miran el 2 y el 5.`,
       figura:reglas(['Solo 2 y 5', `exacto, con tantas cifras como el mayor exponente: ${M(`${Q('7', '40')} = 0,175`)}, porque ${M('40 = 2^3 · 5')}`, 1],
                   ['Ni 2 ni 5', `periódico puro: ${M(`${Q('4', '11')} = ${per('0,', '36')}`)}`, 1],
                   ['Las dos clases', `periódico mixto, con tantas cifras no periódicas como el mayor exponente del 2 o del 5: ${M(`${Q('5', '12')} = ${per('0,41', '6')}`)}, porque ${M('12 = 2^2 · 3')}`, 1],
                   ['Cuidado', `primero se simplifica: ${M(`${Q('3', '12')} = ${Q('1', '4')}`)} ${M('= 0,25')} es exacto, aunque 12 tenga un 3`, 3, 'regla-ojo']),
       revela:{ txt:`${M('40 = 2^3 · 5')}: exacto, 3 cifras. ${M('12 = 2^2 · 3')}: mixto, 2 cifras no periódicas.` },
-      mas:['Es la tabla de exponentes de la unidad 4: el 2 y el 5 son los primos del 10.'] },
+      mas:['Es la tabla de exponentes de la unidad 2: el 2 y el 5 son los primos del 10.'] },
   ],
   ejemplos:[
     { tras:'restos', titulo:'7 entre 13, hasta que vuelve un resto', prosa:true, fija:1,
@@ -550,7 +550,7 @@ const TEMAS = [
       exacto o periódico, y nunca un decimal como π. La división de 7 entre 13 se hace en la pizarra
       con los restos a la vista; conviene que la hagan ellos en el cuaderno a la par. El material
       escribe 7/13 = 0,538461 sin marcar el período: es periódico puro, con la raya sobre 538461.</p>
-    <p><b>El denominador</b> (idea C) es la tabla de exponentes de la unidad 4. La demostración del
+    <p><b>El denominador</b> (idea C) es la tabla de exponentes de la unidad 2. La demostración del
       caso exacto se hace con 7/40: con solo 2 y 5 siempre se puede amplificar hasta una potencia de
       10, y el mayor exponente dice cuántas cifras. Al revés, si hay otro primo (3, 7, 11…) no se
       puede, porque ninguna potencia de 10 es múltiplo de él: nunca es exacto. Que «ni 2 ni 5» dé
@@ -1025,7 +1025,7 @@ const UNIDAD = {
     { p:'¿Hay que saberse las reglas de la generatriz de memoria?',
       r:'Conviene, para el examen, pero salen solas de la ecuación: correr la coma y restar. Si se olvidan, se rehacen.' },
   ],
-  notas:`<p>Clase del cursillo de ingreso sobre la <b>unidad 5</b> de Aritmética y Álgebra
+  notas:`<p>Clase del cursillo de ingreso sobre la <b>unidad 3</b> de Matemática 1
       (números fraccionarios y decimales): la clase de teoría. Después viene la de ejercicios
       (fracciones-ejercicios.html), con todos los ejercicios de la unidad en una lámina. El
       pizarrón sigue siendo del profesor.</p>
@@ -1037,7 +1037,7 @@ const UNIDAD = {
     <p><b>Las ideas madre</b>, que cada teoría dice en su chip: <b>A</b>, una fracción es una
       división (el mixto, el decimal y la generatriz salen de ahí); <b>B</b>, la generatriz es una
       ecuación (correr la coma y restar); <b>C</b>, el denominador irreducible dice qué decimal da
-      (la tabla de exponentes de la unidad 4); <b>D</b>, los restos son menores que el divisor (por
+      (la tabla de exponentes de la unidad 2); <b>D</b>, los restos son menores que el divisor (por
       eso una fracción da exacto o periódico); <b>E</b>, «de» multiplica y lo que queda es 1 − f.</p>
     <p><b>El reparto de las cuatro horas:</b></p>
     <p class="reparto">Diagnóstico inicial, 15 minutos. Temas 1 y 2, 35. Temas 3 y 4, 35.

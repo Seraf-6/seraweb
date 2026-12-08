@@ -31,12 +31,32 @@ TURNOS = {
 DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab']
 
 # ══════════════════════════════════════════════════════════════════
+#  El programa de Matemática 1 (lo pasó Juan el 8/12/2026): cada tema dice
+#  su 'unidad' y la página lo muestra «U3 · Números fraccionarios».
+#  No es la numeración del material del Poli (esa va en 'fuente').
+# ══════════════════════════════════════════════════════════════════
+UNIDADES = {
+    1: 'Numeración y operaciones básicas',
+    2: 'Divisibilidad, números primos, MCD y MCM',
+    3: 'Números fraccionarios',
+    4: 'Sistema métrico decimal',
+    5: 'Expresiones algebraicas',
+    6: 'Divisibilidad de polinomios y factorización',
+    7: 'Ecuaciones',
+    8: 'Potenciación y radicación',
+    9: 'Logaritmación',
+    10: 'Razones y proporciones',
+    11: 'Progresiones',
+}
+
+# ══════════════════════════════════════════════════════════════════
 #  El banco de temas
 #  'clases':     cada unidad tiene dos clases, la de teoría y la de ejercicios:
 #                [('Teoría', 'cursillo/clases/<id>.html' o None), ('Ejercicios', …)]
 #                (un repaso lleva 'repaso': True y solo [('Ejercicios', …)])
 #                None es una clase que todavía no está: sale punteada, sin enlace.
 #                Puede haber una más (el refuerzo de divisibilidad).
+#  'unidad':     el número de la unidad en UNIDADES (los de Matemática 1)
 #  'fuente':     de qué unidad del material del Poli sale (la carpeta y la
 #                unidad): es la fuente para armar la clase propia, no se publica
 #  'teoria':     [('Título', 'cursillo/<archivo>'), …] material propio, si hay
@@ -44,7 +64,8 @@ DIAS = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab']
 # ══════════════════════════════════════════════════════════════════
 TEMAS = {
     'numeracion': {
-        'titulo': 'Sistema de numeración decimal y números reales',
+        'titulo': 'Numeración y operaciones básicas: numeración',
+        'unidad': 1,
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         # en el material son una sola carpeta, «Unidad 1 y 2»
         'fuente': 'Aritmética y Álgebra · Unidad 1 y 2',
@@ -57,7 +78,8 @@ TEMAS = {
                        ('Cuestionario', 'Unidades I y II', None)],
     },
     'operaciones': {
-        'titulo': 'Operaciones fundamentales',
+        'titulo': 'Numeración y operaciones básicas: operaciones',
+        'unidad': 1,
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 3',
         'clases': [('Teoría', 'cursillo/clases/operaciones.html'),
@@ -69,7 +91,8 @@ TEMAS = {
                        ('Matemáticas esenciales', 'Capítulo 1', None)],
     },
     'divisibilidad': {
-        'titulo': 'Divisibilidad',
+        'titulo': 'Divisibilidad, números primos, MCD y MCM',
+        'unidad': 2,
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 4',
         'clases': [('Teoría', 'cursillo/clases/divisibilidad.html'),
@@ -84,7 +107,8 @@ TEMAS = {
                        ('Cuestionario', 'Unidad 4', None)],
     },
     'fracciones': {
-        'titulo': 'Números fraccionarios y decimales',
+        'titulo': 'Números fraccionarios',
+        'unidad': 3,
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 5',
         'clases': [('Teoría', 'cursillo/clases/fracciones.html'),
@@ -99,6 +123,7 @@ TEMAS = {
     },
     'sistema-metrico': {
         'titulo': 'Sistema métrico decimal',
+        'unidad': 4,
         'materia': 'Matemática 1', 'bloque': 'Aritmética',
         'fuente': 'Aritmética y Álgebra · Unidad 6',
         'clases': [('Teoría', 'cursillo/clases/sistema-metrico.html'),
@@ -108,20 +133,22 @@ TEMAS = {
                        ('Cuestionario', 'Unidad 6', None)],
     },
     'expresiones': {
-        'titulo': 'Expresiones algebraicas (introducción al álgebra)',
+        'titulo': 'Expresiones algebraicas',
+        'unidad': 5,
         'materia': 'Matemática 1', 'bloque': 'Álgebra',
         'fuente': 'Aritmética y Álgebra · Unidad 7',
         # la teoría (7/12/2026): la presentación del cursillo y, por tema, lo que la completa
         # los ejercicios (7/12/2026), por niveles: los 40 de Matemáticas esenciales y los 15 del Poli
         'clases': [('Teoría', 'cursillo/clases/expresiones.html'),
-                   ('Ejercicios', 'cursillo/clases/expresiones-niveles.html')],
+                   ('Ejercicios por niveles', 'cursillo/clases/expresiones-niveles.html')],
         'teoria': [],
         'ejercicios': [('La lámina', 'para imprimir', 'cursillo/clases/expresiones-lamina.html'),
                        ('La lámina por niveles', 'para imprimir', 'cursillo/clases/expresiones-niveles-lamina.html'),
                        ('Cuestionario', 'Unidad 7', None)],
     },
     'ecuaciones': {
-        'titulo': 'Ecuaciones algebraicas',
+        'titulo': 'Ecuaciones',
+        'unidad': 7,
         'materia': 'Matemática 1', 'bloque': 'Álgebra',
         'fuente': 'Aritmética y Álgebra · Unidad 9',
         'clases': [('Teoría', None),
@@ -209,10 +236,11 @@ SEMANAS = [
          'temas': ['ecuaciones']},
         {'dia': 'mie', 'turno': 'TT', 'grupo': 'POLI INT 6', 'materia': 'Matemática 1',
          'consigna': 'Repaso general de Aritmética. Miscelánea de ejercicios.',
-         'temas': ['repaso-aritmetica', 'numeracion', 'operaciones', 'divisibilidad', 'fracciones', 'sistema-metrico']},
+         'temas': ['repaso-aritmetica']},
         {'dia': 'jue', 'turno': 'TT', 'grupo': 'POLI INT 7', 'materia': 'Matemática 1',
          'consigna': 'Test de Aritmética.',
-         'temas': ['numeracion', 'operaciones', 'divisibilidad', 'fracciones', 'sistema-metrico']},
+         # el test ya está hecho: la clase sale sola, sin material
+         'temas': [], 'sinMaterial': True},
         {'dia': 'vie', 'turno': 'TT', 'grupo': 'POLI INT 1', 'materia': 'Matemática 1',
          'consigna': 'Teoría completa de Introducción al Álgebra. Ejemplos.',
          'temas': ['expresiones']},

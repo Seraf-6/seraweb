@@ -99,7 +99,7 @@ body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
     <h1>Numeración y operaciones: ejercicios por niveles</h1>
     <p class="bajada">«Si no podés resolver un problema, hay uno más fácil que sí podés resolver: encontralo.»<span class="firma">George Pólya, How to Solve It, 1945</span></p>
     <div class="pie-tapa">
-      <span>Aritmética y Álgebra · unidades 1 y 2</span>
+      <span>Matemática 1 · unidad 1</span>
       <span>Docente: Juan Serafini</span>
     </div>
   </header>
@@ -109,7 +109,7 @@ body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
   </nav>
 
   <section class="intro" id="inicio" data-tema="unidad">
-    <p class="cinta">Cursillo de ingreso · Aritmética y Álgebra · unidades 1 y 2 · ejercicios por niveles</p>
+    <p class="cinta">Cursillo de ingreso · Matemática 1 · unidad 1 · ejercicios por niveles</p>
     <h2>Elegí tu nivel</h2>
     <div class="niveles">
       <a class="nivel" href="#d-portada-n1"><b>Nivel 1</b><span>Los ejercicios de numeración y de operaciones
@@ -127,7 +127,7 @@ body[data-solo="1"] .envoltura:has(.teoria-diapo.activa .reglas){max-width:none}
 
   <footer class="creditos">
     Material de clase del cursillo de ingreso · Sistema de numeración y números reales, y
-    operaciones fundamentales (unidades 1 y 2 de Aritmética y Álgebra). El nivel 1 sale de los
+    operaciones fundamentales (unidad 1 de Matemática 1). El nivel 1 sale de los
     ejercicios propuestos de Matemáticas esenciales. Los autodiagnósticos son propios. Cada
     respuesta y cada opción están verificadas en
     <span class="ec">verificacion/cursillo_numeracion_niveles.py</span>.
@@ -152,8 +152,8 @@ const nombreDe = e => e.num || e.cod;
 /* ── los autodiagnósticos: un ítem por categoría ──
    Propios, de dos minutos como máximo; cada opción incorrecta sale de un error típico, y
    el error arma la clave de las Notas. El Ik mide la categoría k; cada F tiene los mismos
-   errores que su par, con otros números, en otro orden: primero los de la unidad 1 y
-   después los de la unidad 2. Todo se recalcula en el verificador. */
+   errores que su par, con otros números, en otro orden: primero los de numeración y
+   después los de operaciones. Todo se recalcula en el verificador. */
 const DIAG_N1 = {
   porHoja:4, nombre:'Nivel 1 · Autodiagnóstico inicial', tras:'portada-n1',
   consigna:'Respondan en papel, solos: el código del ítem y la letra. Un ítem por categoría.',
@@ -390,18 +390,18 @@ const notasN1 = c => `<p>${c.idea}</p>
 
 const VISTOS = NIVEL1.filter(e => e.visto).map(e => e.cod);
 const TEMAS = [{
-  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Unidad 1', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
+  id:'n1', n:1, corto:'N1 · Mapa', cortoNav:'Mapa', fila:'Numeración', titulo:'Nivel 1: el mapa', pag:'el mapa del nivel 1',
   diagnostico:DIAG_N1,
   teoria:[{ id:'portada-n1', cajon:'estrategia', chip:'Nivel 1', titulo:'Nivel 1: Matemáticas esenciales',
       pregunta:'¿Por dónde empiezo?',
-      enun:'<b>Los ejercicios</b> de numeración (unidad 1) y de operaciones fundamentales (unidad 2) de Matemáticas esenciales, en 11 categorías.',
-      figura:reglas(['Unidad 1 · Numeración', '', 'unidad'], ...CAT1.filter(c => c.u === 1).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`]),
-                    ['Unidad 2 · Operaciones', '', 'unidad'], ...CAT1.filter(c => c.u === 2).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
+      enun:'<b>Los ejercicios</b> de numeración y de operaciones fundamentales de Matemáticas esenciales, en 11 categorías.',
+      figura:reglas(['Numeración', '', 'unidad'], ...CAT1.filter(c => c.u === 1).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`]),
+                    ['Operaciones', '', 'unidad'], ...CAT1.filter(c => c.u === 2).map(c => [`${muestra(c)}${c.n}. ${c.nombre}`, `${c.ejercicios.length} ejercicios`])),
       revela:{ txt:'Por el autodiagnóstico: once ítems, uno por categoría. El que falla un ítem empieza por la categoría de ese color. Al final, cada uno hace solo los ítems de las categorías en las que trabajó.' } },
     { id:'mapa-n1', cajon:'estrategia', chip:'El mapa', titulo:'¿Qué categoría se cayó?',
       pregunta:'¿Qué ítems te salieron mal?',
       html:`<p class="teoria-enun">Cada ítem mide una categoría. Si fallaste uno, empezá por esa categoría y por sus ejercicios.</p>` +
-        `<div class="mapa2">${[1, 2].map(u => reglas([u === 1 ? 'Unidad 1 · Numeración' : 'Unidad 2 · Operaciones', '', 'unidad'],
+        `<div class="mapa2">${[1, 2].map(u => reglas([u === 1 ? 'Numeración' : 'Operaciones', '', 'unidad'],
           ...CAT1.filter(c => c.u === u).map(c => [`${muestra(c)}<b>D1-I${c.n}</b> ${c.nombre}`, c.ejercicios.map(nombreDe).join(', ')]))).join('')}</div>` }],
   problemas:[],
   preguntas:[
@@ -416,9 +416,9 @@ const TEMAS = [{
     <p><b>Repetidos en el libro:</b> ${Object.entries(REPETIDOS).map(([a, b]) => `el ${a} es el ${b}`).join('; ')}. No se proyectan.</p>`,
 }, ...CAT1.map((c, i) => ({
   id:'n1-' + c.id, n:2 + i, corto:'N1 · ' + c.nombre, cortoNav:c.nav, color:c.color, titulo:c.nombre, pag:c.nombre.toLowerCase(),
-  fila:i === 6 ? 'Unidad 2' : undefined,
+  fila:i === 6 ? 'Operaciones' : undefined,
   diagnosticoFinal:i === CAT1.length - 1 ? DIAG_N1_FINAL : undefined,
-  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`Unidad ${c.u} · Categoría ${c.n}`, titulo:c.nombre,
+  teoria:[{ id:'idea-n1-' + c.id, cajon:'estrategia', chip:`${c.u === 1 ? 'Numeración' : 'Operaciones'} · Categoría ${c.n}`, titulo:c.nombre,
     pregunta:IDEAS_N1[c.id].pregunta, enun:`<b>La idea.</b> ${c.idea}`, figura:IDEAS_N1[c.id].html,
     revela:{ txt:IDEAS_N1[c.id].revela } }],
   problemas:c.ejercicios.map(e => ({ ...e, num:nombreDe(e) + (e.visto ? ' · ya visto en la teoría' : ''),
@@ -433,7 +433,7 @@ const UNIDAD = {
   preguntas:[
     { p:'¿Esto cuenta para la nota?',
       r:'No: sirve para saber qué idea repasar antes de los ejercicios grandes.' } ],
-  notas:`<p><b>Una clase, dos unidades.</b> Numeración (los 38 del 1.2.1, págs. 21 a 30) y
+  notas:`<p><b>Una clase, dos temas de la unidad 1.</b> Numeración (los 38 del 1.2.1, págs. 21 a 30) y
       operaciones fundamentales (los 40 del 1.3.1, págs. 39 a 46) de Matemáticas esenciales, en
       once categorías con su color. Se proyectan ${NIVEL1.length}: el 14 y el 15 de numeración
       van juntos (el 15 es la pregunta del 14), y los repetidos del libro no se proyectan.</p>

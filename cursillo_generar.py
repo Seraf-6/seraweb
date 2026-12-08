@@ -70,9 +70,12 @@ def material_tema(tid, sube):
 
 
 def nombre_tema(tid):
-    """El nombre del tema con su unidad adelante: «U5 · Números fraccionarios y decimales».
-    La unidad 1 y 2 del material es una sola: «U1 y 2 · …»."""
+    """El nombre del tema con su unidad adelante: «U3 · Números fraccionarios».
+    Con 'unidad', la del programa; si no (vectores), la del material, que sale de 'fuente'."""
     t = TEMAS[tid]
+    if t.get('unidad'):
+        # el número del programa de Matemática 1 (UNIDADES), no el del material del Poli
+        return f'U{t["unidad"]} · {t["titulo"]}'
     m = re.search(r'Unidad (\d+(?: y \d+)?)', t.get('fuente') or '')
     return f'U{m.group(1)} · {t["titulo"]}' if m else t['titulo']
 
@@ -248,13 +251,15 @@ def pagina_alumnos(pagina):
     sube = '../../'
     tarjetas = []
     for tid, t in TEMAS.items():
+        # la unidad del programa; sin ella (vectores), la del material
+        donde = f'Unidad {t["unidad"]}' if t.get('unidad') else t['fuente']
         for rotulo, url in t['clases']:
             if not url:
                 continue
             tarjetas.append(
                 f'<a class="tarjeta" href="{sube}{e(url)}">'
                 f'<span class="rotulo">{e(t["materia"])} · {e(t["bloque"])}</span>'
-                f'<h3>{e(t["titulo"])}</h3><p>{e(rotulo)} · {e(t["fuente"])}</p></a>')
+                f'<h3>{e(t["titulo"])}</h3><p>{e(rotulo)} · {e(donde)}</p></a>')
     cuerpo = f"""<div class="envoltura ancha">
 <header class="portada">
   <p class="sello">Cursillo de ingreso</p>

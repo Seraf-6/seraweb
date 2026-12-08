@@ -826,10 +826,16 @@ arman **según lo que toque**: si mañana se da divisibilidad, se hace esa.
   lleva `'repaso': True` y solo su clase de Ejercicios), la unidad del
   material del Poli de donde sale (`fuente`) y los ejercitarios que los alumnos
   ya tienen (solo la referencia: «Ejercitario 5.1 y 5.2»).
+- `UNIDADES`, el programa de Matemática 1 (lo pasó Juan el 8/12/2026, once unidades): cada
+  tema lleva su `unidad` y la página dice «U3 · Números fraccionarios». No es la numeración del
+  material del Poli, que queda en `fuente` (divisibilidad es la unidad 2 del programa y la 4 del
+  material). Numeración y operaciones son las dos la unidad 1.
 - `SEMANAS`, el horario: una entrada por semana, identificada por su lunes, con
   **solo las clases de Juan** (las que dicen «Serafini»). Ni un nombre de otro
   docente. La consigna va tal como la manda la coordinación; `temas` la enlaza
-  al banco.
+  al banco. Una clase que no lleva material (un test ya hecho) va con `'temas': []` y
+  `'sinMaterial': True`: sale solo la consigna. La segunda clase de un tema puede llamarse
+  distinto si empieza con «Ejercicios» (la de expresiones es «Ejercicios por niveles»).
 
 `cursillo/index.html` es público y abre con **la semana**: lunes a sábado,
 mañana y tarde, cada clase con su grupo, su consigna y su material. Cada semana
@@ -1292,10 +1298,10 @@ Los códigos dicen la unidad: N-5 es el 5 de numeración; O-5, el 5 de operacion
 de numeración van en una diapositiva** (el 15 es la pregunta del 14), y **los repetidos del libro
 no se proyectan** (`REPETIDOS`: el 29 y el 37 son el 20; el 38 es el 12; las Notas y la lámina
 dicen que se tachen): se proyectan 74. **Once categorías, las de Juan**, cada una con su color (el
-par más parecido, ΔE 35) y el chip «Unidad 1 · Categoría 3»: unidades compuestas (azul), operar con
+par más parecido, ΔE 35) y el chip «Numeración · Categoría 3»: unidades compuestas (azul), operar con
 unidades (verde), el orden de cada cifra (naranja), cambiar una cifra (amarillo), ¿siempre? (gris)
 y los conjuntos (violeta); leyes y orden (turquesa), S + D = M (rosa), si un término cambia (lima),
-D = dq + r (rojo) y exceso y resto máximo (marrón). La barra de temas va en un renglón por unidad.
+D = dq + r (rojo) y exceso y resto máximo (marrón). La barra de temas va en un renglón por tema (numeración y operaciones, las dos de la unidad 1).
 El fondo de las tarjetas es siempre el color aclarado (`fondoCat`; con el amarillo entero no se
 leía). **Los 21 que ya proyecta operaciones.html** (los 20 de sus temas y el 39, su desafío) llevan
 `visto:true` y «ya visto en la teoría» en la cinta: es el mismo ejercitario. Autodiagnóstico
